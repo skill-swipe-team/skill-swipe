@@ -16,6 +16,7 @@ if __name__ == "__main__" and not __package__:
 
 from backend.bot.runtime import polling
 from backend.database import lifespan as database_lifespan
+from backend.ml.api import router as ml_router
 
 
 class HealthResponse(BaseModel):
@@ -37,6 +38,8 @@ app = FastAPI(
     openapi_url="/openapi.json",
     lifespan=local_lifespan if __name__ == "__main__" else database_lifespan,
 )
+
+app.include_router(ml_router)
 
 
 @app.get(
