@@ -50,7 +50,7 @@ def get_database_config() -> dict[str, str | int]:
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def database_pool() -> AsyncIterator[asyncpg.Pool]:
     async with asyncpg.create_pool(
         **get_database_config(),
         min_size=1,
@@ -60,6 +60,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         server_settings={"search_path": "skillswipe"},
     ) as pool:
         await pool.fetchval("SELECT 1")
+        yield pool
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    async with database_pool() as pool:
         app.state.db_pool = pool
         try:
             yield

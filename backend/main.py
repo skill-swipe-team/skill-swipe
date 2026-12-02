@@ -24,7 +24,7 @@ class HealthResponse(BaseModel):
 
 @asynccontextmanager
 async def local_lifespan(app: FastAPI) -> AsyncIterator[None]:
-    async with database_lifespan(app), polling():
+    async with database_lifespan(app), polling(app.state.db_pool):
         yield
 
 

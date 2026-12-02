@@ -4,10 +4,12 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import asyncpg
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.aiohttp import AiohttpSession
 from dotenv import load_dotenv
 
+from backend.bot.handlers.menu import create_menu_router
 from backend.bot.handlers.start import create_start_router
 
 
@@ -21,17 +23,18 @@ def create_bot() -> Bot:
     )
 
 
-def create_dispatcher() -> Dispatcher:
-    dp = Dispatcher()
+def create_dispatcher(db_pool: asyncpg.Pool) -> Dispatcher:
+    dp = Dispatcher(db_pool=db_pool)
     dp.include_router(create_start_router())
+    dp.include_router(create_menu_router())
     return dp
 
 
 @asynccontextmanager
-async def polling() -> AsyncIterator[None]:
+async def polling(db_pool: asyncpg.Pool) -> AsyncIterator[None]:
     async with create_bot() as bot:
         await bot.me()
-        dp = create_dispatcher()
+        dp = create_dispatcher(db_pool)
         task = asyncio.create_task(
             dp.start_polling(bot, handle_signals=False, close_bot_session=False)
         )
