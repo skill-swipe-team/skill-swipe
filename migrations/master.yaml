@@ -8,3 +8,6 @@ databaseChangeLog:
   - include:
       file: changelogs/ssk-13.xml
       relativeToChangelogFile: true
+  - include:
+      file: changelogs/ssk-22.xml
+      relativeToChangelogFile: true

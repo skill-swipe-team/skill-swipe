@@ -1,0 +1,392 @@
+[
+  {
+    "id": "backend-python-01",
+    "source": "resume",
+    "text": "Backend-разработчик, 5 лет опыта. Разрабатывал сервисы на Python и FastAPI, проектировал REST API, работал с PostgreSQL и Redis. Запускал приложения в Docker, вёл код в Git, настраивал CI/CD.",
+    "expected_skills": [
+      "Python",
+      "FastAPI",
+      "REST API",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Git",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "backend-java-02",
+    "source": "resume",
+    "text": "Java-разработчик. Разрабатывал микросервисы на Spring Boot, использовал PostgreSQL и Kafka, разворачивал сервисы в Kubernetes, собирал Docker-образы. Писал интеграционные тесты и работал с Git.",
+    "expected_skills": [
+      "Java",
+      "Spring",
+      "Микросервисы",
+      "PostgreSQL",
+      "Kafka",
+      "Kubernetes",
+      "Docker",
+      "Git"
+    ]
+  },
+  {
+    "id": "frontend-react-03",
+    "source": "resume",
+    "text": "Frontend-разработчик. Делал SPA на React и TypeScript, вёрстал адаптивные интерфейсы на HTML/CSS, интегрировал REST API, работал с Git.",
+    "expected_skills": [
+      "React",
+      "TypeScript",
+      "HTML/CSS",
+      "REST API",
+      "Git"
+    ]
+  },
+  {
+    "id": "data-analyst-04",
+    "source": "resume",
+    "text": "Аналитик данных. Строил отчёты на SQL, чистил и анализировал данные в Python и Pandas, делал дашборды в Power BI, считал статистику, готовил выгрузки в Excel.",
+    "expected_skills": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "Анализ данных",
+      "Power BI",
+      "Статистика",
+      "Excel"
+    ]
+  },
+  {
+    "id": "ml-engineer-05",
+    "source": "resume",
+    "text": "ML-инженер. Обучал модели машинного и глубокого обучения на Python, работал с NLP/LLM, выводил модели в прод через Docker и практики MLOps.",
+    "expected_skills": [
+      "Машинное обучение",
+      "Глубокое обучение",
+      "Python",
+      "NLP/LLM",
+      "Docker",
+      "MLOps"
+    ]
+  },
+  {
+    "id": "devops-06",
+    "source": "resume",
+    "text": "DevOps-инженер. Администрировал Linux, собирал Docker и Kubernetes, настраивал CI/CD, автоматизировал инфраструктуру через Terraform и Ansible, поднимал Nginx, мониторил Prometheus/Grafana.",
+    "expected_skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Terraform",
+      "Ansible",
+      "Nginx",
+      "Prometheus/Grafana"
+    ]
+  },
+  {
+    "id": "qa-manual-07",
+    "source": "resume",
+    "text": "Тестировщик. Проводил ручное тестирование веб-приложений, писал тест-документацию и баг-репорты в Jira, вёл тест-кейсы в TestRail, тестировал API через Postman.",
+    "expected_skills": [
+      "Ручное тестирование",
+      "Тест-документация",
+      "Jira",
+      "TestRail",
+      "API-тестирование",
+      "Postman"
+    ]
+  },
+  {
+    "id": "qa-automation-08",
+    "source": "resume",
+    "text": "QA Automation. Писал автотесты на Python, проверял API, использовал Postman и Git, запускал проверки в CI/CD, готовил тест-документацию.",
+    "expected_skills": [
+      "Автоматизация тестирования",
+      "Python",
+      "API-тестирование",
+      "Postman",
+      "Git",
+      "CI/CD",
+      "Тест-документация"
+    ]
+  },
+  {
+    "id": "project-manager-09",
+    "source": "resume",
+    "text": "Проектный менеджер. Вёл проекты по Scrum и Agile, планировал спринты в Jira, поддерживал документацию в Confluence, управлял рисками и работал со стейкхолдерами.",
+    "expected_skills": [
+      "Scrum",
+      "Agile",
+      "Jira",
+      "Confluence",
+      "Управление рисками",
+      "Работа со стейкхолдерами",
+      "Планирование",
+      "Документация"
+    ]
+  },
+  {
+    "id": "product-manager-10",
+    "source": "resume",
+    "text": "Product Manager. Формировал продуктовую стратегию, приоритизировал бэклог, работал по Agile и Scrum, снимал метрики KPI, делал прототипы в Figma, анализировал данные.",
+    "expected_skills": [
+      "Product Management",
+      "Приоритизация и тайм-менеджмент",
+      "Agile",
+      "Scrum",
+      "KPI/метрики проекта",
+      "Прототипирование",
+      "Figma",
+      "Анализ данных"
+    ]
+  },
+  {
+    "id": "system-analyst-11",
+    "source": "resume",
+    "text": "Системный аналитик. Описывал процессы в BPMN и UML, собирал и анализировал требования, готовил техническое задание, вёл задачи в Jira и Confluence, писал SQL-запросы.",
+    "expected_skills": [
+      "BPMN",
+      "UML",
+      "Сбор и анализ требований",
+      "Техническое задание",
+      "Jira",
+      "Confluence",
+      "SQL"
+    ]
+  },
+  {
+    "id": "1c-developer-12",
+    "source": "resume",
+    "text": "Разработчик 1С. Дорабатывал конфигурации 1С:Предприятие и 1С:ERP, писал запросы на SQL, вёл код в Git.",
+    "expected_skills": [
+      "1С:Предприятие",
+      "1С:ERP",
+      "SQL",
+      "Git"
+    ]
+  },
+  {
+    "id": "android-13",
+    "source": "resume",
+    "text": "Android-разработчик. Разрабатывал приложения на Kotlin с Android SDK, интегрировал REST API, работал с Git.",
+    "expected_skills": [
+      "Kotlin",
+      "Android SDK",
+      "REST API",
+      "Git"
+    ]
+  },
+  {
+    "id": "ios-14",
+    "source": "resume",
+    "text": "iOS-разработчик. Писал приложения на Swift с iOS SDK, интегрировал REST API, вёл код в Git.",
+    "expected_skills": [
+      "Swift",
+      "iOS SDK",
+      "REST API",
+      "Git"
+    ]
+  },
+  {
+    "id": "go-microservices-15",
+    "source": "resume",
+    "text": "Go-разработчик. Проектировал микросервисы, описывал gRPC-контракты, работал с PostgreSQL, запускал сервисы в Docker и Kubernetes.",
+    "expected_skills": [
+      "Go",
+      "Микросервисы",
+      "gRPC",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "security-16",
+    "source": "resume",
+    "text": "Специалист по информационной безопасности. Проводил пентесты, анализировал события в SIEM/SOC, настраивал firewall, работал с сетями TCP/IP и Linux, применял криптографию/PKI.",
+    "expected_skills": [
+      "Информационная безопасность",
+      "Пентест",
+      "SIEM/SOC",
+      "Firewall",
+      "Сети (TCP/IP)",
+      "Linux",
+      "Криптография/PKI"
+    ]
+  },
+
+  {
+    "id": "network-17",
+    "source": "resume",
+    "text": "Сетевой инженер. Настраивал Cisco и Mikrotik, работал с TCP/IP, firewall и Linux, администрировал Windows Server.",
+    "expected_skills": [
+      "Cisco",
+      "Mikrotik",
+      "Сети (TCP/IP)",
+      "Firewall",
+      "Linux",
+      "Windows Server"
+    ]
+  },
+  {
+    "id": "dba-18",
+    "source": "resume",
+    "text": "Администратор баз данных. Администрировал PostgreSQL, MySQL, MS SQL Server и Oracle Database, писал сложные SQL-запросы, работал в Linux.",
+    "expected_skills": [
+      "PostgreSQL",
+      "MySQL",
+      "MS SQL Server",
+      "Oracle Database",
+      "SQL",
+      "Linux"
+    ]
+  },
+  {
+    "id": "data-engineer-19",
+    "source": "resume",
+    "text": "Data Engineer. Строил ETL и DWH на Hadoop и Spark, обрабатывал потоки в Kafka, оркестрировал задачи в Airflow, писал на Python и SQL.",
+    "expected_skills": [
+      "ETL",
+      "DWH",
+      "Hadoop",
+      "Spark",
+      "Kafka",
+      "Airflow",
+      "Python",
+      "SQL"
+    ]
+  },
+  {
+    "id": "php-20",
+    "source": "resume",
+    "text": "PHP-разработчик. Делал backend на Laravel, работал с MySQL, проектировал REST API, запускал в Docker, вёл код в Git.",
+    "expected_skills": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "REST API",
+      "Docker",
+      "Git"
+    ]
+  },
+  {
+    "id": "cpp-gamedev-21",
+    "source": "resume",
+    "text": "Разработчик игр. Писал на C++, работал с Unreal Engine, применял ООП, вёл код в Git.",
+    "expected_skills": [
+      "C++",
+      "Unreal Engine",
+      "ООП",
+      "Git"
+    ]
+  },
+  {
+    "id": "csharp-22",
+    "source": "resume",
+    "text": "C#-разработчик. Делал сервисы на .NET, работал с MS SQL Server, проектировал REST API, запускал в Docker, вёл код в Git.",
+    "expected_skills": [
+      "C#",
+      ".NET",
+      "MS SQL Server",
+      "REST API",
+      "Docker",
+      "Git"
+    ]
+  },
+  {
+    "id": "node-23",
+    "source": "resume",
+    "text": "Node.js-разработчик. Писал на JavaScript и TypeScript, делал REST API, работал с MongoDB, запускал сервисы в Docker.",
+    "expected_skills": [
+      "Node.js",
+      "JavaScript",
+      "TypeScript",
+      "REST API",
+      "MongoDB",
+      "Docker"
+    ]
+  },
+  {
+    "id": "vue-24",
+    "source": "resume",
+    "text": "Frontend-разработчик. Делал интерфейсы на Vue.js, JavaScript и HTML/CSS, интегрировал REST API, вёл код в Git.",
+    "expected_skills": [
+      "Vue.js",
+      "JavaScript",
+      "HTML/CSS",
+      "REST API",
+      "Git"
+    ]
+  },
+
+  {
+    "id": "data-platform-25",
+    "source": "project",
+    "text": "Платформенный инженер данных. Настраивал Airflow и Kafka, писал на Python и SQL, разворачивал инфраструктуру в AWS через Terraform, запускал в Docker.",
+    "expected_skills": [
+      "Airflow",
+      "Kafka",
+      "Python",
+      "SQL",
+      "AWS",
+      "Terraform",
+      "Docker"
+    ]
+  },
+  {
+    "id": "support-analyst-26",
+    "source": "profile",
+    "text": "Аналитик поддержки. Работал с SQL и Excel, готовил документацию, анализировал данные, вёл задачи в Jira и Confluence.",
+    "expected_skills": [
+      "SQL",
+      "Excel",
+      "Документация",
+      "Анализ данных",
+      "Jira",
+      "Confluence"
+    ]
+  },
+  {
+    "id": "marketing-analyst-27",
+    "source": "profile",
+    "text": "Маркетинговый аналитик. Считал воронку в Google Analytics, строил отчёты в Excel и Power BI, анализировал данные и считал статистику.",
+    "expected_skills": [
+      "Google Analytics",
+      "Excel",
+      "Power BI",
+      "Анализ данных",
+      "Статистика"
+    ]
+  },
+  {
+    "id": "designer-28",
+    "source": "profile",
+    "text": "Продуктовый дизайнер. Делал прототипы в Figma, проводил UX-исследования, готовил макеты и базовую вёрстку на HTML/CSS.",
+    "expected_skills": [
+      "Figma",
+      "Прототипирование",
+      "UX-исследования",
+      "HTML/CSS"
+    ]
+  },
+  {
+    "id": "team-lead-29",
+    "source": "profile",
+    "text": "Тимлид. Управлял командой, работал со стейкхолдерами, планировал задачи, вёл проекты по Agile, свободно владею английским языком.",
+    "expected_skills": [
+      "Управление командой",
+      "Работа со стейкхолдерами",
+      "Планирование",
+      "Управление проектами",
+      "Agile",
+      "Английский язык"
+    ]
+  },
+  {
+    "id": "no-skills-30",
+    "source": "profile",
+    "text": "Ищу стажировку в IT. Ответственный, быстро учусь, умею работать в команде, готов развиваться в выбранном направлении.",
+    "expected_skills": []
+  }
+]
+

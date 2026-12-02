@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd">
+
+    <changeSet id="ssk-22" author="skillswipe">
+        <tagDatabase tag="SSK-22"/>
+    </changeSet>
+
+    <changeSet id="insert-skill_synonyms-ml-normalization" author="skillswipe">
+        <sql>
+            INSERT INTO skill_synonyms (skill_id, synonym, lang)
+            SELECT skills.id, aliases.synonym, aliases.lang
+            FROM skills
+            JOIN (
+                VALUES
+                    ('Статистика', 'Statistics', 'en'),
+                    ('Тест-документация', 'Test Documentation', 'en'),
+                    ('Тест-документация', 'Bug Reporting', 'en'),
+                    ('Приоритизация и тайм-менеджмент', 'Backlog Prioritization', 'en'),
+                    ('KPI/метрики проекта', 'KPI Metrics', 'en'),
+                    ('Сбор и анализ требований', 'Сбор требований', 'ru'),
+                    ('Сбор и анализ требований', 'Анализ требований', 'ru'),
+                    ('Криптография/PKI', 'Cryptography', 'en'),
+                    ('Прототипирование', 'Prototyping', 'en'),
+                    ('Сбор и анализ требований', 'Requirements Gathering', 'en'),
+                    ('Приоритизация и тайм-менеджмент', 'Backlog Management', 'en')
+            ) AS aliases(skill_name, synonym, lang)
+                ON aliases.skill_name = skills.name
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM skill_synonyms existing
+                WHERE existing.skill_id = skills.id
+                  AND existing.synonym = aliases.synonym
+                  AND existing.lang = aliases.lang
+            );
+        </sql>
+        <rollback>
+            <sql>
+                DELETE FROM skill_synonyms
+                USING skills
+                WHERE skill_synonyms.skill_id = skills.id
+                  AND (skills.name, skill_synonyms.synonym, skill_synonyms.lang) IN (
+                      ('Статистика', 'Statistics', 'en'),
+                      ('Тест-документация', 'Test Documentation', 'en'),
+                      ('Тест-документация', 'Bug Reporting', 'en'),
+                      ('Приоритизация и тайм-менеджмент', 'Backlog Prioritization', 'en'),
+                      ('KPI/метрики проекта', 'KPI Metrics', 'en'),
+                      ('Сбор и анализ требований', 'Сбор требований', 'ru'),
+                      ('Сбор и анализ требований', 'Анализ требований', 'ru'),
+                      ('Криптография/PKI', 'Cryptography', 'en'),
+                      ('Прототипирование', 'Prototyping', 'en'),
+                      ('Сбор и анализ требований', 'Requirements Gathering', 'en'),
+                      ('Приоритизация и тайм-менеджмент', 'Backlog Management', 'en')
+                  );
+            </sql>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
