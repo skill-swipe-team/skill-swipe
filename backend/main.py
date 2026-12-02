@@ -1,15 +1,31 @@
 """FastAPI application entry point."""
 
+import logging
+import sys
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from backend.database import lifespan
+# VS Code's Run Python File launches this file with backend/ on sys.path.
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from backend.bot.runtime import polling
+from backend.database import lifespan as database_lifespan
 
 
 class HealthResponse(BaseModel):
     status: Literal["ok"]
+
+
+@asynccontextmanager
+async def local_lifespan(app: FastAPI) -> AsyncIterator[None]:
+    async with database_lifespan(app), polling(app.state.db_pool):
+        yield
 
 
 app = FastAPI(
@@ -19,7 +35,7 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
-    lifespan=lifespan,
+    lifespan=local_lifespan if __name__ == "__main__" else database_lifespan,
 )
 
 
@@ -31,3 +47,10 @@ app = FastAPI(
 )
 async def health() -> HealthResponse:
     return HealthResponse(status="ok")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    logging.basicConfig(level=logging.INFO)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

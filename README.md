@@ -20,7 +20,47 @@ development only.
 
 ## Run
 
-From the project root, start PostgreSQL and apply migrations in the background:
+For daily development, start PostgreSQL from the project root:
+
+```powershell
+docker compose up -d --wait postgres
+```
+
+Set `TELEGRAM_BOT_TOKEN` in the root `.env`. If your network uses a proxy for
+Telegram, set `TELEGRAM_PROXY_URL` there as well. Start FastAPI and the bot
+together in one local Python process:
+
+```powershell
+.\.venv\Scripts\python.exe backend\main.py
+```
+
+In VS Code, select the project interpreter, open `backend/main.py` and click
+**Run Python File**, or choose **SkillSwipe: FastAPI + Telegram** and press **F5**.
+Ctrl+C in the terminal stops both the API and polling. PostgreSQL can be stopped
+separately with `docker compose stop postgres`.
+
+The standalone bot (`python -m backend.bot`) also needs PostgreSQL. Apply the
+project migrations before testing registration. In a private chat, `/start`
+offers registration and writes to `users` only after acceptance.
+
+Set `CONSENT_URL` and `PRIVACY_POLICY_URL` to the team's approved documents
+before enabling registration for real users. For local testing with a development
+database, set `TELEGRAM_CONSENT_DEMO=1` in `.env` and restart the bot. This
+shows a clearly marked demo prompt and exercises the same database writes.
+Keep demo records in the development database. With the demo flag off and
+either document missing, the bot keeps new registration closed.
+
+After acceptance, choose **Ищу проект** (expert) or **Ищу экспертов** (owner).
+Both modes use the same account. Use **Сменить режим** in the menu to switch.
+`/start` and `/menu` resume at the first incomplete step or open the main menu.
+`/help` explains the available actions.
+
+Set `MINI_APP_URL` to the deployed HTTPS address and restart the bot to enable
+the **Открыть SkillSwipe** Web App button. With no HTTPS address configured,
+the bot displays a development notice. The commands `/profile`, `/feed` and
+`/matches` use the same URL with a `section` query parameter for the frontend.
+
+For a new database or after schema changes, start PostgreSQL and apply migrations:
 
 ```powershell
 docker compose up -d
