@@ -228,6 +228,21 @@ change the Liquibase JDBC connection URL.
 - OpenAPI schema: [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json)
 - ReDoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 
+## ML-1 contract
+
+`POST /ml/skills/extract` is the internal ML-1 endpoint, documented in Swagger.
+It accepts `{"text": "...", "source": "resume"}` and returns
+`{"skills": [{"name": "Python", "importance": 0.93}], "model_version": "..."}`.
+
+The current implementation is a deterministic stub: it returns a predefined
+synthetic result with `model_version: "stub-v1"` and does not call an LLM. This
+lets the backend integrate against the OpenAPI schema before the real model is
+connected. Request and response models live in `backend/ml/schemas.py`.
+
+When the real model is connected, the caller must already have the
+`llm_processing` consent, and phone numbers, emails, links, and full names must
+be masked before an external call (see `docs/personal-data.md`, decision D4).
+
 ## Tests
 
 ```powershell
