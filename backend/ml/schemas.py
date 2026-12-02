@@ -15,7 +15,7 @@ ExtractionSource = Literal["resume", "profile", "project"]
 
 
 class SkillCandidate(BaseModel):
-    """A skill found in the text, normalized later by the dictionary matcher."""
+    """A canonical skill from the dictionary with its importance."""
 
     model_config = ConfigDict(extra="forbid")
 

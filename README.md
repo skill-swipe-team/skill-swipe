@@ -234,16 +234,17 @@ change the Liquibase JDBC connection URL.
 It accepts `{"text": "...", "source": "resume"}` and returns
 `{"skills": [{"name": "Python", "importance": 0.93}], "model_version": "..."}`.
 
-The current endpoint implementation is still a deterministic stub: it returns a
-predefined synthetic result with `model_version: "stub-v1"` and does not call an
-LLM. This lets the backend integrate against the OpenAPI schema before the real
-model is connected. Request and response models live in `backend/ml/schemas.py`.
+The endpoint runs the real ML-1 pipeline: SSK-27 masking and LLM extraction,
+dictionary normalization, and the NFR-09 dictionary fallback when the provider
+is unavailable. The response contract remains `skills` + `model_version`; no
+`skill_id`, source text or user identifiers are returned. Request and response
+models live in `backend/ml/schemas.py`.
 
-The provider client is implemented separately in `backend/ml/openrouter.py`;
-connecting it to the endpoint is tracked as SSK-28. When the real model is
-connected, the caller must already have the `llm_processing` consent, and phone
-numbers, emails, links, usernames, full names and birth dates are masked before
-an external call (see `docs/personal-data.md`, decision D4).
+The caller must already have the `llm_processing` consent before calling the
+endpoint. Phone numbers, emails, links, usernames and full names are masked
+before any external call (see `docs/personal-data.md`, decision D4). If the
+provider is unavailable, the endpoint returns dictionary matches with
+`model_version: "dictionary-fallback-v1"` instead of a 500 response.
 
 ## LLM client, masking and limits
 
