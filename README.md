@@ -20,7 +20,26 @@ development only.
 
 ## Run
 
-From the project root, start PostgreSQL and apply migrations in the background:
+For daily development, start PostgreSQL from the project root:
+
+```powershell
+docker compose up -d --wait postgres
+```
+
+Set `TELEGRAM_BOT_TOKEN` in the root `.env`. If your network uses a proxy for
+Telegram, set `TELEGRAM_PROXY_URL` there as well. Start FastAPI and the bot
+together in one local Python process:
+
+```powershell
+.\.venv\Scripts\python.exe backend\main.py
+```
+
+In VS Code, select the project interpreter, open `backend/main.py` and click
+**Run Python File**, or choose **SkillSwipe: FastAPI + Telegram** and press **F5**.
+Ctrl+C in the terminal stops both the API and polling. PostgreSQL can be stopped
+separately with `docker compose stop postgres`.
+
+For a new database or after schema changes, start PostgreSQL and apply migrations:
 
 ```powershell
 docker compose up -d
