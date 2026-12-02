@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from backend.database import lifespan
+from backend.ml.api import router as ml_router
 
 
 class HealthResponse(BaseModel):
@@ -21,6 +22,8 @@ app = FastAPI(
     openapi_url="/openapi.json",
     lifespan=lifespan,
 )
+
+app.include_router(ml_router)
 
 
 @app.get(

@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PROMPT_FILE = PROJECT_ROOT / "backend" / "ml" / "prompts" / "skill_extraction.md"
+PROMPT_FILE = PROJECT_ROOT / "backend" / "ml" / "prompts" / "skill_extraction.v2.md"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 VACANCY = """Ищем backend-разработчика для раннего стартапа в сфере онлайн-образования.
@@ -62,17 +62,27 @@ def main() -> None:
         details = error.read().decode("utf-8", errors="replace")
         raise SystemExit(f"OpenRouter вернул HTTP {error.code}: {details}") from error
     except URLError as error:
-        raise SystemExit(f"Не удалось подключиться к OpenRouter: {error.reason}") from error
+        raise SystemExit(
+            f"Не удалось подключиться к OpenRouter: {error.reason}"
+        ) from error
 
     try:
         content = api_response["choices"][0]["message"]["content"]
         result = json.loads(content)
         if not isinstance(result, dict) or not isinstance(result.get("skills"), list):
-            raise ValueError('Ожидался JSON-объект с массивом "skills".')
-        if not all(isinstance(skill, str) for skill in result["skills"]):
-            raise ValueError('Все элементы массива "skills" должны быть строками.')
+            raise TypeError('Ожидался JSON-объект с массивом "skills".')
+        for skill in result["skills"]:
+            if not isinstance(skill, dict):
+                raise TypeError("Каждый навык должен быть JSON-объектом.")
+            if not isinstance(skill.get("name"), str) or not skill["name"]:
+                raise TypeError('Поле "name" должно быть непустой строкой.')
+            importance = skill.get("importance")
+            if not isinstance(importance, int | float) or not 0 <= importance <= 1:
+                raise TypeError('Поле "importance" должно быть числом от 0 до 1.')
     except (KeyError, IndexError, TypeError, json.JSONDecodeError, ValueError) as error:
-        raise SystemExit(f"Не удалось разобрать ответ модели: {error}\nОтвет: {api_response}") from error
+        raise SystemExit(
+            f"Не удалось разобрать ответ модели: {error}\nОтвет: {api_response}"
+        ) from error
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

@@ -188,6 +188,31 @@ change the Liquibase JDBC connection URL.
 - OpenAPI schema: [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json)
 - ReDoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 
+## ML contracts
+
+ML-1 and ML-2 expose internal JSON endpoints, documented in Swagger. Until
+their implementations land, both return `501 Not Implemented`; the OpenAPI
+schema is stable so the backend can integrate against it.
+
+- `POST /ml/skills/extract`: `{"text": "...", "source": "resume"}` returns
+  `{"skills": [{"name": "Python", "importance": 0.93}], "model_version": "..."}`.
+  Phone numbers, emails, links, and full names must be masked before an
+  external call; the caller must already have the `llm_processing` consent.
+- `POST /ml/rank`: `{"subject": {"type": "expert", "id": 7},
+  "candidate_ids": [42]}` returns
+  `{"ranking": [{"id": 42, "score": 0.82}], "model_version": "..."}`.
+
+Request and response models live in `backend/ml/schemas.py`. Numbered prompt
+versions and the response JSON schema live in `backend/ml/prompts/`; the
+`model_version` field must include the model and prompt version that produced
+the result.
+
+`backend/ml/try_openrouter.py` is a local smoke test for prompts. It accepts
+only synthetic texts: do not send real resumes until the LLM provider is
+chosen and the consent flow is implemented (decision D4 in
+`docs/personal-data.md`). Set `OPENROUTER_TOKEN` and `OPENROUTER_MODEL` in the
+local `.env`.
+
 ## Tests
 
 ```powershell
