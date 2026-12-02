@@ -234,14 +234,50 @@ change the Liquibase JDBC connection URL.
 It accepts `{"text": "...", "source": "resume"}` and returns
 `{"skills": [{"name": "Python", "importance": 0.93}], "model_version": "..."}`.
 
-The current implementation is a deterministic stub: it returns a predefined
-synthetic result with `model_version: "stub-v1"` and does not call an LLM. This
-lets the backend integrate against the OpenAPI schema before the real model is
-connected. Request and response models live in `backend/ml/schemas.py`.
+The current endpoint implementation is still a deterministic stub: it returns a
+predefined synthetic result with `model_version: "stub-v1"` and does not call an
+LLM. This lets the backend integrate against the OpenAPI schema before the real
+model is connected. Request and response models live in `backend/ml/schemas.py`.
 
-When the real model is connected, the caller must already have the
-`llm_processing` consent, and phone numbers, emails, links, and full names must
-be masked before an external call (see `docs/personal-data.md`, decision D4).
+The provider client is implemented separately in `backend/ml/openrouter.py`;
+connecting it to the endpoint is tracked as SSK-28. When the real model is
+connected, the caller must already have the `llm_processing` consent, and phone
+numbers, emails, links, usernames, full names and birth dates are masked before
+an external call (see `docs/personal-data.md`, decision D4).
+
+## LLM client, masking and limits
+
+`backend/ml/masking.py` replaces PII with stable placeholders (`[PHONE]`,
+`[EMAIL]`, `[URL]`, `[USERNAME]`, `[NAME]`, `[BIRTH_DATE]`) while preserving
+professional text. `backend/ml/openrouter.py` sends only the masked text,
+validates the JSON response, and retries invalid responses, timeouts, `429` and
+`5xx` up to `LLM_MAX_RETRIES` times (default 2).
+
+`backend/ml/service.py` combines extraction with the `llm_call` journal and the
+per-user daily limit (NFR-13, default 5 successful extractions). The journal
+stores only `input_hash`, purpose, model, token counts, cost, latency and status:
+no prompt or user text. The database table is created by
+`migrations/changelogs/ssk-27.xml`.
+
+Configuration is read from `.env` with the process environment taking priority:
+
+```dotenv
+LLM_PROVIDER=openrouter
+OPENROUTER_TOKEN=
+OPENROUTER_MODEL=deepseek/deepseek-chat-v3.1
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+LLM_TIMEOUT_SECONDS=60
+LLM_MAX_TOKENS=512
+LLM_MAX_RETRIES=2
+LLM_DAILY_LIMIT=5
+LLM_TEMPERATURE=0
+LLM_PROMPT_VERSION=v2
+```
+
+OpenRouter is the temporary working baseline, not the final D4 provider choice.
+Do not send real resumes until the `llm_processing` consent and the provider
+decision are implemented.
+
 
 ## Tests
 
