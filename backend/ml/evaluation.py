@@ -97,8 +97,9 @@ class EvaluationResult:
         model: str,
         prompt_version: str,
         dataset: Path | str,
+        generated_at: str | None = None,
     ) -> dict[str, object]:
-        return {
+        report: dict[str, object] = {
             "nfr": "NFR-07",
             "model": model,
             "prompt_version": prompt_version,
@@ -109,6 +110,9 @@ class EvaluationResult:
             "metrics": self.metrics.as_dict(),
             "details": list(self.details),
         }
+        if generated_at is not None:
+            report["generated_at"] = generated_at
+        return report
 
 
 def load_examples(path: Path = DEFAULT_DATASET) -> list[Example]:

@@ -4,21 +4,18 @@
   "prompt_version": "skill_extraction.v2",
   "dataset": "data/ml/nfr07_examples.json",
   "examples": 30,
-  "exact_matches": 23,
+  "exact_matches": 22,
   "unknown_skills": [
     "Integration Testing",
-    "Data Cleaning",
-    "Dashboard Development",
-    "Web Applications",
     "Подготовка документации"
   ],
   "metrics": {
-    "true_positives": 167,
+    "true_positives": 166,
     "false_positives": 0,
-    "false_negatives": 11,
+    "false_negatives": 12,
     "precision": 1.0,
-    "recall": 0.9382,
-    "f1": 0.9681
+    "recall": 0.9326,
+    "f1": 0.9651
   },
   "details": [
     {
@@ -142,9 +139,9 @@
         "Python",
         "Pandas",
         "Power BI",
-        "Excel",
         "Анализ данных",
-        "Статистика"
+        "Статистика",
+        "Excel"
       ],
       "matched": [
         "Excel",
@@ -157,10 +154,7 @@
       ],
       "missing": [],
       "extra": [],
-      "unknown": [
-        "Data Cleaning",
-        "Dashboard Development"
-      ]
+      "unknown": []
     },
     {
       "id": "ml-engineer-05",
@@ -243,25 +237,23 @@
       ],
       "predicted": [
         "Ручное тестирование",
-        "Тест-документация",
         "Jira",
         "TestRail",
-        "API-тестирование",
-        "Postman"
+        "Postman",
+        "API-тестирование"
       ],
       "matched": [
         "API-тестирование",
         "Jira",
         "Postman",
         "TestRail",
-        "Ручное тестирование",
+        "Ручное тестирование"
+      ],
+      "missing": [
         "Тест-документация"
       ],
-      "missing": [],
       "extra": [],
-      "unknown": [
-        "Web Applications"
-      ]
+      "unknown": []
     },
     {
       "id": "qa-automation-08",
@@ -948,6 +940,7 @@
       "unknown": []
     }
   ],
+  "generated_at": "2026-12-03T01:10:59.059826+03:00",
   "thresholds": {
     "precision": 0.7,
     "recall": 0.7,
