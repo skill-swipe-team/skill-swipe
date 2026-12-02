@@ -256,3 +256,20 @@ Unit tests mock the database pool and use temporary env files; they do not requi
 local credentials, a running PostgreSQL, or Docker. The separate `database-checks`
 CI job starts a fresh PostgreSQL database with Compose, applies Liquibase
 migrations, and checks the schema and changelog through the FastAPI connection pool.
+
+## ML prompt smoke test
+
+`backend/ml/prompts/` contains numbered skill-extraction prompts and the
+response JSON schema. `skill_extraction.v2.md` is the current version; the
+`model_version` returned by the real extractor must include the model and
+prompt version that produced the result.
+
+`backend/ml/try_openrouter.py` is a local smoke test for prompts. It accepts
+only the built-in synthetic vacancy: do not send real resumes until the LLM
+provider is chosen and the consent flow is implemented (decision D4 in
+`docs/personal-data.md`). Set `OPENROUTER_TOKEN` and `OPENROUTER_MODEL` in the
+local `.env`, then run:
+
+```bash
+python backend/ml/try_openrouter.py
+```
