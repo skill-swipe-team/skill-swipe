@@ -1,0 +1,494 @@
+[
+  {
+    "id": "synth-resume-01",
+    "source": "resume",
+    "text": "Иван Петров\nBackend-разработчик\nТелефон: +7 (900) 000-00-01\nEmail: candidate01@example.test\nGitHub: https://portfolio.example.test/candidate01\nTelegram: @candidate_01\nПовторный email: candidate01@example.test\nНавыки: Python, FastAPI, PostgreSQL, Docker.\n",
+    "expected_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "pii": [
+      "Иван Петров",
+      "+7 (900) 000-00-01",
+      "candidate01@example.test",
+      "https://portfolio.example.test/candidate01",
+      "@candidate_01"
+    ],
+    "expected_masked_text": "[NAME]\nBackend-разработчик\nТелефон: [PHONE]\nEmail: [EMAIL]\nGitHub: [URL]\nTelegram: [USERNAME]\nПовторный email: [EMAIL]\nНавыки: Python, FastAPI, PostgreSQL, Docker.\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[PHONE]",
+      "[URL]",
+      "[USERNAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-02",
+    "source": "resume",
+    "text": "Анна Смирнова, аналитик данных.\nКонтакты: 8 900 000 00 02, candidate02@example.test\nПортфолио: www.example.test/cv-analyst\nОпыт: SQL, Python, Excel, Power BI.\n",
+    "expected_skills": [
+      "SQL",
+      "Python",
+      "Excel",
+      "Power BI"
+    ],
+    "pii": [
+      "Анна Смирнова",
+      "8 900 000 00 02",
+      "candidate02@example.test",
+      "www.example.test/cv-analyst"
+    ],
+    "expected_masked_text": "[NAME], аналитик данных.\nКонтакты: [PHONE], [EMAIL]\nПортфолио: [URL]\nОпыт: SQL, Python, Excel, Power BI.\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[PHONE]",
+      "[URL]"
+    ]
+  },
+  {
+    "id": "synth-resume-03",
+    "source": "resume",
+    "text": "Frontend developer Мария Кузнецова.\nphone +7 900 000-00-03\nemail candidate03@example.test\nskills: JavaScript, TypeScript, React, HTML/CSS, Git\n",
+    "expected_skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "HTML/CSS",
+      "Git"
+    ],
+    "pii": [
+      "Мария Кузнецова",
+      "+7 900 000-00-03",
+      "candidate03@example.test"
+    ],
+    "expected_masked_text": "Frontend developer [NAME].\nphone [PHONE]\nemail [EMAIL]\nskills: JavaScript, TypeScript, React, HTML/CSS, Git\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-04",
+    "source": "resume",
+    "text": "Петров И.И.\nQA engineer\n8 (900) 000-00-04\ncandidate04@example.test\nPostman, Jira, SQL\n",
+    "expected_skills": [
+      "Postman",
+      "Jira",
+      "SQL"
+    ],
+    "pii": [
+      "Петров И.И.",
+      "8 (900) 000-00-04",
+      "candidate04@example.test"
+    ],
+    "expected_masked_text": "[NAME]\nQA engineer\n[PHONE]\n[EMAIL]\nPostman, Jira, SQL\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-05",
+    "source": "profile",
+    "text": "Алексей Морозов, product manager.\nTelegram: @candidate_05\nEmail: candidate05@example.test\nAgile, Scrum, Jira\n",
+    "expected_skills": [
+      "Agile",
+      "Scrum",
+      "Jira"
+    ],
+    "pii": [
+      "Алексей Морозов",
+      "@candidate_05",
+      "candidate05@example.test"
+    ],
+    "expected_masked_text": "[NAME], product manager.\nTelegram: [USERNAME]\nEmail: [EMAIL]\nAgile, Scrum, Jira\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[USERNAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-06",
+    "source": "profile",
+    "text": "Ольга Новикова — UX/UI дизайнер.\nДата рождения: 02.02.1991\nПортфолио https://portfolio.example.test/olga\nFigma, UX-исследования, HTML/CSS\n",
+    "expected_skills": [
+      "Figma",
+      "UX-исследования",
+      "HTML/CSS"
+    ],
+    "pii": [
+      "Ольга Новикова",
+      "02.02.1991",
+      "https://portfolio.example.test/olga"
+    ],
+    "expected_masked_text": "[NAME] — UX/UI дизайнер.\n[BIRTH_DATE]\nПортфолио [URL]\nFigma, UX-исследования, HTML/CSS\n",
+    "placeholders": [
+      "[BIRTH_DATE]",
+      "[NAME]",
+      "[URL]"
+    ]
+  },
+  {
+    "id": "synth-resume-07",
+    "source": "resume",
+    "text": "Дмитрий Соколов\nDevOps\n+7 (900) 000-00-07\nDocker, Kubernetes, CI/CD, Terraform, Linux\n",
+    "expected_skills": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Terraform",
+      "Linux"
+    ],
+    "pii": [
+      "Дмитрий Соколов",
+      "+7 (900) 000-00-07"
+    ],
+    "expected_masked_text": "[NAME]\nDevOps\n[PHONE]\nDocker, Kubernetes, CI/CD, Terraform, Linux\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-08",
+    "source": "resume",
+    "text": "Екатерина Попова\nAndroid developer\n8 900 000 00 08\nKotlin, Android SDK, Git\n",
+    "expected_skills": [
+      "Kotlin",
+      "Android SDK",
+      "Git"
+    ],
+    "pii": [
+      "Екатерина Попова",
+      "8 900 000 00 08"
+    ],
+    "expected_masked_text": "[NAME]\nAndroid developer\n[PHONE]\nKotlin, Android SDK, Git\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-09",
+    "source": "resume",
+    "text": "Сергей Лебедев — Java-разработчик.\ncandidate09@example.test\nJava, Spring, PostgreSQL, Docker\n",
+    "expected_skills": [
+      "Java",
+      "Spring",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "pii": [
+      "Сергей Лебедев",
+      "candidate09@example.test"
+    ],
+    "expected_masked_text": "[NAME] — Java-разработчик.\n[EMAIL]\nJava, Spring, PostgreSQL, Docker\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-10",
+    "source": "profile",
+    "text": "Татьяна Козлова\nData Scientist\n@candidate_10\nPython, Машинное обучение, Статистика, SQL\n",
+    "expected_skills": [
+      "Python",
+      "Машинное обучение",
+      "Статистика",
+      "SQL"
+    ],
+    "pii": [
+      "Татьяна Козлова",
+      "@candidate_10"
+    ],
+    "expected_masked_text": "[NAME]\nData Scientist\n[USERNAME]\nPython, Машинное обучение, Статистика, SQL\n",
+    "placeholders": [
+      "[NAME]",
+      "[USERNAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-11",
+    "source": "resume",
+    "text": "Николай Виноградов\nСистемный администратор\n+7 900 000-00-11\nLinux, Bash, Ansible\n",
+    "expected_skills": [
+      "Linux",
+      "Ansible"
+    ],
+    "pii": [
+      "Николай Виноградов",
+      "+7 900 000-00-11"
+    ],
+    "expected_masked_text": "[NAME] администратор\n[PHONE]\nLinux, Bash, Ansible\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-12",
+    "source": "resume",
+    "text": "Ирина Богданова\nИнформационная безопасность\ncandidate12@example.test\nLinux, Python, SQL\n",
+    "expected_skills": [
+      "Linux",
+      "Python",
+      "SQL"
+    ],
+    "pii": [
+      "Ирина Богданова",
+      "candidate12@example.test"
+    ],
+    "expected_masked_text": "[NAME] безопасность\n[EMAIL]\nLinux, Python, SQL\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-13",
+    "source": "resume",
+    "text": "Михаил Орлов, бизнес-аналитик.\nАдрес: г. Тестоград, ул. Примерная, д. 13\nBPMN, UML, Jira, SQL\n",
+    "expected_skills": [
+      "BPMN",
+      "UML",
+      "Jira",
+      "SQL"
+    ],
+    "pii": [
+      "Михаил Орлов",
+      "Адрес: г. Тестоград, ул. Примерная, д. 13"
+    ],
+    "expected_masked_text": "[NAME], бизнес-аналитик.\n[ADDRESS]\nBPMN, UML, Jira, SQL\n",
+    "placeholders": [
+      "[ADDRESS]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-14",
+    "source": "profile",
+    "text": "Светлана Киселёва\nТехнический писатель\n@candidate_14\nGit, JSON/XML, REST API\n",
+    "expected_skills": [
+      "Git",
+      "JSON/XML",
+      "REST API"
+    ],
+    "pii": [
+      "Светлана Киселёва",
+      "@candidate_14"
+    ],
+    "expected_masked_text": "[NAME] писатель\n[USERNAME]\nGit, JSON/XML, REST API\n",
+    "placeholders": [
+      "[NAME]",
+      "[USERNAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-15",
+    "source": "resume",
+    "text": "Андрей Макаров\nC++ developer\n+7 (900) 000-00-15\ncandidate15@example.test\nC++, Git, Linux\n",
+    "expected_skills": [
+      "C++",
+      "Git",
+      "Linux"
+    ],
+    "pii": [
+      "Андрей Макаров",
+      "+7 (900) 000-00-15",
+      "candidate15@example.test"
+    ],
+    "expected_masked_text": "[NAME]\nC++ developer\n[PHONE]\n[EMAIL]\nC++, Git, Linux\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-16",
+    "source": "resume",
+    "text": "Юлия Захарова\nC# / .NET developer\n8 900 000 00 16\nC#, .NET, SQL, Git\n",
+    "expected_skills": [
+      "C#",
+      ".NET",
+      "SQL",
+      "Git"
+    ],
+    "pii": [
+      "Юлия Захарова",
+      "8 900 000 00 16"
+    ],
+    "expected_masked_text": "[NAME]\nC# / .NET developer\n[PHONE]\nC#, .NET, SQL, Git\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-17",
+    "source": "resume",
+    "text": "Роман Белов\n1С-разработчик\ncandidate17@example.test\n1С:Предприятие, SQL\n",
+    "expected_skills": [
+      "1С:Предприятие",
+      "SQL"
+    ],
+    "pii": [
+      "Роман Белов",
+      "candidate17@example.test"
+    ],
+    "expected_masked_text": "[NAME]\n1С-разработчик\n[EMAIL]\n1С:Предприятие, SQL\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-18",
+    "source": "profile",
+    "text": "Наталья Комарова\nProject manager\n+7 900 000-00-18\nAgile, Scrum, Jira, Git\n",
+    "expected_skills": [
+      "Agile",
+      "Scrum",
+      "Jira",
+      "Git"
+    ],
+    "pii": [
+      "Наталья Комарова",
+      "+7 900 000-00-18"
+    ],
+    "expected_masked_text": "[NAME]\nProject manager\n[PHONE]\nAgile, Scrum, Jira, Git\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-19",
+    "source": "resume",
+    "text": "Артём Гусев\nQA automation\n@candidate_19\nPython, Selenium, Postman, Git\n",
+    "expected_skills": [
+      "Python",
+      "Автоматизация тестирования",
+      "Postman",
+      "Git"
+    ],
+    "pii": [
+      "Артём Гусев",
+      "@candidate_19"
+    ],
+    "expected_masked_text": "[NAME]\nQA automation\n[USERNAME]\nPython, Selenium, Postman, Git\n",
+    "placeholders": [
+      "[NAME]",
+      "[USERNAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-20",
+    "source": "profile",
+    "text": "Елена Титова\nTechnical recruiter\ncandidate20@example.test\nJira, Excel, Agile\n",
+    "expected_skills": [
+      "Jira",
+      "Excel",
+      "Agile"
+    ],
+    "pii": [
+      "Елена Титова",
+      "candidate20@example.test"
+    ],
+    "expected_masked_text": "[NAME]\nTechnical recruiter\n[EMAIL]\nJira, Excel, Agile\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-21",
+    "source": "resume",
+    "text": "Павел Крылов\nBackend Python developer\n+7 (900) 000-00-21\nPython, Django, PostgreSQL, REST API\n",
+    "expected_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "REST API"
+    ],
+    "pii": [
+      "Павел Крылов",
+      "+7 (900) 000-00-21"
+    ],
+    "expected_masked_text": "[NAME]\nBackend Python developer\n[PHONE]\nPython, Django, PostgreSQL, REST API\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]"
+    ]
+  },
+  {
+    "id": "synth-resume-22",
+    "source": "profile",
+    "text": "Виктория Павлова\nFullstack developer\nhttps://portfolio.example.test/victoria\nJavaScript, React, Node.js, PostgreSQL\n",
+    "expected_skills": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "pii": [
+      "Виктория Павлова",
+      "https://portfolio.example.test/victoria"
+    ],
+    "expected_masked_text": "[NAME]\nFullstack developer\n[URL]\nJavaScript, React, Node.js, PostgreSQL\n",
+    "placeholders": [
+      "[NAME]",
+      "[URL]"
+    ]
+  },
+  {
+    "id": "synth-resume-23",
+    "source": "resume",
+    "text": "Георгий Семёнов\nData engineer\ncandidate23@example.test\nPython, SQL, Kafka, Docker\n",
+    "expected_skills": [
+      "Python",
+      "SQL",
+      "Kafka",
+      "Docker"
+    ],
+    "pii": [
+      "Георгий Семёнов",
+      "candidate23@example.test"
+    ],
+    "expected_masked_text": "[NAME]\nData engineer\n[EMAIL]\nPython, SQL, Kafka, Docker\n",
+    "placeholders": [
+      "[EMAIL]",
+      "[NAME]"
+    ]
+  },
+  {
+    "id": "synth-resume-24",
+    "source": "profile",
+    "text": "Дарья Фёдорова\nFrontend developer\n8 900 000 00 24\n@candidate_24\nVue.js, JavaScript, HTML/CSS, Git\n",
+    "expected_skills": [
+      "Vue.js",
+      "JavaScript",
+      "HTML/CSS",
+      "Git"
+    ],
+    "pii": [
+      "Дарья Фёдорова",
+      "8 900 000 00 24",
+      "@candidate_24"
+    ],
+    "expected_masked_text": "[NAME]\nFrontend developer\n[PHONE]\n[USERNAME]\nVue.js, JavaScript, HTML/CSS, Git\n",
+    "placeholders": [
+      "[NAME]",
+      "[PHONE]",
+      "[USERNAME]"
+    ]
+  }
+]

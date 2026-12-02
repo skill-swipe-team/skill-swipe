@@ -279,6 +279,12 @@ OpenRouter is the temporary working baseline, not the final D4 provider choice.
 Do not send real resumes until the `llm_processing` consent and the provider
 decision are implemented.
 
+`data/ml/masking_examples.json` is a separate 24-text synthetic dataset with
+frozen masking expectations and expected skills. It covers RU/EN mixed resumes,
+repeated contacts, phone formats, emails, URLs, `@username`, full names,
+addresses and birth dates; `data/ml/README.md` documents its schema. Tests use
+only reserved `.test` contacts and never call a real provider.
+
 
 ## Tests
 

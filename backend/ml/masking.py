@@ -38,6 +38,13 @@ _BIRTH_DATE_RE = re.compile(
     r"(?i)(?:дата\s+рождения|родил(?:ся|ась)|д\.\s*р\.)\s*:?\s*"
     r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}"
 )
+_ADDRESS_RE = re.compile(
+    r"(?i)(?:"
+    r"адрес\s*:?\s*[^\n]+"
+    r"|г\.\s*[А-ЯЁ][а-яё-]+(?:\s*,\s*[^\n]+)?"
+    r"|ул\.\s*[А-ЯЁ][а-яё-]+(?:\s*,\s*[^\n]+)?"
+    r")"
+)
 _INITIALS_RE = re.compile(
     r"(?<![\w-])(?:"
     r"[А-ЯЁ][а-яё-]+\s+[А-ЯЁ]\.\s*(?:[А-ЯЁ]\.)?"
@@ -202,6 +209,7 @@ def mask_pii(text: str) -> MaskingResult:
     for pattern, placeholder, predicate in (
         (_EMAIL_RE, "[EMAIL]", None),
         (_URL_RE, "[URL]", None),
+        (_ADDRESS_RE, "[ADDRESS]", None),
         (_BIRTH_DATE_RE, "[BIRTH_DATE]", None),
         (_PHONE_RE, "[PHONE]", None),
         (_USERNAME_RE, "[USERNAME]", None),
