@@ -1,10 +1,21 @@
 import asyncpg
 
 
-async def get_user(pool: asyncpg.Pool, telegram_id: int) -> asyncpg.Record | None:
+async def get_user(
+    pool: asyncpg.Pool | asyncpg.Connection, telegram_id: int
+) -> asyncpg.Record | None:
     return await pool.fetchrow(
-        "SELECT telegram_id, username, consent_at, active_mode FROM users WHERE telegram_id = $1",
+        "SELECT id, telegram_id, username, consent_at, active_mode FROM users WHERE telegram_id = $1",
         telegram_id,
+    )
+
+
+async def get_user_by_id(
+    connection: asyncpg.Connection, user_id: int
+) -> asyncpg.Record | None:
+    return await connection.fetchrow(
+        "SELECT id, telegram_id, username, consent_at, active_mode FROM users WHERE id = $1",
+        user_id,
     )
 
 

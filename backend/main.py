@@ -8,13 +8,16 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 # VS Code's Run Python File launches this file with backend/ on sys.path.
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from backend.api.auth import router as auth_router
 from backend.bot.runtime import polling
+from backend.database import environment
 from backend.database import lifespan as database_lifespan
 from backend.ml.api import router as ml_router
 
@@ -39,6 +42,20 @@ app = FastAPI(
     lifespan=local_lifespan if __name__ == "__main__" else database_lifespan,
 )
 
+origins = environment().get("CORS_ORIGINS")
+if origins is None:
+    origins = "http://localhost:5173,http://127.0.0.1:5173"
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in origins.split(",")
+        if origin.strip() and "*" not in origin
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+app.include_router(auth_router)
 app.include_router(ml_router)
 
 

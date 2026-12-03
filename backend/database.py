@@ -12,8 +12,12 @@ from fastapi import FastAPI, Request
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
+def environment() -> dict[str, str | None]:
+    return {**dotenv_values(ENV_FILE), **os.environ}
+
+
 def get_database_config() -> dict[str, str | int]:
-    values = {**dotenv_values(ENV_FILE), **os.environ}
+    values = environment()
     if database_url := values.get("DATABASE_URL"):
         return {"dsn": database_url}
 

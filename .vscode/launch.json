@@ -1,6 +1,41 @@
 {
   "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "SkillSwipe: всё локально",
+      "configurations": ["SkillSwipe: FastAPI + Telegram", "Mini App: Vite"],
+      "preLaunchTask": "SkillSwipe: start PostgreSQL",
+      "stopAll": true,
+      "presentation": { "order": 0 }
+    }
+  ],
   "configurations": [
+    {
+      "name": "SkillSwipe: в Telegram (HTTPS localhost.run)",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "command": "node scripts/telegram-preview.mjs",
+      "preLaunchTask": "SkillSwipe: start PostgreSQL",
+      "windows": {
+        "env": {
+          "Path": "${workspaceFolder}\\.tools\\node-v24.23.0-win-x64;${env:Path}"
+        }
+      }
+    },
+    {
+      "name": "Mini App: Vite",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "command": "npm run dev",
+      "windows": {
+        "command": "npm.cmd run dev",
+        "env": {
+          "Path": "${workspaceFolder}\\.tools\\node-v24.23.0-win-x64;${env:Path}"
+        }
+      }
+    },
     {
       "name": "SkillSwipe: FastAPI + Telegram",
       "type": "debugpy",
