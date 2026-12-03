@@ -1,89 +1,125 @@
-"""Minimal OpenRouter client for ML-1 skill extraction.
+"""OpenRouter client for ML-1 skill extraction.
 
-This is the temporary provider used for NFR-07 measurements. A provider-agnostic
-client with masking, caching and an LLM call journal is a separate task (T52).
+OpenRouter is the temporary working provider (SSK-27). The client masks PII
+before sending text, validates the JSON response and retries invalid responses
+up to the configured limit. The caller is responsible for consent and for
+recording the call in ``llm_call``; use ``backend.ml.service`` for that.
 """
 
 from __future__ import annotations
 
 import json
+import time
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from backend.ml.config import DEFAULT_MODEL, DEFAULT_PROMPT_VERSION
 from backend.ml.evaluation import ExtractedSkill
+from backend.ml.masking import mask_pii
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PROMPT = PROJECT_ROOT / "backend" / "ml" / "prompts" / "skill_extraction.v2.md"
-DEFAULT_MODEL = "deepseek/deepseek-chat-v3.1"
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+DEFAULT_API_URL = "https://openrouter.ai/api/v1/chat/completions"
+API_URL = DEFAULT_API_URL
+MAX_RETRIES = 2
 
 
 class OpenRouterError(RuntimeError):
     """Raised when OpenRouter is unavailable or returns an invalid payload."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        retryable: bool = False,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.retryable = retryable
+
+
+@dataclass(frozen=True)
+class LLMUsage:
+    """Token and cost metadata returned by the provider, when available."""
+
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    cost: float | None = None
+
+
+@dataclass(frozen=True)
+class LLMResult:
+    """Validated extraction result plus call metadata for the journal."""
+
+    skills: list[ExtractedSkill]
+    model_version: str
+    usage: LLMUsage
+    latency_ms: int
 
 
 def load_prompt(path: Path = DEFAULT_PROMPT) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def extract_skills(
+def _completion_url(base_url: str) -> str:
+    if base_url.rstrip("/").endswith("/chat/completions"):
+        return base_url.rstrip("/")
+    return f"{base_url.rstrip('/')}/chat/completions"
+
+
+def _optional_int(value: Any) -> int | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _optional_float(value: Any) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_payload(
     text: str,
     *,
     prompt: str,
-    token: str,
     model: str = DEFAULT_MODEL,
-    timeout: float = 60,
-) -> list[ExtractedSkill]:
-    """Call OpenRouter and return validated skill names with importance."""
-    if not token:
-        raise OpenRouterError("OPENROUTER_TOKEN is not set")
-    if not text.strip():
-        raise ValueError("Text must not be empty")
-
-    payload = {
+    max_tokens: int = 512,
+    temperature: float = 0.0,
+) -> dict[str, Any]:
+    """Build a chat-completions payload after masking PII in *text*."""
+    masked = mask_pii(text)
+    return {
         "model": model,
-        "temperature": 0,
-        "max_tokens": 512,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": prompt},
             {
                 "role": "user",
-                "content": f"Извлеки навыки из текста ниже.\n\n<text>\n{text}\n</text>",
+                "content": f"Извлеки навыки из текста ниже.\n\n<text>\n{masked.text}\n</text>",
             },
         ],
     }
-    request = Request(
-        API_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "http://localhost",
-            "X-Title": "Skill Swipe ML-1 evaluation",
-        },
-        method="POST",
-    )
-
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            api_response = json.loads(response.read().decode("utf-8"))
-    except HTTPError as error:
-        details = error.read().decode("utf-8", errors="replace")
-        raise OpenRouterError(
-            f"OpenRouter returned HTTP {error.code}: {details}"
-        ) from error
-    except URLError as error:
-        raise OpenRouterError(f"Could not reach OpenRouter: {error.reason}") from error
-    except TimeoutError as error:
-        raise OpenRouterError("OpenRouter request timed out") from error
-
-    return parse_response(api_response)
 
 
-def parse_response(api_response: object) -> list[ExtractedSkill]:
-    """Validate the chat-completions response and its JSON content."""
+def model_version(model: str, prompt_version: str = DEFAULT_PROMPT_VERSION) -> str:
+    """Return the provider/model/prompt identifier stored with extracted data."""
+    return f"openrouter/{model}/prompt-{prompt_version}"
+
+
+def _parse_content(api_response: object) -> list[ExtractedSkill]:
     try:
         content = api_response["choices"][0]["message"]["content"]  # type: ignore[index]
         result = json.loads(content)
@@ -106,4 +142,135 @@ def parse_response(api_response: object) -> list[ExtractedSkill]:
             skills.append(ExtractedSkill(name=name, importance=float(importance)))
         return skills
     except (KeyError, IndexError, TypeError, json.JSONDecodeError, ValueError) as error:
-        raise OpenRouterError(f"Could not parse model response: {error}") from error
+        raise OpenRouterError(
+            f"Could not parse model response: {error}", retryable=True
+        ) from error
+
+
+def _parse_usage(api_response: object) -> LLMUsage:
+    if not isinstance(api_response, dict):
+        return LLMUsage()
+    usage = api_response.get("usage")
+    if not isinstance(usage, dict):
+        return LLMUsage()
+    return LLMUsage(
+        prompt_tokens=_optional_int(usage.get("prompt_tokens")),
+        completion_tokens=_optional_int(usage.get("completion_tokens")),
+        cost=_optional_float(usage.get("total_cost", usage.get("cost"))),
+    )
+
+
+def parse_response(api_response: object) -> list[ExtractedSkill]:
+    """Validate the chat-completions response and its JSON content."""
+    return _parse_content(api_response)
+
+
+def _post_once(request: Request, timeout: float) -> object:
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        # Do not include the provider response body: it may echo user content.
+        retryable = error.code in (408, 409, 425, 429, 500, 502, 503, 504)
+        raise OpenRouterError(
+            f"OpenRouter returned HTTP {error.code}",
+            status_code=error.code,
+            retryable=retryable,
+        ) from error
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise OpenRouterError(
+            f"Could not parse provider response: {error}", retryable=True
+        ) from error
+    except (URLError, TimeoutError, OSError) as error:
+        reason = getattr(error, "reason", error)
+        raise OpenRouterError(
+            f"Could not reach OpenRouter: {reason}", retryable=True
+        ) from error
+
+
+def extract_skills_result(
+    text: str,
+    *,
+    prompt: str,
+    token: str | None,
+    model: str = DEFAULT_MODEL,
+    base_url: str = DEFAULT_API_URL,
+    timeout: float = 60,
+    max_tokens: int = 512,
+    max_retries: int = MAX_RETRIES,
+    temperature: float = 0.0,
+    prompt_version: str = DEFAULT_PROMPT_VERSION,
+) -> LLMResult:
+    """Call OpenRouter and return skills plus usage and latency metadata."""
+    if not token:
+        raise OpenRouterError("OPENROUTER_TOKEN is not set")
+    if not text.strip():
+        raise ValueError("Text must not be empty")
+
+    payload = build_payload(
+        text,
+        prompt=prompt,
+        model=model,
+        max_tokens=max_tokens,
+        temperature=temperature,
+    )
+    request = Request(
+        _completion_url(base_url),
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "http://localhost",
+            "X-Title": "Skill Swipe ML-1",
+        },
+        method="POST",
+    )
+
+    started = time.monotonic()
+    last_error: OpenRouterError | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            api_response = _post_once(request, timeout)
+            skills = _parse_content(api_response)
+            latency_ms = round((time.monotonic() - started) * 1000)
+            return LLMResult(
+                skills=skills,
+                model_version=model_version(model, prompt_version),
+                usage=_parse_usage(api_response),
+                latency_ms=max(0, latency_ms),
+            )
+        except OpenRouterError as error:
+            last_error = error
+            if not error.retryable or attempt >= max_retries:
+                raise
+            time.sleep(min(0.5 * (2**attempt), 2.0))
+
+    raise last_error or OpenRouterError("OpenRouter request failed")
+
+
+def extract_skills(
+    text: str,
+    *,
+    prompt: str,
+    token: str | None,
+    model: str = DEFAULT_MODEL,
+    timeout: float = 60,
+    base_url: str = DEFAULT_API_URL,
+    max_tokens: int = 512,
+    max_retries: int = MAX_RETRIES,
+    temperature: float = 0.0,
+    prompt_version: str = DEFAULT_PROMPT_VERSION,
+) -> list[ExtractedSkill]:
+    """Backward-compatible wrapper returning only validated skill candidates."""
+    return extract_skills_result(
+        text,
+        prompt=prompt,
+        token=token,
+        model=model,
+        base_url=base_url,
+        timeout=timeout,
+        max_tokens=max_tokens,
+        max_retries=max_retries,
+        temperature=temperature,
+        prompt_version=prompt_version,
+    ).skills
