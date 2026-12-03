@@ -358,3 +358,35 @@ local `.env`, then run:
 ```bash
 python backend/ml/try_openrouter.py
 ```
+
+## NFR-07 quality evaluation
+
+`data/ml/nfr07_examples.json` contains 30 synthetic, manually labeled texts.
+Every expected skill is a canonical name from
+`data/database/skills_v1.csv`; precision, recall and F1 are micro-averaged
+across all examples. The current threshold is precision and recall at least
+`0.7`. The evaluator maps model output through the same alias dictionary as the
+future backend (`Python 3` → `Python`, `Postgres` → `PostgreSQL`); names that
+are not in the dictionary are dropped and listed in the report.
+
+Validate the dataset without spending an LLM request:
+
+```bash
+python -m backend.ml.evaluate_extraction --check-dataset
+```
+
+Run a few examples for a smoke check, then the full NFR-07 measurement:
+
+```bash
+python -m backend.ml.evaluate_extraction --limit 3
+python -m backend.ml.evaluate_extraction
+```
+
+The full run exits with a non-zero status if precision or recall is below the
+threshold and writes `data/ml/nfr07_report.json` with aggregate metrics and
+per-example `missing`, `extra`, and `unknown` skills.
+
+The committed report from the current `deepseek/deepseek-chat-v3.1` run is
+precision `1.000`, recall `0.938`, F1 `0.968` on all 30 examples. Unknown names
+returned by the model are listed in the report and do not become false
+positives.

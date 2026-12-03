@@ -1,0 +1,956 @@
+{
+  "nfr": "NFR-07",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_version": "skill_extraction.v2",
+  "dataset": "data/ml/nfr07_examples.json",
+  "examples": 30,
+  "exact_matches": 23,
+  "unknown_skills": [
+    "Integration Testing",
+    "Data Cleaning",
+    "Dashboard Development",
+    "Web Applications",
+    "Подготовка документации"
+  ],
+  "metrics": {
+    "true_positives": 167,
+    "false_positives": 0,
+    "false_negatives": 11,
+    "precision": 1.0,
+    "recall": 0.9382,
+    "f1": 0.9681
+  },
+  "details": [
+    {
+      "id": "backend-python-01",
+      "source": "resume",
+      "expected": [
+        "CI/CD",
+        "Docker",
+        "FastAPI",
+        "Git",
+        "PostgreSQL",
+        "Python",
+        "REST API",
+        "Redis"
+      ],
+      "predicted": [
+        "Python",
+        "FastAPI",
+        "REST API",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Git",
+        "CI/CD"
+      ],
+      "matched": [
+        "CI/CD",
+        "Docker",
+        "FastAPI",
+        "Git",
+        "PostgreSQL",
+        "Python",
+        "REST API",
+        "Redis"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "backend-java-02",
+      "source": "resume",
+      "expected": [
+        "Docker",
+        "Git",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "PostgreSQL",
+        "Spring",
+        "Микросервисы"
+      ],
+      "predicted": [
+        "Java",
+        "Spring",
+        "PostgreSQL",
+        "Kafka",
+        "Kubernetes",
+        "Docker",
+        "Git"
+      ],
+      "matched": [
+        "Docker",
+        "Git",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "PostgreSQL",
+        "Spring"
+      ],
+      "missing": [
+        "Микросервисы"
+      ],
+      "extra": [],
+      "unknown": [
+        "Integration Testing"
+      ]
+    },
+    {
+      "id": "frontend-react-03",
+      "source": "resume",
+      "expected": [
+        "Git",
+        "HTML/CSS",
+        "REST API",
+        "React",
+        "TypeScript"
+      ],
+      "predicted": [
+        "React",
+        "TypeScript",
+        "HTML/CSS",
+        "REST API",
+        "Git"
+      ],
+      "matched": [
+        "Git",
+        "HTML/CSS",
+        "REST API",
+        "React",
+        "TypeScript"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "data-analyst-04",
+      "source": "resume",
+      "expected": [
+        "Excel",
+        "Pandas",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "predicted": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Power BI",
+        "Excel",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "matched": [
+        "Excel",
+        "Pandas",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": [
+        "Data Cleaning",
+        "Dashboard Development"
+      ]
+    },
+    {
+      "id": "ml-engineer-05",
+      "source": "resume",
+      "expected": [
+        "Docker",
+        "MLOps",
+        "NLP/LLM",
+        "Python",
+        "Глубокое обучение",
+        "Машинное обучение"
+      ],
+      "predicted": [
+        "Python",
+        "Машинное обучение",
+        "Глубокое обучение",
+        "NLP/LLM",
+        "Docker",
+        "MLOps"
+      ],
+      "matched": [
+        "Docker",
+        "MLOps",
+        "NLP/LLM",
+        "Python",
+        "Глубокое обучение",
+        "Машинное обучение"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "devops-06",
+      "source": "resume",
+      "expected": [
+        "Ansible",
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Nginx",
+        "Prometheus/Grafana",
+        "Terraform"
+      ],
+      "predicted": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Terraform",
+        "Ansible",
+        "Nginx",
+        "Prometheus/Grafana"
+      ],
+      "matched": [
+        "Ansible",
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Nginx",
+        "Prometheus/Grafana",
+        "Terraform"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "qa-manual-07",
+      "source": "resume",
+      "expected": [
+        "API-тестирование",
+        "Jira",
+        "Postman",
+        "TestRail",
+        "Ручное тестирование",
+        "Тест-документация"
+      ],
+      "predicted": [
+        "Ручное тестирование",
+        "Тест-документация",
+        "Jira",
+        "TestRail",
+        "API-тестирование",
+        "Postman"
+      ],
+      "matched": [
+        "API-тестирование",
+        "Jira",
+        "Postman",
+        "TestRail",
+        "Ручное тестирование",
+        "Тест-документация"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": [
+        "Web Applications"
+      ]
+    },
+    {
+      "id": "qa-automation-08",
+      "source": "resume",
+      "expected": [
+        "API-тестирование",
+        "CI/CD",
+        "Git",
+        "Postman",
+        "Python",
+        "Автоматизация тестирования",
+        "Тест-документация"
+      ],
+      "predicted": [
+        "Python",
+        "API-тестирование",
+        "Postman",
+        "Git",
+        "CI/CD",
+        "Тест-документация"
+      ],
+      "matched": [
+        "API-тестирование",
+        "CI/CD",
+        "Git",
+        "Postman",
+        "Python",
+        "Тест-документация"
+      ],
+      "missing": [
+        "Автоматизация тестирования"
+      ],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "project-manager-09",
+      "source": "resume",
+      "expected": [
+        "Agile",
+        "Confluence",
+        "Jira",
+        "Scrum",
+        "Документация",
+        "Планирование",
+        "Работа со стейкхолдерами",
+        "Управление рисками"
+      ],
+      "predicted": [
+        "Scrum",
+        "Agile",
+        "Jira",
+        "Confluence",
+        "Управление рисками",
+        "Работа со стейкхолдерами"
+      ],
+      "matched": [
+        "Agile",
+        "Confluence",
+        "Jira",
+        "Scrum",
+        "Работа со стейкхолдерами",
+        "Управление рисками"
+      ],
+      "missing": [
+        "Документация",
+        "Планирование"
+      ],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "product-manager-10",
+      "source": "resume",
+      "expected": [
+        "Agile",
+        "Figma",
+        "KPI/метрики проекта",
+        "Product Management",
+        "Scrum",
+        "Анализ данных",
+        "Приоритизация и тайм-менеджмент",
+        "Прототипирование"
+      ],
+      "predicted": [
+        "Product Management",
+        "Приоритизация и тайм-менеджмент",
+        "Agile",
+        "Scrum",
+        "KPI/метрики проекта",
+        "Figma",
+        "Анализ данных"
+      ],
+      "matched": [
+        "Agile",
+        "Figma",
+        "KPI/метрики проекта",
+        "Product Management",
+        "Scrum",
+        "Анализ данных",
+        "Приоритизация и тайм-менеджмент"
+      ],
+      "missing": [
+        "Прототипирование"
+      ],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "system-analyst-11",
+      "source": "resume",
+      "expected": [
+        "BPMN",
+        "Confluence",
+        "Jira",
+        "SQL",
+        "UML",
+        "Сбор и анализ требований",
+        "Техническое задание"
+      ],
+      "predicted": [
+        "BPMN",
+        "UML",
+        "Сбор и анализ требований",
+        "Техническое задание",
+        "Jira",
+        "Confluence",
+        "SQL"
+      ],
+      "matched": [
+        "BPMN",
+        "Confluence",
+        "Jira",
+        "SQL",
+        "UML",
+        "Сбор и анализ требований",
+        "Техническое задание"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "1c-developer-12",
+      "source": "resume",
+      "expected": [
+        "1С:ERP",
+        "1С:Предприятие",
+        "Git",
+        "SQL"
+      ],
+      "predicted": [
+        "1С:Предприятие",
+        "1С:ERP",
+        "SQL",
+        "Git"
+      ],
+      "matched": [
+        "1С:ERP",
+        "1С:Предприятие",
+        "Git",
+        "SQL"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "android-13",
+      "source": "resume",
+      "expected": [
+        "Android SDK",
+        "Git",
+        "Kotlin",
+        "REST API"
+      ],
+      "predicted": [
+        "Kotlin",
+        "Android SDK",
+        "REST API",
+        "Git"
+      ],
+      "matched": [
+        "Android SDK",
+        "Git",
+        "Kotlin",
+        "REST API"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "ios-14",
+      "source": "resume",
+      "expected": [
+        "Git",
+        "REST API",
+        "Swift",
+        "iOS SDK"
+      ],
+      "predicted": [
+        "Swift",
+        "iOS SDK",
+        "REST API",
+        "Git"
+      ],
+      "matched": [
+        "Git",
+        "REST API",
+        "Swift",
+        "iOS SDK"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "go-microservices-15",
+      "source": "resume",
+      "expected": [
+        "Docker",
+        "Go",
+        "Kubernetes",
+        "PostgreSQL",
+        "gRPC",
+        "Микросервисы"
+      ],
+      "predicted": [
+        "Go",
+        "Микросервисы",
+        "gRPC",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes"
+      ],
+      "matched": [
+        "Docker",
+        "Go",
+        "Kubernetes",
+        "PostgreSQL",
+        "gRPC",
+        "Микросервисы"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "security-16",
+      "source": "resume",
+      "expected": [
+        "Firewall",
+        "Linux",
+        "SIEM/SOC",
+        "Информационная безопасность",
+        "Криптография/PKI",
+        "Пентест",
+        "Сети (TCP/IP)"
+      ],
+      "predicted": [
+        "Пентест",
+        "SIEM/SOC",
+        "Firewall",
+        "Сети (TCP/IP)",
+        "Linux",
+        "Криптография/PKI"
+      ],
+      "matched": [
+        "Firewall",
+        "Linux",
+        "SIEM/SOC",
+        "Криптография/PKI",
+        "Пентест",
+        "Сети (TCP/IP)"
+      ],
+      "missing": [
+        "Информационная безопасность"
+      ],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "network-17",
+      "source": "resume",
+      "expected": [
+        "Cisco",
+        "Firewall",
+        "Linux",
+        "Mikrotik",
+        "Windows Server",
+        "Сети (TCP/IP)"
+      ],
+      "predicted": [
+        "Cisco",
+        "Mikrotik",
+        "Сети (TCP/IP)",
+        "Firewall",
+        "Linux",
+        "Windows Server"
+      ],
+      "matched": [
+        "Cisco",
+        "Firewall",
+        "Linux",
+        "Mikrotik",
+        "Windows Server",
+        "Сети (TCP/IP)"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "dba-18",
+      "source": "resume",
+      "expected": [
+        "Linux",
+        "MS SQL Server",
+        "MySQL",
+        "Oracle Database",
+        "PostgreSQL",
+        "SQL"
+      ],
+      "predicted": [
+        "PostgreSQL",
+        "MySQL",
+        "MS SQL Server",
+        "Oracle Database",
+        "SQL",
+        "Linux"
+      ],
+      "matched": [
+        "Linux",
+        "MS SQL Server",
+        "MySQL",
+        "Oracle Database",
+        "PostgreSQL",
+        "SQL"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "data-engineer-19",
+      "source": "resume",
+      "expected": [
+        "Airflow",
+        "DWH",
+        "ETL",
+        "Hadoop",
+        "Kafka",
+        "Python",
+        "SQL",
+        "Spark"
+      ],
+      "predicted": [
+        "ETL",
+        "DWH",
+        "Hadoop",
+        "Spark",
+        "Kafka",
+        "Airflow",
+        "Python",
+        "SQL"
+      ],
+      "matched": [
+        "Airflow",
+        "DWH",
+        "ETL",
+        "Hadoop",
+        "Kafka",
+        "Python",
+        "SQL",
+        "Spark"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "php-20",
+      "source": "resume",
+      "expected": [
+        "Docker",
+        "Git",
+        "Laravel",
+        "MySQL",
+        "PHP",
+        "REST API"
+      ],
+      "predicted": [
+        "PHP",
+        "Laravel",
+        "MySQL",
+        "REST API",
+        "Docker",
+        "Git"
+      ],
+      "matched": [
+        "Docker",
+        "Git",
+        "Laravel",
+        "MySQL",
+        "PHP",
+        "REST API"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "cpp-gamedev-21",
+      "source": "resume",
+      "expected": [
+        "C++",
+        "Git",
+        "Unreal Engine",
+        "ООП"
+      ],
+      "predicted": [
+        "C++",
+        "Unreal Engine",
+        "ООП",
+        "Git"
+      ],
+      "matched": [
+        "C++",
+        "Git",
+        "Unreal Engine",
+        "ООП"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "csharp-22",
+      "source": "resume",
+      "expected": [
+        ".NET",
+        "C#",
+        "Docker",
+        "Git",
+        "MS SQL Server",
+        "REST API"
+      ],
+      "predicted": [
+        "C#",
+        ".NET",
+        "MS SQL Server",
+        "REST API",
+        "Docker",
+        "Git"
+      ],
+      "matched": [
+        ".NET",
+        "C#",
+        "Docker",
+        "Git",
+        "MS SQL Server",
+        "REST API"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "node-23",
+      "source": "resume",
+      "expected": [
+        "Docker",
+        "JavaScript",
+        "MongoDB",
+        "Node.js",
+        "REST API",
+        "TypeScript"
+      ],
+      "predicted": [
+        "Node.js",
+        "JavaScript",
+        "TypeScript",
+        "REST API",
+        "MongoDB",
+        "Docker"
+      ],
+      "matched": [
+        "Docker",
+        "JavaScript",
+        "MongoDB",
+        "Node.js",
+        "REST API",
+        "TypeScript"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "vue-24",
+      "source": "resume",
+      "expected": [
+        "Git",
+        "HTML/CSS",
+        "JavaScript",
+        "REST API",
+        "Vue.js"
+      ],
+      "predicted": [
+        "Vue.js",
+        "JavaScript",
+        "HTML/CSS",
+        "REST API",
+        "Git"
+      ],
+      "matched": [
+        "Git",
+        "HTML/CSS",
+        "JavaScript",
+        "REST API",
+        "Vue.js"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "data-platform-25",
+      "source": "project",
+      "expected": [
+        "AWS",
+        "Airflow",
+        "Docker",
+        "Kafka",
+        "Python",
+        "SQL",
+        "Terraform"
+      ],
+      "predicted": [
+        "Airflow",
+        "Kafka",
+        "Python",
+        "SQL",
+        "AWS",
+        "Terraform",
+        "Docker"
+      ],
+      "matched": [
+        "AWS",
+        "Airflow",
+        "Docker",
+        "Kafka",
+        "Python",
+        "SQL",
+        "Terraform"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "support-analyst-26",
+      "source": "profile",
+      "expected": [
+        "Confluence",
+        "Excel",
+        "Jira",
+        "SQL",
+        "Анализ данных",
+        "Документация"
+      ],
+      "predicted": [
+        "SQL",
+        "Excel",
+        "Jira",
+        "Confluence",
+        "Анализ данных"
+      ],
+      "matched": [
+        "Confluence",
+        "Excel",
+        "Jira",
+        "SQL",
+        "Анализ данных"
+      ],
+      "missing": [
+        "Документация"
+      ],
+      "extra": [],
+      "unknown": [
+        "Подготовка документации"
+      ]
+    },
+    {
+      "id": "marketing-analyst-27",
+      "source": "profile",
+      "expected": [
+        "Excel",
+        "Google Analytics",
+        "Power BI",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "predicted": [
+        "Google Analytics",
+        "Excel",
+        "Power BI",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "matched": [
+        "Excel",
+        "Google Analytics",
+        "Power BI",
+        "Анализ данных",
+        "Статистика"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "designer-28",
+      "source": "profile",
+      "expected": [
+        "Figma",
+        "HTML/CSS",
+        "UX-исследования",
+        "Прототипирование"
+      ],
+      "predicted": [
+        "Figma",
+        "UX-исследования",
+        "HTML/CSS",
+        "Прототипирование"
+      ],
+      "matched": [
+        "Figma",
+        "HTML/CSS",
+        "UX-исследования",
+        "Прототипирование"
+      ],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "team-lead-29",
+      "source": "profile",
+      "expected": [
+        "Agile",
+        "Английский язык",
+        "Планирование",
+        "Работа со стейкхолдерами",
+        "Управление командой",
+        "Управление проектами"
+      ],
+      "predicted": [
+        "Agile",
+        "Английский язык"
+      ],
+      "matched": [
+        "Agile",
+        "Английский язык"
+      ],
+      "missing": [
+        "Планирование",
+        "Работа со стейкхолдерами",
+        "Управление командой",
+        "Управление проектами"
+      ],
+      "extra": [],
+      "unknown": []
+    },
+    {
+      "id": "no-skills-30",
+      "source": "profile",
+      "expected": [],
+      "predicted": [],
+      "matched": [],
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    }
+  ],
+  "thresholds": {
+    "precision": 0.7,
+    "recall": 0.7,
+    "enforced": true
+  }
+}
