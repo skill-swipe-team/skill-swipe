@@ -20,6 +20,23 @@ development only.
 
 ## Run
 
+For one-click development in VS Code, start Docker Desktop, open **Run and Debug**
+and select **SkillSwipe: всё локально**. Press **F5** or the green **▶** beside
+the configuration selector. VS Code starts PostgreSQL in Docker, waits for it
+to become healthy, then launches FastAPI, Telegram polling and the Vite frontend
+locally. Open [the Mini App preview](http://localhost:5173) and
+[the API docs](http://127.0.0.1:8000/docs). Install the Python and frontend
+dependencies first on a new checkout. **Shift+F5** stops the application sessions.
+Stop the database separately with `docker compose stop postgres`.
+
+For a real Telegram session on this workstation, stop the local profile and
+select **SkillSwipe: в Telegram (HTTPS localhost.run)** instead. This F5 profile
+builds the Mini App, opens a temporary public SSH tunnel to the preview and
+its API proxy, and passes its URL to the bot process. It requires OpenSSH and
+access to localhost.run. Send a fresh `/menu` after startup: Telegram messages
+keep the URL that was in their keyboard when they were sent. The URL lasts
+only while this profile is running.
+
 For daily development, start PostgreSQL from the project root:
 
 ```powershell
@@ -59,6 +76,74 @@ Set `MINI_APP_URL` to the deployed HTTPS address and restart the bot to enable
 the **Открыть SkillSwipe** Web App button. With no HTTPS address configured,
 the bot displays a development notice. The commands `/profile`, `/feed` and
 `/matches` use the same URL with a `section` query parameter for the frontend.
+
+### Mini App (SSK-6)
+
+The Mini App uses React, TypeScript, Vite and the official Telegram Web App
+JavaScript SDK. The three home cards are placeholders for SSK-9. A browser
+running the Vite development server can preview the home screen without a
+Telegram account, database or API. This preview does not request or issue a JWT.
+
+From the project root, with Node.js 24 LTS and npm on PATH:
+
+```powershell
+cd frontend
+npm.cmd ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+npm.cmd run dev
+```
+
+Open the local address printed by Vite. In `frontend/.env`, `VITE_BOT_URL`
+points to the registration bot and `VITE_API_URL` optionally sets the API origin.
+Both settings are public and are read at build time. An empty API URL uses the
+frontend origin. The local Vite server and its preview proxy `/api/v1/` to
+FastAPI at `127.0.0.1:8000`.
+
+For Telegram login, set an independent random `JWT_SECRET_KEY` of at least
+32 bytes in the **root** `.env`. To initialize an empty key locally, run from
+the project root with the Python environment active:
+
+```powershell
+@'
+import secrets
+from dotenv import dotenv_values, set_key
+
+if not dotenv_values(".env").get("JWT_SECRET_KEY"):
+    set_key(".env", "JWT_SECRET_KEY", secrets.token_urlsafe(48), quote_mode="never")
+'@ | python -
+```
+
+`POST /api/v1/auth/telegram` verifies Telegram's signed `init_data`, allows a
+24-hour age and five minutes of clock skew, and looks up the existing user and
+consent. A successful response contains an HS256 access token with the internal
+user ID, issue time and expiry. `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to
+60. The frontend keeps the token in memory and requests `GET /api/v1/users/me`
+with Bearer authentication. Unknown users and users without consent return to
+the bot. The API-only Uvicorn command supports the same endpoints.
+
+To test in Telegram:
+
+1. Start PostgreSQL and apply the existing migrations. Set `VITE_BOT_URL` and
+   build in `frontend/` with `npm.cmd run build`.
+2. Point a temporary HTTPS tunnel at `127.0.0.1:4173`. In the terminal used for
+   preview, set `$env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the tunnel
+   hostname, then run `npm.cmd run preview -- --host 127.0.0.1 --port 4173 --strictPort`.
+   The same-origin proxy allows a single HTTPS address for the page and API.
+   For separate hosting, set `VITE_API_URL` to the public HTTPS API origin
+   **before building** and add the exact frontend origin to the root
+   `CORS_ORIGINS` (comma-separated).
+3. Set `MINI_APP_URL` in the root `.env` to the frontend HTTPS URL and restart
+   `python backend/main.py`. Complete registration in the bot, send `/menu`,
+   and tap **Открыть SkillSwipe** on the newest keyboard. The home screen should
+   show the same username and mode as the database. Repeat after changing mode.
+4. When a temporary tunnel closes or rotates, update `MINI_APP_URL`, restart
+   the bot and request a new keyboard. Clear the variable when taking the test
+   frontend offline.
+
+Run backend tests with `python -m pytest backend/tests`. For browser tests run
+`npm.cmd exec -- playwright install chromium` and `npm.cmd test` in `frontend/`,
+or set `CHROME_PATH` to an installed Chrome executable. Playwright starts its
+own Vite servers and uses synthetic Telegram responses.
 
 For a new database or after schema changes, start PostgreSQL and apply migrations:
 
