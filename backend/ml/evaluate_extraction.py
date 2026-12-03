@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -112,6 +113,7 @@ def main(argv: list[str] | None = None) -> None:
         model=args.model,
         prompt_version=args.prompt.stem,
         dataset=display_path(args.dataset),
+        generated_at=datetime.now().astimezone().isoformat(),
     )
     report["thresholds"] = {
         "precision": args.min_precision,

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "python-required-docker-nice-to-have",
+    "text": "Нужен Python, хорошо бы Docker.",
+    "required_skill": "Python",
+    "optional_skill": "Docker",
+    "expected_skills": ["Python", "Docker"]
+  },
+  {
+    "id": "python-required-docker-plus",
+    "text": "Python обязателен. Docker — плюс.",
+    "required_skill": "Python",
+    "optional_skill": "Docker",
+    "expected_skills": ["Python", "Docker"]
+  },
+  {
+    "id": "docker-required-python-plus",
+    "text": "Docker обязателен, Python — плюс.",
+    "required_skill": "Docker",
+    "optional_skill": "Python",
+    "expected_skills": ["Docker", "Python"]
+  },
+  {
+    "id": "python-core-docker-mentioned",
+    "text": "Ключевой навык — Python; Docker упоминается вскользь.",
+    "required_skill": "Python",
+    "optional_skill": "Docker",
+    "expected_skills": ["Python", "Docker"]
+  },
+  {
+    "id": "python-primary-english-mixed",
+    "text": "Python is the primary stack. Docker is an additional tool.",
+    "required_skill": "Python",
+    "optional_skill": "Docker",
+    "expected_skills": ["Python", "Docker"]
+  }
+]

@@ -23,3 +23,8 @@ Each object has this schema:
 The dataset is consumed by `backend/tests/test_ml_synthetic_resumes.py`.
 Changing a text or masking rule requires regenerating `expected_masked_text`
 and reviewing the PII list; do not update only one side.
+
+`importance_cases.json` and `importance_report.json` belong to SSK-30. The
+cases compare required and optional wording; the report records three runs at
+`temperature=0`, importance order and deltas. See the README section
+“Importance and stability evaluation”.

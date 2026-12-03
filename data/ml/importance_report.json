@@ -1,0 +1,277 @@
+{
+  "check": "SSK-30",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_version": "skill_extraction.v2",
+  "model_version": "openrouter/deepseek/deepseek-chat-v3.1/prompt-v2",
+  "generated_at": "2026-12-03T01:09:02.433123+03:00",
+  "dataset": "data/ml/importance_cases.json",
+  "runs": 3,
+  "temperature": 0.0,
+  "tolerance": 0.1,
+  "importance": {
+    "passed": true,
+    "runs": [
+      {
+        "passed": true,
+        "cases": [
+          {
+            "case": "python-required-docker-nice-to-have",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.6,
+            "passed": true
+          },
+          {
+            "case": "python-required-docker-plus",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.2,
+            "passed": true
+          },
+          {
+            "case": "docker-required-python-plus",
+            "required_skill": "Docker",
+            "optional_skill": "Python",
+            "required_importance": 0.95,
+            "optional_importance": 0.7,
+            "passed": true
+          },
+          {
+            "case": "python-core-docker-mentioned",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.2,
+            "passed": true
+          },
+          {
+            "case": "python-primary-english-mixed",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.3,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "cases": [
+          {
+            "case": "python-required-docker-nice-to-have",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.5,
+            "passed": true
+          },
+          {
+            "case": "python-required-docker-plus",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.2,
+            "passed": true
+          },
+          {
+            "case": "docker-required-python-plus",
+            "required_skill": "Docker",
+            "optional_skill": "Python",
+            "required_importance": 0.95,
+            "optional_importance": 0.7,
+            "passed": true
+          },
+          {
+            "case": "python-core-docker-mentioned",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.2,
+            "passed": true
+          },
+          {
+            "case": "python-primary-english-mixed",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.5,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "cases": [
+          {
+            "case": "python-required-docker-nice-to-have",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.6,
+            "passed": true
+          },
+          {
+            "case": "python-required-docker-plus",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.3,
+            "passed": true
+          },
+          {
+            "case": "docker-required-python-plus",
+            "required_skill": "Docker",
+            "optional_skill": "Python",
+            "required_importance": 0.95,
+            "optional_importance": 0.7,
+            "passed": true
+          },
+          {
+            "case": "python-core-docker-mentioned",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.95,
+            "optional_importance": 0.2,
+            "passed": true
+          },
+          {
+            "case": "python-primary-english-mixed",
+            "required_skill": "Python",
+            "optional_skill": "Docker",
+            "required_importance": 0.9,
+            "optional_importance": 0.6,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "stability": {
+    "passed": true,
+    "tolerance": 0.1,
+    "cases": [
+      {
+        "case": "python-required-docker-nice-to-have",
+        "orders": [
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ]
+        ],
+        "max_importance_delta": 0.1,
+        "required_importance_delta": 0.0,
+        "tolerance": 0.1,
+        "complete": true,
+        "order_stable": true,
+        "within_tolerance": true,
+        "passed": true
+      },
+      {
+        "case": "python-required-docker-plus",
+        "orders": [
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ]
+        ],
+        "max_importance_delta": 0.1,
+        "required_importance_delta": 0.0,
+        "tolerance": 0.1,
+        "complete": true,
+        "order_stable": true,
+        "within_tolerance": true,
+        "passed": true
+      },
+      {
+        "case": "docker-required-python-plus",
+        "orders": [
+          [
+            "Docker",
+            "Python"
+          ],
+          [
+            "Docker",
+            "Python"
+          ],
+          [
+            "Docker",
+            "Python"
+          ]
+        ],
+        "max_importance_delta": 0.0,
+        "required_importance_delta": 0.0,
+        "tolerance": 0.1,
+        "complete": true,
+        "order_stable": true,
+        "within_tolerance": true,
+        "passed": true
+      },
+      {
+        "case": "python-core-docker-mentioned",
+        "orders": [
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ]
+        ],
+        "max_importance_delta": 0.0,
+        "required_importance_delta": 0.0,
+        "tolerance": 0.1,
+        "complete": true,
+        "order_stable": true,
+        "within_tolerance": true,
+        "passed": true
+      },
+      {
+        "case": "python-primary-english-mixed",
+        "orders": [
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ],
+          [
+            "Python",
+            "Docker"
+          ]
+        ],
+        "max_importance_delta": 0.3,
+        "required_importance_delta": 0.0,
+        "tolerance": 0.1,
+        "complete": true,
+        "order_stable": true,
+        "within_tolerance": true,
+        "passed": true
+      }
+    ]
+  }
+}

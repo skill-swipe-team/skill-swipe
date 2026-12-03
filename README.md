@@ -429,7 +429,29 @@ The full run exits with a non-zero status if precision or recall is below the
 threshold and writes `data/ml/nfr07_report.json` with aggregate metrics and
 per-example `missing`, `extra`, and `unknown` skills.
 
-The committed report from the current `deepseek/deepseek-chat-v3.1` run is
-precision `1.000`, recall `0.938`, F1 `0.968` on all 30 examples. Unknown names
-returned by the model are listed in the report and do not become false
-positives.
+The committed report from the current `deepseek/deepseek-chat-v3.1` /
+`skill_extraction.v2` run is precision `1.000`, recall `0.933`, F1 `0.965` on
+all 30 examples; `generated_at` is `2026-12-03`. Unknown names returned by the
+model are listed in the report and do not become false positives.
+
+## Importance and stability evaluation
+
+`data/ml/importance_cases.json` covers required versus optional wording, for
+example “Python обязателен, Docker — плюс”. The SSK-30 evaluator checks that the
+required skill always has higher importance, runs the same cases three times at
+`temperature=0`, compares importance order, and records the maximum importance
+delta. The accepted repeatability tolerance is `0.1`.
+
+```bash
+python -m backend.ml.evaluate_importance
+```
+
+The command writes `data/ml/importance_report.json` with model, prompt version,
+`model_version`, `generated_at`, all runs, ordering checks and importance deltas.
+Unit tests use a fake extractor, so they do not require a real token.
+
+The committed live run (`2026-12-03`, DeepSeek v3.1, prompt v2, 3 runs) passes:
+required importance is always higher, the order is stable in every case, and
+the required-skill delta is `0.0`. Optional Docker importance varied by up to
+`0.3` between runs; the report records it as `max_importance_delta`, while the
+`0.1` tolerance applies to the required skill.
