@@ -14,6 +14,7 @@ an arbitrary skill.
 from __future__ import annotations
 
 import csv
+import re
 import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
@@ -49,6 +50,7 @@ class SkillDictionary:
 
     canonical_names: tuple[str, ...]
     canonical_by_key: dict[str, str]
+    aliases: tuple[tuple[str, str], ...] = ()
 
     @classmethod
     def load(
@@ -62,6 +64,7 @@ class SkillDictionary:
         skill_name_by_id: dict[str, str] = {}
         canonical_names: list[str] = []
         canonical_by_key: dict[str, str] = {}
+        aliases: list[tuple[str, str]] = []
 
         for row in skill_rows:
             skill_id = row["id"].strip()
@@ -76,6 +79,7 @@ class SkillDictionary:
             skill_name_by_id[skill_id] = name
             canonical_names.append(name)
             _add_alias(canonical_by_key, name, name)
+            aliases.append((name, name))
 
         with synonyms_path.open(encoding="utf-8-sig", newline="") as file:
             synonym_rows = list(csv.DictReader(file))
@@ -87,9 +91,13 @@ class SkillDictionary:
                 continue
             if skill_id not in skill_name_by_id:
                 raise ValueError(f"Unknown skill id in synonyms: {skill_id}")
-            _add_alias(canonical_by_key, synonym, skill_name_by_id[skill_id])
+            canonical = skill_name_by_id[skill_id]
+            _add_alias(canonical_by_key, synonym, canonical)
+            aliases.append((synonym, canonical))
 
-        return cls(tuple(canonical_names), canonical_by_key)
+        return cls(
+            tuple(canonical_names), canonical_by_key, tuple(dict.fromkeys(aliases))
+        )
 
     def normalize(self, name: str) -> str | None:
         """Return the canonical skill name, or ``None`` for an unknown name."""
@@ -99,6 +107,31 @@ class SkillDictionary:
         if not key:
             return None
         return self.canonical_by_key.get(key)
+
+    def find_skills(self, text: str) -> tuple[str, ...]:
+        """Return canonical skills mentioned in *text* for the LLM fallback."""
+        matches: list[tuple[int, int, str]] = []
+        for alias, canonical in self.aliases:
+            for match in _alias_pattern(alias).finditer(text):
+                matches.append((match.start(), match.end(), canonical))
+
+        # Prefer the longest alias so "C#" does not also produce "C".
+        matches.sort(key=lambda item: (-(item[1] - item[0]), item[0]))
+        accepted: list[tuple[int, int, str]] = []
+        for candidate in matches:
+            start, end, _ = candidate
+            if any(
+                start < other_end and other_start < end
+                for other_start, other_end, _ in accepted
+            ):
+                continue
+            accepted.append(candidate)
+
+        found: list[str] = []
+        for _, _, canonical in sorted(accepted, key=lambda item: item[0]):
+            if canonical not in found:
+                found.append(canonical)
+        return tuple(found)
 
 
 def _add_alias(index: dict[str, str], alias: str, canonical: str) -> None:
@@ -111,6 +144,11 @@ def _add_alias(index: dict[str, str], alias: str, canonical: str) -> None:
             f"Ambiguous skill alias {alias!r}: {existing!r} and {canonical!r}"
         )
     index[key] = canonical
+
+
+@lru_cache(maxsize=4096)
+def _alias_pattern(alias: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<!\w){re.escape(alias)}(?!\w)", re.IGNORECASE)
 
 
 @lru_cache(maxsize=1)
