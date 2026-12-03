@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/test-results/
+frontend/.test-dist/

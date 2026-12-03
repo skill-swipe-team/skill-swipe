@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SkillSwipe: start PostgreSQL",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "-d", "--wait", "postgres"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

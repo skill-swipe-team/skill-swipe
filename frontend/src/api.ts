@@ -1,0 +1,61 @@
+export interface User {
+  id: number;
+  telegram_id: number;
+  username: string | null;
+  active_mode: "expert" | "owner" | null;
+}
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+  ) {
+    super(code);
+  }
+}
+
+const base = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+let token: string | undefined;
+
+async function request<T>(
+  path: string,
+  options: RequestInit,
+  protectedRoute = false,
+): Promise<T> {
+  const headers = new Headers(options.headers);
+  if (protectedRoute) {
+    if (!token) throw new ApiError(401, "INVALID_ACCESS_TOKEN");
+    headers.set("Authorization", "Bearer " + token);
+  }
+  const response = await fetch(base + "/api/v1" + path, {
+    ...options,
+    headers,
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new ApiError(response.status, error.detail);
+  }
+  return response.json();
+}
+
+export async function authenticate(
+  initData: string,
+  signal: AbortSignal,
+): Promise<User> {
+  token = undefined;
+  const session = await request<{ access_token: string }>("/auth/telegram", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ init_data: initData }),
+    signal,
+  });
+  if (!session.access_token) throw new Error("Missing session");
+  token = session.access_token;
+  try {
+    return await request<User>("/users/me", { signal }, true);
+  } catch (error) {
+    token = undefined;
+    throw error;
+  }
+}
