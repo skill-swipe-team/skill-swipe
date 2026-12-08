@@ -434,6 +434,27 @@ The committed report from the current `deepseek/deepseek-chat-v3.1` /
 all 30 examples; `generated_at` is `2026-12-03`. Unknown names returned by the
 model are listed in the report and do not become false positives.
 
+## Resume skill extraction
+
+Start the backend against the migrated PostgreSQL database and authorize in
+Swagger at `/docs` with a user JWT. Under **Resumes**, select
+`POST /api/v1/resumes/me/extract` and upload a synthetic PDF or DOCX in the
+multipart field `file`. The limits are 5 MiB per file, 30 PDF pages and
+50,000 extracted characters. Image-only PDFs require a text layer.
+
+The endpoint runs ML-1 dictionary extraction locally using the current
+PostgreSQL skills and synonyms. A successful response contains
+`skills` (database IDs and names) and `model_version: dictionary-fallback-v1`.
+It replaces the authenticated user's skills atomically. Read the resulting
+selection with `GET /api/v1/users/me/skills`. Files and text exist only in
+memory during processing. No OpenRouter key is needed.
+
+An oversized file returns 413, an unsupported extension returns 415, and a
+missing, unreadable or textless document returns 422. A document without a
+recognized skill returns 422 with `detail: NO_SKILLS_FOUND`. Failed uploads
+preserve the prior selection. Set `SSK7_TEST_POSTGRES=1` when running
+`python -m pytest backend/tests/test_resumes_api.py` to include the database test.
+
 ## Importance and stability evaluation
 
 `data/ml/importance_cases.json` covers required versus optional wording, for
