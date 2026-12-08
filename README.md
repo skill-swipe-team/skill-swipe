@@ -438,7 +438,7 @@ model are listed in the report and do not become false positives.
 
 Start the backend against the migrated PostgreSQL database and authorize in
 Swagger at `/docs` with a user JWT. Under **Resumes**, select
-`POST /api/v1/resumes/me/extract` and upload a synthetic PDF or DOCX in the
+`POST /api/v1/resumes/me/extract` and upload your PDF or DOCX resume in the
 multipart field `file`. The limits are 5 MiB per file, 30 PDF pages and
 50,000 extracted characters. Image-only PDFs require a text layer.
 

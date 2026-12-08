@@ -1,6 +1,6 @@
 import os
 import secrets
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,13 +8,54 @@ from fastapi.testclient import TestClient
 from backend.auth.jwt import issue_token
 from backend.database import get_connection
 from backend.main import app
+from backend.ml import api as ml_api
 from backend.ml.evaluation import ExtractedSkill
+from backend.ml.openrouter import LLMResult, LLMUsage
 from backend.services import resume_processing
 from backend.services.resume_parser import MAX_FILE_BYTES
 from backend.tests.test_resume_parser import docx_bytes, pdf_bytes
 
 URL = "/api/v1/resumes/me/extract"
 ME = "/api/v1/users/me/skills"
+
+
+@pytest.mark.parametrize(
+    "filename,create_file", [("mine.pdf", pdf_bytes), ("mine.docx", docx_bytes)]
+)
+def test_personal_upload_runs_ml_with_consent(api, monkeypatch, filename, create_file):
+    client, headers, save = api
+    route = "/api/v1/resumes/test/extract"
+    model = Mock()
+    model.extract.return_value = LLMResult(
+        skills=[ExtractedSkill(name="Python", importance=0.9)],
+        model_version="test-model",
+        usage=LLMUsage(),
+        latency_ms=1,
+    )
+    monkeypatch.setitem(app.dependency_overrides, ml_api.llm_client, lambda: model)
+    text = "My experience includes Python and Docker."
+    files = {"file": (filename, create_file(text))}
+    assert client.post(route, files=files).status_code == 401
+    rejected = client.post(
+        route,
+        headers=headers,
+        files=files,
+    )
+    assert (
+        rejected.status_code == 403
+        and rejected.json()["detail"] == "LLM_PROCESSING_CONSENT_REQUIRED"
+    )
+    model.extract.assert_not_called()
+    result = client.post(
+        route, params={"llm_processing": "true"}, files=files, headers=headers
+    )
+    assert result.json() == {
+        "skills": [{"name": "Python", "importance": 0.9}],
+        "model_version": "test-model",
+    }
+    model.extract.assert_called_once()
+    assert model.extract.call_args.args == (text,)
+    save.assert_not_awaited()
 
 
 def test_maps_only_known_extraction_results(monkeypatch):

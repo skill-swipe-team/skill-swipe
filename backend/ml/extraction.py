@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 
 from backend.ml.config import LLMConfig
@@ -67,6 +68,7 @@ async def run_extraction(
     config: LLMConfig,
     client: LLMClient | None = None,
     store: LLMCallStore | None = None,
+    user_id: int | None = None,
     dictionary: SkillDictionary | None = None,
 ) -> ExtractionOutcome:
     """Run the LLM path and fall back to the dictionary when it is unavailable."""
@@ -78,8 +80,20 @@ async def run_extraction(
             config=config,
             client=client,
             store=store,
+            user_id=user_id,
         )
-    except (OpenRouterError, TimeoutError, ValueError):
+    except (OpenRouterError, TimeoutError, ValueError) as error:
+        if isinstance(error, OpenRouterError):
+            reason = error.reason
+        elif isinstance(error, TimeoutError):
+            reason = "timeout"
+        else:
+            reason = "invalid_value"
+        logging.getLogger(__name__).warning(
+            "ML extraction used dictionary fallback: reason=%s http_status=%s",
+            reason,
+            getattr(error, "status_code", None),
+        )
         return ExtractionOutcome(
             skills=fallback_extract_skills(text, index),
             model_version=FALLBACK_MODEL_VERSION,

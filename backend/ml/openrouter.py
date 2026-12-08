@@ -36,9 +36,11 @@ class OpenRouterError(RuntimeError):
         *,
         status_code: int | None = None,
         retryable: bool = False,
+        reason: str = "provider_error",
     ) -> None:
         super().__init__(message)
         self.status_code = status_code
+        self.reason = reason
         self.retryable = retryable
 
 
@@ -143,7 +145,9 @@ def _parse_content(api_response: object) -> list[ExtractedSkill]:
         return skills
     except (KeyError, IndexError, TypeError, json.JSONDecodeError, ValueError) as error:
         raise OpenRouterError(
-            f"Could not parse model response: {error}", retryable=True
+            f"Could not parse model response: {error}",
+            retryable=True,
+            reason="invalid_model_response",
         ) from error
 
 
@@ -175,16 +179,23 @@ def _post_once(request: Request, timeout: float) -> object:
         raise OpenRouterError(
             f"OpenRouter returned HTTP {error.code}",
             status_code=error.code,
+            reason="provider_http_error",
             retryable=retryable,
         ) from error
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
         raise OpenRouterError(
-            f"Could not parse provider response: {error}", retryable=True
+            f"Could not parse provider response: {error}",
+            retryable=True,
+            reason="invalid_provider_response",
         ) from error
     except (URLError, TimeoutError, OSError) as error:
         reason = getattr(error, "reason", error)
         raise OpenRouterError(
-            f"Could not reach OpenRouter: {reason}", retryable=True
+            f"Could not reach OpenRouter: {reason}",
+            retryable=True,
+            reason="timeout"
+            if isinstance(reason, TimeoutError)
+            else "connection_error",
         ) from error
 
 
@@ -203,7 +214,7 @@ def extract_skills_result(
 ) -> LLMResult:
     """Call OpenRouter and return skills plus usage and latency metadata."""
     if not token:
-        raise OpenRouterError("OPENROUTER_TOKEN is not set")
+        raise OpenRouterError("OPENROUTER_TOKEN is not set", reason="missing_token")
     if not text.strip():
         raise ValueError("Text must not be empty")
 

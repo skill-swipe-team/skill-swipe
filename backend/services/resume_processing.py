@@ -1,3 +1,5 @@
+import logging
+
 import asyncpg
 from starlette.concurrency import run_in_threadpool
 
@@ -36,6 +38,9 @@ async def process_resume(
         saved = await replace_user_skills(connection, user_id, skill_ids)
     except InvalidSkillIds:
         raise ResumeError(409, "SKILL_DICTIONARY_CHANGED") from None
+    logging.getLogger("uvicorn.error").info(
+        "Resume extraction used local dictionary: reason=resume_local_only"
+    )
     return {
         "skills": [dict(row) for row in saved],
         "model_version": FALLBACK_MODEL_VERSION,
