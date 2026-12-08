@@ -1,18 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  AlertCircle,
-  Blocks,
-  Braces,
-  BriefcaseBusiness,
-  Compass,
-  FileText,
-  Fingerprint,
-  Layers,
-  LockKeyhole,
-  Send,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { AlertCircle, Fingerprint, Send } from "lucide-react";
+import { Mark } from "./Home";
+import { ResumeWorkspace } from "./ResumeWorkspace";
 import { ApiError, authenticate, type User } from "./api";
 import { botUrl, isPreview, telegram } from "./telegram";
 
@@ -26,123 +15,6 @@ const developer: User = {
   username: "developer",
   active_mode: "expert",
 };
-
-function Mark() {
-  return (
-    <span aria-hidden="true" className="mark">
-      <Layers size={22} strokeWidth={2.2} />
-    </span>
-  );
-}
-
-function Home({ user }: { user: User }) {
-  const owner = user.active_mode === "owner";
-  const mode = owner
-    ? "Ищу экспертов"
-    : user.active_mode === "expert"
-      ? "Ищу проект"
-      : "Режим не выбран";
-  const sections = [
-    {
-      Icon: FileText,
-      name: "Моё резюме",
-      note: "Загрузка и обработка резюме",
-      tint: "violet",
-    },
-    {
-      Icon: Blocks,
-      name: "Мои навыки",
-      note: "Навыки из твоего резюме",
-      tint: "mint",
-    },
-    {
-      Icon: Compass,
-      name: owner ? "Поиск экспертов" : "Поиск проектов",
-      note: owner ? "Подбор экспертов для команды" : "Подбор подходящих команд",
-      tint: "apricot",
-    },
-  ];
-  return (
-    <main className="home">
-      <header className="bar">
-        <span className="brand">
-          <Mark />
-          SkillSwipe
-        </span>
-        <span className="avatar" aria-label="Профиль">
-          <UserRound size={20} />
-        </span>
-      </header>
-      <section className="intro">
-        <p>Добро пожаловать в SkillSwipe</p>
-        <h1>
-          Привет
-          {user.username && (
-            <>
-              , <span>@{user.username}</span>
-            </>
-          )}
-          ! <small>👋</small>
-        </h1>
-      </section>
-      <section className="mode">
-        <div className="mode-copy">
-          <span className="mode-icon">
-            <BriefcaseBusiness size={19} />
-          </span>
-          <p>Твой текущий режим</p>
-          <h2>{mode}</h2>
-        </div>
-        <div className="art" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <div className="card back" />
-          <div className="card front">
-            <Sparkles size={26} />
-            <b />
-            <b />
-          </div>
-        </div>
-      </section>
-      <section className="sections">
-        <div className="section-head">
-          <h2>Мои разделы</h2>
-          <span>
-            <LockKeyhole size={13} />В разработке
-          </span>
-        </div>
-        <ul>
-          {sections.map(({ Icon, name, note, tint }) => (
-            <li key={name}>
-              <span className={"tile-icon " + tint}>
-                <Icon size={24} />
-              </span>
-              <div>
-                <h3>{name}</h3>
-                <p>{note}</p>
-              </div>
-              <LockKeyhole
-                className="lock"
-                size={15}
-                aria-label="В разработке"
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-      {isPreview && (
-        <aside className="dev">
-          <Braces size={21} />
-          <div>
-            <strong>Режим разработки</strong>
-            <p>Локальный предпросмотр без подключения к Telegram.</p>
-          </div>
-        </aside>
-      )}
-    </main>
-  );
-}
 
 function BotLink({ label }: { label: string }) {
   const url = botUrl;
@@ -225,7 +97,19 @@ export function App() {
       cleanup();
     };
   }, [attempt]);
-  if (state.page === "home") return <Home user={state.user} />;
+  if (state.page === "home")
+    return (
+      <ResumeWorkspace
+        user={state.user}
+        onExpired={() =>
+          set({
+            page: "error",
+            message: "Сессия завершилась. Необходимо повторно войти.",
+            reopen: true,
+          })
+        }
+      />
+    );
   if (state.page === "loading")
     return (
       <main className="status" role="status">
