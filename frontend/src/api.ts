@@ -14,6 +14,32 @@ export class ApiError extends Error {
   }
 }
 
+export interface Skill {
+  id: number;
+  name: string;
+}
+
+export interface SkillList {
+  skills: Skill[];
+}
+
+export interface ResumeExtractionResult extends SkillList {
+  model_version: string;
+}
+
+export function getMySkills(signal?: AbortSignal): Promise<SkillList> {
+  return request("/users/me/skills", { signal }, true);
+}
+
+export function extractResume(
+  file: File,
+  signal?: AbortSignal,
+): Promise<ResumeExtractionResult> {
+  const body = new FormData();
+  body.append("file", file);
+  return request("/resumes/me/extract", { method: "POST", body, signal }, true);
+}
+
 const base = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 let token: string | undefined;
 
@@ -34,7 +60,10 @@ async function request<T>(
   });
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new ApiError(response.status, error.detail);
+    throw new ApiError(
+      response.status,
+      typeof error?.detail === "string" ? error.detail : "REQUEST_FAILED",
+    );
   }
   return response.json();
 }

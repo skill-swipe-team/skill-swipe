@@ -77,12 +77,19 @@ the **Открыть SkillSwipe** Web App button. With no HTTPS address configur
 the bot displays a development notice. The commands `/profile`, `/feed` and
 `/matches` use the same URL with a `section` query parameter for the frontend.
 
-### Mini App (SSK-6)
+### Telegram Mini App
 
 The Mini App uses React, TypeScript, Vite and the official Telegram Web App
-JavaScript SDK. The three home cards are placeholders for SSK-9. A browser
-running the Vite development server can preview the home screen without a
-Telegram account, database or API. This preview does not request or issue a JWT.
+JavaScript SDK. **Загрузить резюме** submits a PDF or DOCX (up to 5 MiB) to
+`POST /api/v1/resumes/me/extract`. Successful processing replaces the user's
+skills. **Мои навыки** displays the saved selection from
+`GET /api/v1/users/me/skills`. The Mini App uses local dictionary extraction.
+
+The Vite development server offers an offline demo in a browser. Open
+`/?demo=empty` to start with an empty skill list or `/?demo=error` to simulate
+a failed upload and retry it. Demo files stay in the browser and reloading
+resets the demo. In Telegram, the profile link opens the saved skills or the
+upload form for a user with no skills.
 
 From the project root, with Node.js 24 LTS and npm on PATH:
 
