@@ -16,6 +16,7 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from backend.api.auth import router as auth_router
+from backend.api.skills import router as skills_router
 from backend.bot.runtime import polling
 from backend.database import environment
 from backend.database import lifespan as database_lifespan
@@ -52,10 +53,11 @@ app.add_middleware(
         for origin in origins.split(",")
         if origin.strip() and "*" not in origin
     ],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT"],
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth_router)
+app.include_router(skills_router)
 app.include_router(ml_router)
 
 
