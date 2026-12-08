@@ -58,8 +58,12 @@ def test_fallback_extracts_dictionary_aliases_and_ignores_substrings():
     assert all(skill.importance == 0.5 for skill in skills)
 
 
-def test_run_extraction_uses_fallback_on_provider_error():
-    client = FakeClient(error=OpenRouterError("provider down"))
+def test_run_extraction_uses_fallback_on_provider_error(caplog):
+    client = FakeClient(
+        error=OpenRouterError(
+            "private provider details", status_code=429, reason="provider_http_error"
+        )
+    )
 
     outcome = asyncio.run(
         run_extraction(
@@ -71,6 +75,9 @@ def test_run_extraction_uses_fallback_on_provider_error():
     )
 
     assert client.calls == 1
+    assert "reason=provider_http_error http_status=429" in caplog.text
+    assert "private provider details" not in caplog.text
+    assert "Python, FastAPI" not in caplog.text
     assert outcome.fallback is True
     assert outcome.model_version == FALLBACK_MODEL_VERSION
     assert [skill.name for skill in outcome.skills] == ["Python", "FastAPI"]

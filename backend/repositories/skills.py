@@ -5,6 +5,14 @@ class InvalidSkillIds(ValueError):
     pass
 
 
+async def get_dictionary_rows(connection: asyncpg.Connection):
+    return await connection.fetch(
+        """SELECT s.id, s.name, ss.synonym FROM skills s
+           LEFT JOIN skill_synonyms ss ON ss.skill_id = s.id
+           ORDER BY s.id, ss.id"""
+    )
+
+
 async def search_skills(
     connection: asyncpg.Connection, query: str, limit: int, offset: int
 ):
