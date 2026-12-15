@@ -26,6 +26,8 @@ function errorMessage(error: unknown) {
     return "Файл слишком большой. Максимальный размер — 5 МБ.";
   if (error.status === 415) return "Поддерживаются только файлы PDF и DOCX.";
   const messages: Record<string, string> = {
+    UNREADABLE_RESPONSE:
+      "Сервер ответил, но прочитать результат не удалось. Открой приложение заново и проверь «Мои навыки».",
     TEXT_EXTRACTION_FAILED:
       "Не удалось прочитать текст резюме. Попробуй другой файл.",
     TEXT_TOO_LONG: "В резюме слишком много текста для обработки.",
@@ -95,6 +97,10 @@ export function ResumeWorkspace({
     upload.current = controller;
     setBusy(true);
     setUploadError("");
+    const attemptId = crypto
+      .getRandomValues(new Uint32Array(1))[0]
+      .toString(16)
+      .padStart(8, "0");
     try {
       let rows: Skill[];
       if (isPreview) {
@@ -105,7 +111,7 @@ export function ResumeWorkspace({
         }
         rows = demoSkills;
       } else {
-        rows = (await extractResume(file, controller.signal)).skills;
+        rows = (await extractResume(file, attemptId, controller.signal)).skills;
       }
       if (!controller.signal.aborted) {
         setSkills(rows);
@@ -115,7 +121,12 @@ export function ResumeWorkspace({
     } catch (error) {
       if (controller.signal.aborted) return;
       if (error instanceof ApiError && error.status === 401) onExpired();
-      else setUploadError(errorMessage(error));
+      else
+        setUploadError(
+          isPreview
+            ? errorMessage(error)
+            : errorMessage(error) + " Код попытки: " + attemptId,
+        );
     } finally {
       upload.current = null;
       if (!controller.signal.aborted) setBusy(false);

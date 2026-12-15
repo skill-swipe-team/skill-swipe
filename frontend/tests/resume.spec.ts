@@ -45,6 +45,11 @@ test("upload replaces skills with a single authenticated multipart request", asy
   page,
 }) => {
   await login(page);
+  const uploads: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.endsWith("/resumes/me/extract"))
+      uploads.push(request.url());
+  });
   await page.goto(prod);
   await expect(
     page.getByRole("button", { name: /Поиск экспертов/ }),
@@ -55,14 +60,20 @@ test("upload replaces skills with a single authenticated multipart request", asy
   ).toBeVisible();
   const submit = page.getByRole("button", { name: "Извлечь навыки" });
   await expect(submit).toBeDisabled();
-  await fileInput(page).setInputFiles(sample);
-  await expect(page.getByText(sample.name)).toBeVisible();
+  const pdf = {
+    ...sample,
+    name: "резюме.pdf",
+    buffer: Buffer.alloc(601000, "x"),
+  };
+  await fileInput(page).setInputFiles(pdf);
+  await expect(page.getByText(pdf.name)).toBeVisible();
+  expect(uploads).toEqual([]);
   let requests = 0;
   let finish!: () => void;
   const gate = new Promise<void>((resolve) => {
     finish = resolve;
   });
-  await page.route("**/api/v1/resumes/me/extract", async (r) => {
+  await page.route("**/api/v1/resumes/me/extract?*", async (r) => {
     requests++;
     const req = r.request();
     expect(req.method()).toBe("POST");
@@ -71,8 +82,9 @@ test("upload replaces skills with a single authenticated multipart request", asy
       "multipart/form-data; boundary=",
     );
     expect(req.postDataBuffer()?.toString()).toContain(
-      'name="file"; filename="resume.pdf"',
+      'name="file"; filename="резюме.pdf"',
     );
+    expect(req.postDataBuffer()?.includes(pdf.buffer)).toBe(true);
     await gate;
     await r.fulfill({
       json: {
@@ -141,6 +153,7 @@ for (const [code, message] of [
   ["NO_SKILLS_FOUND", "Не удалось найти навыки"],
   ["TEXT_EXTRACTION_FAILED", "Не удалось прочитать текст"],
   ["network", "Не удалось связаться с сервером"],
+  ["invalid-response", "Сервер ответил, но прочитать результат не удалось"],
 ]) {
   test("retry after " + code, async ({ page }) => {
     await login(page, []);
@@ -150,11 +163,15 @@ for (const [code, message] of [
     await page.getByRole("button", { name: "Загрузить резюме" }).click();
     await fileInput(page).setInputFiles(sample);
     let attempt = 0;
-    await page.route("**/resumes/me/extract", (r) => {
+    let attemptId = "";
+    await page.route("**/resumes/me/extract?*", (r) => {
+      attemptId = new URL(r.request().url()).searchParams.get("attempt") ?? "";
       if (++attempt === 1)
         return code === "network"
           ? r.abort()
-          : r.fulfill({ status: 422, json: { detail: code } });
+          : code === "invalid-response"
+            ? r.fulfill({ status: 200, body: "<html></html>" })
+            : r.fulfill({ status: 422, json: { detail: code } });
       return r.fulfill({
         json: { skills: saved, model_version: "dictionary-fallback-v1" },
       });
@@ -162,6 +179,8 @@ for (const [code, message] of [
     const submit = page.getByRole("button", { name: "Извлечь навыки" });
     await submit.click();
     await expect(page.getByRole("alert")).toContainText(message);
+    expect(attemptId).toMatch(/^[a-f0-9]{8}$/);
+    await expect(page.getByRole("alert")).toContainText(attemptId);
     await submit.click();
     await expect(page.getByText("Найдено навыков: 2")).toBeVisible();
   });

@@ -20,7 +20,7 @@ export function ResumeUpload({
   const [invalid, setInvalid] = useState("");
   const input = useRef<HTMLInputElement>(null);
 
-  function choose(candidate: File | null) {
+  async function choose(candidate: File | null) {
     let message = "";
     if (candidate) {
       if (!/\.(pdf|docx)$/i.test(candidate.name))
@@ -31,8 +31,27 @@ export function ResumeUpload({
     }
     clearError();
     setInvalid(message);
-    setFile(message ? null : candidate);
-    if (input.current) input.current.value = "";
+    setFile(null);
+    const picker = input.current;
+    if (!picker) return;
+    if (!candidate || message) {
+      picker.value = "";
+      return;
+    }
+    try {
+      // Keep a bounded in-memory copy independent of the WebView's file picker.
+      const bytes = await candidate.arrayBuffer();
+      if (input.current === picker && picker.files?.[0] === candidate) {
+        setFile(new File([bytes], candidate.name, { type: candidate.type }));
+      }
+    } catch {
+      if (input.current === picker && picker.files?.[0] === candidate) {
+        setInvalid(
+          "Не удалось открыть выбранный файл. Сохрани его на устройство и выбери ещё раз.",
+        );
+        picker.value = "";
+      }
+    }
   }
 
   if (busy)

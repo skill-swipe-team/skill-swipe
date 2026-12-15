@@ -33,11 +33,16 @@ export function getMySkills(signal?: AbortSignal): Promise<SkillList> {
 
 export function extractResume(
   file: File,
+  attempt: string,
   signal?: AbortSignal,
 ): Promise<ResumeExtractionResult> {
   const body = new FormData();
   body.append("file", file);
-  return request("/resumes/me/extract", { method: "POST", body, signal }, true);
+  return request(
+    "/resumes/me/extract?attempt=" + encodeURIComponent(attempt),
+    { method: "POST", body, signal },
+    true,
+  );
 }
 
 const base = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
@@ -65,7 +70,11 @@ async function request<T>(
       typeof error?.detail === "string" ? error.detail : "REQUEST_FAILED",
     );
   }
-  return response.json();
+  try {
+    return await response.json();
+  } catch {
+    throw new ApiError(response.status, "UNREADABLE_RESPONSE");
+  }
 }
 
 export async function authenticate(
