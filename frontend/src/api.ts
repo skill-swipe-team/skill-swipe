@@ -1,6 +1,5 @@
 export interface User {
   id: number;
-  telegram_id: number;
   username: string | null;
   active_mode: "expert" | "owner" | null;
 }
@@ -82,14 +81,20 @@ export async function authenticate(
   signal: AbortSignal,
 ): Promise<User> {
   token = undefined;
-  const session = await request<{ access_token: string }>("/auth/telegram", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ init_data: initData }),
-    signal,
-  });
+  const session = await request<{ access_token: string; user?: User }>(
+    "/auth/telegram",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ init_data: initData }),
+      signal,
+    },
+  );
   if (!session.access_token) throw new Error("Missing session");
+  if (signal.aborted) throw new DOMException("Login cancelled", "AbortError");
   token = session.access_token;
+  // The login response already contains the fields used by the home screen.
+  if (session.user) return session.user;
   try {
     return await request<User>("/users/me", { signal }, true);
   } catch (error) {

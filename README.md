@@ -124,9 +124,26 @@ if not dotenv_values(".env").get("JWT_SECRET_KEY"):
 24-hour age and five minutes of clock skew, and looks up the existing user and
 consent. A successful response contains an HS256 access token with the internal
 user ID, issue time and expiry. `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to
-60. The frontend keeps the token in memory and requests `GET /api/v1/users/me`
-with Bearer authentication. Unknown users and users without consent return to
+60. The frontend keeps the token in memory and renders the user summary from
+the login response. Older responses without a summary trigger a protected
+`GET /api/v1/users/me` request. Unknown users and users without consent return to
 the bot. The API-only Uvicorn command supports the same endpoints.
+
+#### Mini App startup timing
+
+The Telegram launch profile and `npm run preview` log `[MiniApp] requested`
+when Vite receives the HTML request. Match its random `id` to the
+`[MiniApp] startup` line. The WebView reports UTC timestamps and `total_ms`
+from navigation start until the first interactive screen has had a chance to
+paint. A profile link includes the initial skills request. Check `outcome`
+for the screen, registration or the stage that failed. Retries have a new
+`attempt` number and measure time from the retry.
+
+`html_ms` and `app_ms` are elapsed times to receiving HTML and starting login.
+`sdk_wait_ms` measures the remaining wait for the preloaded Telegram SDK.
+`auth_ms` and `skills_ms` measure the corresponding API calls. Compare
+`total_ms` against the 3,000 ms target in NFR-01. The WebView console also
+logs these diagnostics when the host or browser lacks Server-Timing support.
 
 To test in Telegram:
 

@@ -13,6 +13,9 @@ const saved = [
 ];
 
 async function login(page: Page, skills = saved, theme = "light") {
+  await page.route("https://telegram.org/js/telegram-web-app.js", (r) =>
+    r.fulfill({ contentType: "application/javascript", body: "" }),
+  );
   await page.addInitScript((colorScheme) => {
     Object.assign(window, {
       Telegram: {
@@ -28,10 +31,12 @@ async function login(page: Page, skills = saved, theme = "light") {
     });
   }, theme);
   await page.route("**/api/v1/auth/telegram", (r) =>
-    r.fulfill({ json: { access_token: "fixture" } }),
-  );
-  await page.route("**/api/v1/users/me", (r) =>
-    r.fulfill({ json: { id: 5, username: "test", active_mode: "owner" } }),
+    r.fulfill({
+      json: {
+        access_token: "fixture",
+        user: { id: 5, username: "test", active_mode: "owner" },
+      },
+    }),
   );
   await page.route("**/api/v1/users/me/skills", (r) => {
     expect(r.request().headers().authorization).toBe("Bearer fixture");
