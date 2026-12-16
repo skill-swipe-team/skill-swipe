@@ -10,6 +10,7 @@ import {
 import { Home } from "./Home";
 import { ResumeUpload } from "./ResumeUpload";
 import { isPreview } from "./telegram";
+import type { Launch } from "./startup";
 
 type Page = "home" | "skills" | "upload" | "profile";
 const params = new URLSearchParams(location.search);
@@ -43,9 +44,11 @@ function errorMessage(error: unknown) {
 
 export function ResumeWorkspace({
   user,
+  launch,
   onExpired,
 }: {
   user: User;
+  launch?: Launch;
   onExpired: () => void;
 }) {
   const [page, setPage] = useState<Page>(
@@ -59,30 +62,44 @@ export function ResumeWorkspace({
   const [success, setSuccess] = useState(false);
   const upload = useRef<AbortController | null>(null);
   const demoError = useRef(demo === "error");
+  const initialPageReady =
+    page !== "profile" && (page === "home" || skills !== null);
 
   useEffect(() => () => upload.current?.abort(), []);
+  useEffect(() => {
+    if (!launch || !initialPageReady) return;
+    // Let the browser paint the initial interactive screen before reporting it.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => launch.finish(page));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [launch, page, initialPageReady]);
   useEffect(() => {
     if (page === "home" || skills !== null) return;
     const controller = new AbortController();
     async function load() {
       try {
-        const rows = isPreview
-          ? demo === "empty"
-            ? []
-            : demoSkills
-          : (await getMySkills(controller.signal)).skills;
+        const fetchSkills = async () => {
+          if (isPreview) return demo === "empty" ? [] : demoSkills;
+          return (await getMySkills(controller.signal)).skills;
+        };
+        const rows =
+          launch && page === "profile"
+            ? await launch.measure("skills_ms", fetchSkills)
+            : await fetchSkills();
         if (controller.signal.aborted) return;
         setSkills(rows);
         if (page === "profile") setPage(rows.length ? "skills" : "upload");
       } catch (error) {
         if (controller.signal.aborted) return;
+        if (page === "profile") launch?.finish("skills_error");
         if (error instanceof ApiError && error.status === 401) onExpired();
         else setLoadError(errorMessage(error));
       }
     }
     void load();
     return () => controller.abort();
-  }, [page, skills, attempt, onExpired]);
+  }, [page, skills, attempt, onExpired, launch]);
 
   function open(next: Page) {
     setLoadError("");

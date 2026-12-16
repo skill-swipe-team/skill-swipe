@@ -4,14 +4,14 @@ import { Mark } from "./Home";
 import { ResumeWorkspace } from "./ResumeWorkspace";
 import { ApiError, authenticate, type User } from "./api";
 import { botUrl, isPreview, telegram } from "./telegram";
+import { startLaunch, type Launch } from "./startup";
 
 type State =
   | { page: "loading" | "registration" }
-  | { page: "home"; user: User }
+  | { page: "home"; user: User; launch?: Launch }
   | { page: "error"; message: string; reopen: boolean };
 const developer: User = {
   id: 0,
-  telegram_id: 0,
   username: "developer",
   active_mode: "expert",
 };
@@ -51,8 +51,10 @@ export function App() {
     const timeout = setTimeout(() => controller.abort(), 20000);
     async function login() {
       set({ page: "loading" });
+      const launch = startLaunch(attempt);
+      let stage: "sdk" | "auth" = "sdk";
       try {
-        const app = await telegram();
+        const app = await launch.measure("sdk_wait_ms", telegram);
         if (!active) return;
         const theme = () => {
           document.documentElement.dataset.theme = app.colorScheme;
@@ -62,9 +64,12 @@ export function App() {
         cleanup = () => app.offEvent("themeChanged", theme);
         app.ready();
         app.expand();
+        stage = "auth";
         if (!app.initData) throw new ApiError(401, "NO_INIT_DATA");
-        const user = await authenticate(app.initData, controller.signal);
-        if (active) set({ page: "home", user });
+        const user = await launch.measure("auth_ms", () =>
+          authenticate(app.initData, controller.signal),
+        );
+        if (active) set({ page: "home", user, launch });
       } catch (err) {
         if (!active) return;
         if (
@@ -72,8 +77,10 @@ export function App() {
           err.status === 403 &&
           ["REGISTRATION_REQUIRED", "CONSENT_REQUIRED"].includes(err.code)
         ) {
+          launch.finish("registration");
           set({ page: "registration" });
         } else {
+          launch.finish(stage === "sdk" ? "sdk_error" : "auth_error");
           const reopen =
             !window.Telegram?.WebApp?.initData ||
             (err instanceof ApiError && err.status === 401);
@@ -101,6 +108,7 @@ export function App() {
     return (
       <ResumeWorkspace
         user={state.user}
+        launch={state.launch}
         onExpired={() =>
           set({
             page: "error",

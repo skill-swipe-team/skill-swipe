@@ -29,13 +29,24 @@ locally. Open [the Mini App preview](http://localhost:5173) and
 dependencies first on a new checkout. **Shift+F5** stops the application sessions.
 Stop the database separately with `docker compose stop postgres`.
 
-For a real Telegram session on this workstation, stop the local profile and
-select **SkillSwipe: в Telegram (HTTPS localhost.run)** instead. This F5 profile
-builds the Mini App, opens a temporary public SSH tunnel to the preview and
-its API proxy, and passes its URL to the bot process. It requires OpenSSH and
-access to localhost.run. Send a fresh `/menu` after startup: Telegram messages
-keep the URL that was in their keyboard when they were sent. The URL lasts
-only while this profile is running.
+For Telegram and Telegram Web on this workstation, stop the current profile
+with **Shift+F5**. Select **SkillSwipe: в Telegram (HTTPS TunnelHunt)** or
+**SkillSwipe: в Telegram (HTTPS localhost.run)** and press **F5**. Both
+profiles require OpenSSH. They build the Mini App, expose the preview and
+its API proxy through a temporary public HTTPS URL and pass it to the bot.
+Send a fresh `/menu` after startup. Older buttons keep the previous URL.
+Open the button inside Telegram or Telegram Web to get signed login data.
+
+Use a test bot, a development database and test files. The tunnel provider
+terminates HTTPS and can see API requests, including Telegram login data
+and uploads. Never use these profiles for production or real resumes.
+
+[TunnelHunt](https://tunnelhunt.ru/) uses SSH port 2222 and limits anonymous
+sessions to 15 minutes and 100 MB. On first use the profile creates a dedicated
+key in the ignored `.tools/tunnelhunt/` folder. For longer sessions register
+only the public `id_ed25519.pub` with the provider. Keep `id_ed25519` private.
+If the provider refuses the connection, the localhost.run profile works
+independently without this key.
 
 For daily development, start PostgreSQL from the project root:
 
@@ -124,9 +135,31 @@ if not dotenv_values(".env").get("JWT_SECRET_KEY"):
 24-hour age and five minutes of clock skew, and looks up the existing user and
 consent. A successful response contains an HS256 access token with the internal
 user ID, issue time and expiry. `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to
-60. The frontend keeps the token in memory and requests `GET /api/v1/users/me`
-with Bearer authentication. Unknown users and users without consent return to
+60. The frontend keeps the token in memory and renders the user summary from
+the login response. Older responses without a summary trigger a protected
+`GET /api/v1/users/me` request. Unknown users and users without consent return to
 the bot. The API-only Uvicorn command supports the same endpoints.
+
+#### Mini App startup timing
+
+The Telegram launch profile and `npm run preview` log `[MiniApp] requested`
+when Vite receives the HTML request. Match its random `id` to the
+`[MiniApp] startup` line. The WebView reports UTC timestamps and `total_ms`
+from navigation start until the first interactive screen has had a chance to
+paint. A profile link includes the initial skills request. Check `outcome`
+for the screen, registration or the stage that failed. Retries have a new
+`attempt` number and measure time from the retry.
+
+`html_ms` and `app_ms` are elapsed times to receiving HTML and starting login.
+`js_ms` and `css_ms` are the longest same-origin bundle downloads of each type
+when Resource Timing is available. These times can overlap and are already
+included in `app_ms`. `js_bytes` and `css_bytes` report browser transfer sizes.
+Zero usually indicates a cache hit. The preview caches versioned JS and CSS
+for one year. Reopening on a different tunnel hostname starts a fresh cache.
+`sdk_wait_ms` measures the remaining wait for the preloaded Telegram SDK.
+`auth_ms` and `skills_ms` measure the corresponding API calls. Compare
+`total_ms` against the 3,000 ms target in NFR-01. The WebView console also
+logs these diagnostics when the host or browser lacks Server-Timing support.
 
 To test in Telegram:
 
