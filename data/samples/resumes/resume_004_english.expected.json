@@ -1,0 +1,230 @@
+{
+  "sample_id": "resume_004",
+  "source_files": [
+    "resume_004_english.docx",
+    "resume_004_english.pdf"
+  ],
+  "edge_case": "Резюме на английском, латиница в имени, USD, формат телефона со скобками, даты «Jan 2021 - Present», сокращения Pg/k8s",
+  "candidate": {
+    "fio": "Dmitry A. Volkov",
+    "last_name": "Volkov",
+    "first_name": "Dmitry",
+    "middle_name": null,
+    "birth_date": null,
+    "city": "Saint Petersburg",
+    "email": "dmitry.volkov.test@example.com",
+    "phone": "+79000000004",
+    "telegram": "@dvolkov_test"
+  },
+  "desired": {
+    "position_text": "Backend Python Developer",
+    "role_id": "R002",
+    "seniority": "senior",
+    "salary_from": 3500,
+    "salary_currency": "USD",
+    "salary_type": "net",
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "Nordic Pay",
+      "position": "Senior Backend Developer",
+      "role_id": "R002",
+      "start": "2021-01",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "DataCraft LLC",
+      "position": "Python Developer",
+      "role_id": "R002",
+      "start": "2018-08",
+      "end": "2020-12",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 8.1,
+    "tolerance": 0.5
+  },
+  "education": [
+    {
+      "institution": "ITMO University",
+      "degree": "BSc",
+      "specialty": "Computer Science",
+      "start_year": 2014,
+      "end_year": 2018
+    }
+  ],
+  "languages": [
+    {
+      "language": "русский",
+      "level": "native"
+    },
+    {
+      "language": "английский",
+      "level": "C1"
+    }
+  ],
+  "skills_expected": [
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": [
+        "Python 3",
+        "Python"
+      ]
+    },
+    {
+      "skill_id": "S039",
+      "name": "Django",
+      "surface_forms": [
+        "Django",
+        "Django REST framework",
+        "DRF"
+      ]
+    },
+    {
+      "skill_id": "S040",
+      "name": "FastAPI",
+      "surface_forms": [
+        "FastAPI"
+      ]
+    },
+    {
+      "skill_id": "S041",
+      "name": "Flask",
+      "surface_forms": [
+        "Flask"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL",
+        "Postgres",
+        "Pg"
+      ]
+    },
+    {
+      "skill_id": "S029",
+      "name": "Redis",
+      "surface_forms": [
+        "Redis"
+      ]
+    },
+    {
+      "skill_id": "S032",
+      "name": "RabbitMQ",
+      "surface_forms": [
+        "RabbitMQ"
+      ]
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker",
+        "Containerised"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes",
+        "k8s"
+      ]
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": [
+        "GitHub Actions"
+      ]
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": [
+        "REST",
+        "REST APIs"
+      ]
+    },
+    {
+      "skill_id": "S064",
+      "name": "Git",
+      "surface_forms": [
+        "Git"
+      ]
+    },
+    {
+      "skill_id": "S068",
+      "name": "Linux",
+      "surface_forms": [
+        "Linux"
+      ]
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": [
+        "pytest"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "English"
+      ],
+      "level": "C1"
+    },
+    {
+      "skill_id": "S059",
+      "name": "Микросервисы",
+      "surface_forms": [
+        "microservices"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "role_fit": {
+    "role_id": "R002",
+    "skills_in_role": [
+      "Python",
+      "Django",
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "Redis",
+      "RabbitMQ",
+      "Docker",
+      "CI/CD",
+      "REST API",
+      "Git",
+      "Linux",
+      "Микросервисы"
+    ],
+    "skills_outside_role": [
+      "Kubernetes",
+      "Автоматизация тестирования",
+      "Английский язык"
+    ]
+  },
+  "format_notes": {
+    "docx": "обычный текстовый документ",
+    "pdf": "скан-изображение без текстового слоя: нужен OCR (английский текст)"
+  },
+  "flags": {
+    "language": "en",
+    "ocr_required_for_pdf": true
+  }
+}

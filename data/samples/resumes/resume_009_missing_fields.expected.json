@@ -1,0 +1,107 @@
+{
+  "sample_id": "resume_009",
+  "source_files": [
+    "resume_009_missing_fields.docx",
+    "resume_009_missing_fields.pdf"
+  ],
+  "edge_case": "Почти пустое резюме: ФИО заглавными, нет должности, города, e-mail, телефона, даты рождения, названия компании, зарплаты — все отсутствующие поля должны быть null, ничего не выдумывать",
+  "candidate": {
+    "fio": "Петров Пётр Петрович",
+    "last_name": "Петров",
+    "first_name": "Пётр",
+    "middle_name": "Петрович",
+    "birth_date": null,
+    "city": null,
+    "email": null,
+    "phone": null,
+    "telegram": "@petrov_pp_test"
+  },
+  "desired": {
+    "position_text": null,
+    "role_id": null,
+    "seniority": null,
+    "salary_from": null,
+    "salary_currency": null,
+    "salary_type": null,
+    "work_format": null
+  },
+  "experience": [
+    {
+      "company": null,
+      "position": "аналитик",
+      "role_id": null,
+      "start": "2020",
+      "end": "2024",
+      "is_current": false,
+      "date_precision": "year",
+      "note": "должность общая, роль однозначно не определяется"
+    }
+  ],
+  "total_experience_years": {
+    "value": 4.0,
+    "tolerance": 1.0
+  },
+  "education": [],
+  "languages": [],
+  "skills_expected": [
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": [
+        "SQL"
+      ]
+    },
+    {
+      "skill_id": "S027",
+      "name": "ClickHouse",
+      "surface_forms": [
+        "ClickHouse"
+      ]
+    },
+    {
+      "skill_id": "S035",
+      "name": "Airflow",
+      "surface_forms": [
+        "Airflow"
+      ]
+    },
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": [
+        "Python"
+      ]
+    },
+    {
+      "skill_id": "S036",
+      "name": "ETL",
+      "surface_forms": [
+        "ETL",
+        "автоматизация загрузки данных"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S107",
+      "name": "Excel",
+      "reason": "в тексте отсутствует"
+    },
+    {
+      "skill_id": "S104",
+      "name": "Tableau",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "role_inferred_from_skills": {
+    "allowed": [
+      "R035",
+      "R030"
+    ],
+    "note": "если система выводит роль по навыкам — допустимы Data-инженер или Аналитик данных; поле desired.role_id в явном виде должно остаться null"
+  },
+  "flags": {
+    "many_nulls": true,
+    "fio_uppercase": true
+  }
+}

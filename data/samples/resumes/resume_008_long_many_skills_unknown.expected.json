@@ -1,0 +1,285 @@
+{
+  "sample_id": "resume_008",
+  "source_files": [
+    "resume_008_long_many_skills_unknown.docx",
+    "resume_008_long_many_skills_unknown.pdf"
+  ],
+  "edge_case": "Длинное (2–3 страницы) резюме: 19+ навыков, один навык повторяется много раз (нужна дедупликация), навыки вне словаря (Julia, Polars, Optuna, Weights & Biases), публикации — не опыт работы",
+  "candidate": {
+    "fio": "Фёдоров Игорь Александрович",
+    "last_name": "Фёдоров",
+    "first_name": "Игорь",
+    "middle_name": "Александрович",
+    "birth_date": "1989-07-21",
+    "city": "Москва",
+    "email": "igor.fedorov.test@example.com",
+    "phone": "+79000000008",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": "Data Scientist / ML-инженер",
+    "role_id": "R033",
+    "seniority": "lead",
+    "salary_from": 400000,
+    "salary_currency": "RUB",
+    "salary_type": null,
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "АО «Анализ-Лаб»",
+      "position": "Lead Data Scientist",
+      "role_id": "R033",
+      "start": "2023-03",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "ООО «Визор»",
+      "position": "Data Scientist",
+      "role_id": "R033",
+      "start": "2020-06",
+      "end": "2023-02",
+      "is_current": false
+    },
+    {
+      "company": "ООО «ТекстМайнинг»",
+      "position": "ML-инженер",
+      "role_id": "R034",
+      "start": "2018-08",
+      "end": "2020-05",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 8.4,
+    "tolerance": 0.5,
+    "note": "публикации и курсы в стаж не входят"
+  },
+  "education": [
+    {
+      "institution": "МФТИ",
+      "degree": "магистр",
+      "specialty": "Прикладная математика и информатика",
+      "start_year": 2010,
+      "end_year": 2016
+    }
+  ],
+  "languages": [
+    {
+      "language": "русский",
+      "level": "native"
+    },
+    {
+      "language": "английский",
+      "level": "B2"
+    }
+  ],
+  "skills_expected": [
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": [
+        "Python",
+        "Python 3",
+        "питон"
+      ]
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": [
+        "SQL"
+      ]
+    },
+    {
+      "skill_id": "S096",
+      "name": "Pandas",
+      "surface_forms": [
+        "pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "skill_id": "S097",
+      "name": "Машинное обучение",
+      "surface_forms": [
+        "scikit-learn",
+        "CatBoost",
+        "XGBoost",
+        "LightGBM",
+        "машинное обучение"
+      ]
+    },
+    {
+      "skill_id": "S098",
+      "name": "Глубокое обучение",
+      "surface_forms": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "нейронные сети",
+        "Hugging Face",
+        "глубокое обучение"
+      ]
+    },
+    {
+      "skill_id": "S099",
+      "name": "NLP/LLM",
+      "surface_forms": [
+        "NLP",
+        "LLM",
+        "LangChain",
+        "RAG",
+        "Hugging Face"
+      ]
+    },
+    {
+      "skill_id": "S100",
+      "name": "Computer Vision",
+      "surface_forms": [
+        "OpenCV",
+        "YOLO",
+        "компьютерное зрение"
+      ]
+    },
+    {
+      "skill_id": "S101",
+      "name": "MLOps",
+      "surface_forms": [
+        "MLflow",
+        "DVC",
+        "MLOps"
+      ]
+    },
+    {
+      "skill_id": "S035",
+      "name": "Airflow",
+      "surface_forms": [
+        "Airflow"
+      ]
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes"
+      ]
+    },
+    {
+      "skill_id": "S064",
+      "name": "Git",
+      "surface_forms": [
+        "Git"
+      ]
+    },
+    {
+      "skill_id": "S027",
+      "name": "ClickHouse",
+      "surface_forms": [
+        "ClickHouse"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S034",
+      "name": "Spark",
+      "surface_forms": [
+        "Spark"
+      ]
+    },
+    {
+      "skill_id": "S033",
+      "name": "Hadoop",
+      "surface_forms": [
+        "Hadoop",
+        "Hive"
+      ]
+    },
+    {
+      "skill_id": "S102",
+      "name": "Статистика",
+      "surface_forms": [
+        "A/B-тесты",
+        "A/B-тестирование",
+        "проверка гипотез",
+        "статистический анализ"
+      ]
+    },
+    {
+      "skill_id": "S104",
+      "name": "Tableau",
+      "surface_forms": [
+        "Tableau"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "английский B2"
+      ],
+      "level": "B2"
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "skills_unknown": [
+    "Julia",
+    "Polars",
+    "Optuna",
+    "Weights & Biases"
+  ],
+  "dedupe_check": {
+    "skill": "Python",
+    "note": "в результате должна быть ровно одна запись Python"
+  },
+  "role_fit": {
+    "role_id": "R033",
+    "skills_in_role": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "Машинное обучение",
+      "Глубокое обучение",
+      "NLP/LLM",
+      "Computer Vision",
+      "MLOps",
+      "Docker",
+      "Git",
+      "Spark",
+      "Hadoop",
+      "Статистика"
+    ],
+    "skills_outside_role": [
+      "Airflow",
+      "Kubernetes",
+      "ClickHouse",
+      "PostgreSQL",
+      "Tableau",
+      "Английский язык"
+    ]
+  },
+  "flags": {
+    "long_document": true,
+    "duplicates": true
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "sample_id": "resume_006",
+  "source_files": [
+    "resume_006_false_positives_typos.docx",
+    "resume_006_false_positives_typos.pdf"
+  ],
+  "edge_case": "Ложные срабатывания: «go-live» (не Go), «R&D» (не R), «C-level» (не C), «SWIFT-платежи» (не Swift); навыки русской транслитерацией (Жира, Скрам); Java упомянута, но кода не писала",
+  "candidate": {
+    "fio": "Орлова Татьяна Игоревна",
+    "last_name": "Орлова",
+    "first_name": "Татьяна",
+    "middle_name": "Игоревна",
+    "birth_date": null,
+    "city": "Самара",
+    "email": "tatyana.orlova.test@example.com",
+    "phone": "+79000000006",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": "Руководитель IT-проектов",
+    "role_id": "R040",
+    "seniority": null,
+    "salary_from": 350000,
+    "salary_currency": "RUB",
+    "salary_type": "net",
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "ООО «Платёжные решения»",
+      "position": "Руководитель проектов",
+      "role_id": "R040",
+      "start": "2020-02",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "АО «Ритейл-Сервис»",
+      "position": "Менеджер проектов",
+      "role_id": "R040",
+      "start": "2016-10",
+      "end": "2020-01",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 10.2,
+    "tolerance": 0.5
+  },
+  "education": [
+    {
+      "institution": "СамГТУ",
+      "degree": "специалист",
+      "specialty": "Менеджмент организации",
+      "start_year": 2011,
+      "end_year": 2016
+    }
+  ],
+  "languages": [],
+  "skills_expected": [
+    {
+      "skill_id": "S131",
+      "name": "Внедрение ПО",
+      "surface_forms": [
+        "go-live",
+        "внедрения",
+        "обучение пользователей",
+        "внедрение CRM"
+      ]
+    },
+    {
+      "skill_id": "S126",
+      "name": "Управление бюджетом проекта",
+      "surface_forms": [
+        "бюджет",
+        "бюджетирование",
+        "Контроль бюджета"
+      ]
+    },
+    {
+      "skill_id": "S125",
+      "name": "Управление рисками",
+      "surface_forms": [
+        "риски",
+        "риск-менеджмент"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Жира",
+        "Жире"
+      ]
+    },
+    {
+      "skill_id": "S094",
+      "name": "Confluence",
+      "surface_forms": [
+        "Конфлюенс",
+        "Конфлюенсе"
+      ]
+    },
+    {
+      "skill_id": "S128",
+      "name": "MS Project",
+      "surface_forms": [
+        "MS Project"
+      ]
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": [
+        "Скрам",
+        "Скраму"
+      ]
+    },
+    {
+      "skill_id": "S122",
+      "name": "Kanban",
+      "surface_forms": [
+        "Канбан",
+        "Канбану"
+      ]
+    },
+    {
+      "skill_id": "S121",
+      "name": "Agile",
+      "surface_forms": [
+        "Аджайл"
+      ]
+    },
+    {
+      "skill_id": "S124",
+      "name": "PMBOK",
+      "surface_forms": [
+        "PMBOK",
+        "PMP"
+      ]
+    },
+    {
+      "skill_id": "S130",
+      "name": "Работа со стейкхолдерами",
+      "surface_forms": [
+        "стейкхолдерами",
+        "стейкхолдерам"
+      ]
+    },
+    {
+      "skill_id": "S129",
+      "name": "Управление командой",
+      "surface_forms": [
+        "Руководила командой"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S007",
+      "name": "Go",
+      "reason": "«go-live» — это запуск, не язык Go"
+    },
+    {
+      "skill_id": "S018",
+      "name": "R",
+      "reason": "«R&D» — не язык R"
+    },
+    {
+      "skill_id": "S011",
+      "name": "C",
+      "reason": "«C-level» — не язык C"
+    },
+    {
+      "skill_id": "S012",
+      "name": "Swift",
+      "reason": "«SWIFT-платежи» — банковская сеть, не язык Swift"
+    },
+    {
+      "skill_id": "S003",
+      "name": "Kotlin",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "skills_ambiguous": [
+    {
+      "name": "Java",
+      "reason": "команда проекта на Java-стеке, но кандидат код не писал — допустимо не извлекать"
+    }
+  ],
+  "role_fit": {
+    "role_id": "R040",
+    "skills_in_role": [
+      "Внедрение ПО",
+      "Управление бюджетом проекта",
+      "Управление рисками",
+      "Jira",
+      "Confluence",
+      "MS Project",
+      "Scrum",
+      "Kanban",
+      "Agile",
+      "PMBOK",
+      "Работа со стейкхолдерами",
+      "Управление командой"
+    ],
+    "skills_outside_role": []
+  },
+  "flags": {
+    "false_positive_tokens": [
+      "go-live",
+      "R&D",
+      "C-level",
+      "SWIFT"
+    ],
+    "transliterated_skills": true
+  }
+}

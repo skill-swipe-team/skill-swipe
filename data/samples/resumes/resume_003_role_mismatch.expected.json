@@ -1,0 +1,151 @@
+{
+  "sample_id": "resume_003",
+  "source_files": [
+    "resume_003_role_mismatch.docx",
+    "resume_003_role_mismatch.pdf"
+  ],
+  "edge_case": "Навыки в списке не соответствуют желаемой профессии: Go/Kafka/Kubernetes/Terraform/ClickHouse не подтверждены опытом и не относятся к UI/UX",
+  "candidate": {
+    "fio": "Громов Павел Сергеевич",
+    "last_name": "Громов",
+    "first_name": "Павел",
+    "middle_name": "Сергеевич",
+    "birth_date": null,
+    "city": "Новосибирск",
+    "email": "pavel.gromov.test@example.com",
+    "phone": "+79000000003",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": "UI/UX-дизайнер",
+    "role_id": "R050",
+    "seniority": null,
+    "salary_from": 200000,
+    "salary_currency": "RUB",
+    "salary_type": null,
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "Студия «Пиксель»",
+      "position": "UI/UX-дизайнер",
+      "role_id": "R050",
+      "start": "2021-03",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "Рекламное агентство «Точка»",
+      "position": "Веб-дизайнер",
+      "role_id": "R050",
+      "start": "2018-09",
+      "end": "2021-02",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 8.3,
+    "tolerance": 0.5
+  },
+  "education": [
+    {
+      "institution": "НГУ",
+      "degree": "бакалавр",
+      "specialty": "Прикладная информатика",
+      "start_year": 2014,
+      "end_year": 2018
+    }
+  ],
+  "languages": [],
+  "skills_expected": [
+    {
+      "skill_id": "S116",
+      "name": "Figma",
+      "surface_forms": [
+        "Figma",
+        "Photoshop",
+        "Illustrator",
+        "дизайн-систему"
+      ]
+    },
+    {
+      "skill_id": "S115",
+      "name": "Прототипирование",
+      "surface_forms": [
+        "прототипы",
+        "прототипирование"
+      ]
+    },
+    {
+      "skill_id": "S117",
+      "name": "UX-исследования",
+      "surface_forms": [
+        "юзабилити-тестирование",
+        "глубинные интервью",
+        "CJM",
+        "UX-исследования"
+      ]
+    },
+    {
+      "skill_id": "S007",
+      "name": "Go",
+      "surface_forms": [
+        "Go"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Kafka"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes"
+      ]
+    },
+    {
+      "skill_id": "S071",
+      "name": "Terraform",
+      "surface_forms": [
+        "Terraform"
+      ]
+    },
+    {
+      "skill_id": "S027",
+      "name": "ClickHouse",
+      "surface_forms": [
+        "ClickHouse"
+      ]
+    }
+  ],
+  "skills_not_expected": [],
+  "role_fit": {
+    "role_id": "R050",
+    "skills_in_role": [
+      "Figma",
+      "Прототипирование",
+      "UX-исследования"
+    ],
+    "skills_outside_role": [
+      "Go",
+      "Kafka",
+      "Kubernetes",
+      "Terraform",
+      "ClickHouse"
+    ]
+  },
+  "skills_without_experience_evidence": [
+    "Go",
+    "Kafka",
+    "Kubernetes",
+    "Terraform",
+    "ClickHouse"
+  ],
+  "flags": {
+    "role_mismatch": true
+  }
+}

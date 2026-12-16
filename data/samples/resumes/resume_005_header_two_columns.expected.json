@@ -1,0 +1,222 @@
+{
+  "sample_id": "resume_005",
+  "source_files": [
+    "resume_005_header_two_columns.docx",
+    "resume_005_header_two_columns.pdf"
+  ],
+  "edge_case": "ФИО, телефон, e-mail, город и зарплата только в колонтитуле (header); контент в двух колонках; ФИО без отчества",
+  "candidate": {
+    "fio": "Мельникова Ксения",
+    "last_name": "Мельникова",
+    "first_name": "Ксения",
+    "middle_name": null,
+    "birth_date": null,
+    "city": "Екатеринбург",
+    "email": "ksenia.melnikova.test@example.com",
+    "phone": "+79000000005",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": "DevOps-инженер",
+    "role_id": "R023",
+    "seniority": null,
+    "salary_from": 320000,
+    "salary_currency": "RUB",
+    "salary_type": null,
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "Финтех-стартап «Квант»",
+      "position": "DevOps-инженер",
+      "role_id": "R023",
+      "start": "2021-03",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "Хостинг «ХостПро»",
+      "position": "Системный администратор",
+      "role_id": "R025",
+      "start": "2018-09",
+      "end": "2021-02",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 8.3,
+    "tolerance": 0.5
+  },
+  "education": [
+    {
+      "institution": "УрФУ",
+      "degree": "бакалавр",
+      "specialty": "Информационные системы",
+      "start_year": 2012,
+      "end_year": 2016
+    }
+  ],
+  "languages": [
+    {
+      "language": "русский",
+      "level": "native"
+    },
+    {
+      "language": "английский",
+      "level": "B1"
+    }
+  ],
+  "skills_expected": [
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes",
+        "Кубер",
+        "Helm"
+      ]
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": [
+        "GitLab CI",
+        "Jenkins",
+        "CI/CD"
+      ]
+    },
+    {
+      "skill_id": "S071",
+      "name": "Terraform",
+      "surface_forms": [
+        "Terraform"
+      ]
+    },
+    {
+      "skill_id": "S070",
+      "name": "Ansible",
+      "surface_forms": [
+        "Ansible"
+      ]
+    },
+    {
+      "skill_id": "S073",
+      "name": "Prometheus/Grafana",
+      "surface_forms": [
+        "Prometheus",
+        "Grafana",
+        "мониторинг"
+      ]
+    },
+    {
+      "skill_id": "S068",
+      "name": "Linux",
+      "surface_forms": [
+        "Linux",
+        "Ubuntu",
+        "Bash"
+      ]
+    },
+    {
+      "skill_id": "S075",
+      "name": "Яндекс.Облако",
+      "surface_forms": [
+        "Yandex Cloud"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": [
+        "Python"
+      ]
+    },
+    {
+      "skill_id": "S064",
+      "name": "Git",
+      "surface_forms": [
+        "Git"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Jira"
+      ]
+    },
+    {
+      "skill_id": "S059",
+      "name": "Микросервисы",
+      "surface_forms": [
+        "микросервисов"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "английский B1"
+      ],
+      "level": "B1"
+    },
+    {
+      "skill_id": "S072",
+      "name": "Nginx",
+      "surface_forms": [
+        "Nginx"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "role_fit": {
+    "role_id": "R023",
+    "skills_in_role": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Terraform",
+      "Ansible",
+      "Prometheus/Grafana",
+      "Linux",
+      "Яндекс.Облако",
+      "PostgreSQL",
+      "Python",
+      "Git",
+      "Nginx"
+    ],
+    "skills_outside_role": [
+      "Jira",
+      "Микросервисы",
+      "Английский язык"
+    ]
+  },
+  "format_notes": {
+    "docx": "контакты и ФИО в header-секции документа, тело — таблица из двух колонок",
+    "pdf": "контакты и ФИО в верхнем колонтитуле страницы, тело — две колонки"
+  },
+  "flags": {
+    "contacts_in_header": true,
+    "two_columns": true
+  }
+}
