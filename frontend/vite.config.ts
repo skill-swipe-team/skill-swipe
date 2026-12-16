@@ -1,4 +1,6 @@
 import { randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -21,8 +23,20 @@ export default defineConfig({
         ];
       },
       configurePreviewServer(server) {
+        const dist = resolve(server.config.root, server.config.build.outDir);
         server.middlewares.use((req, res, next) => {
           const [path, query] = (req.url ?? "").split("?", 2);
+          // A missing file may fall back to index.html, which must stay fresh.
+          if (
+            (req.method === "GET" || req.method === "HEAD") &&
+            /^\/assets\/[\w.-]+-[\w-]{8}\.(js|css)$/.test(path) &&
+            existsSync(resolve(dist, path.slice(1)))
+          ) {
+            res.setHeader(
+              "Cache-Control",
+              "public, max-age=31536000, immutable",
+            );
+          }
           if (
             req.method === "GET" &&
             (path === "/" || path === "/index.html")
@@ -58,6 +72,10 @@ export default defineConfig({
           const fields = [
             "attempt",
             "html_ms",
+            "js_ms",
+            "js_bytes",
+            "css_ms",
+            "css_bytes",
             "app_ms",
             "sdk_wait_ms",
             "auth_ms",

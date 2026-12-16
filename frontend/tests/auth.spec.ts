@@ -32,6 +32,25 @@ test("development preview stays offline", async ({ page }) => {
   expect(calls).toEqual([]);
 });
 
+test("only existing versioned JS and CSS get long-lived caching", async ({
+  request,
+}) => {
+  const html = await request.get(prod);
+  expect(html.headers()["cache-control"]).not.toContain("immutable");
+  const assets =
+    (await html.text()).match(/\/assets\/[\w.-]+\.(?:js|css)/g) ?? [];
+  expect(assets.length).toBeGreaterThanOrEqual(2);
+  for (const asset of assets) {
+    const response = await request.get(prod + asset);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["cache-control"]).toBe(
+      "public, max-age=31536000, immutable",
+    );
+  }
+  const missing = await request.get(prod + "/assets/index-aaaaaaaa.js");
+  expect(missing.headers()["cache-control"] ?? "").not.toContain("immutable");
+});
+
 test("SDK downloads alongside the bundle and the login summary opens home", async ({
   page,
 }) => {
@@ -73,11 +92,40 @@ test("SDK downloads alongside the bundle and the login summary opens home", asyn
   expect(fields.get("outcome")).toBe("home");
   expect(Number(fields.get("total_ms"))).toBeGreaterThan(0);
   expect(fields.has("auth_ms")).toBe(true);
+  for (const key of ["js_ms", "css_ms", "js_bytes", "css_bytes"])
+    expect(fields.get(key)).toMatch(/^\d+$/);
   expect(fields.has("sdk_wait_ms")).toBe(true);
   expect(response.request().headers().authorization).toBeUndefined();
   expect(response.url()).not.toMatch(/fixture|tester/);
   expect(sdkCalls).toBe(1);
   expect(profileCalls).toBe(0);
+});
+
+test("the built Mini App opens inside a browser iframe", async ({
+  page,
+  request,
+}) => {
+  await telegram(page);
+  // Model two HTTPS origins. The fixture only serves the local preview build.
+  await page.route("https://miniapp.example.test/**", async (route) => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname !== "/" && !pathname.startsWith("/assets/"))
+      return route.fulfill({ status: 204 });
+    return route.fulfill({ response: await request.get(prod + pathname) });
+  });
+  await page.route("**/api/v1/auth/telegram", (route) =>
+    route.fulfill({ json: { access_token: "fixture-token", user } }),
+  );
+  await page.route("https://web.example.test/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<iframe src="https://miniapp.example.test/"></iframe>',
+    }),
+  );
+  await page.goto("https://web.example.test/");
+  await expect(
+    page.frameLocator("iframe").getByRole("heading", { name: /@tester/ }),
+  ).toBeVisible();
 });
 
 test("profile timing includes the first skills request", async ({ page }) => {
