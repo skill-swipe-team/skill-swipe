@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { createConnection } from "node:net";
 import { build, preview } from "vite";
+import { assignedUrl, openTunnel } from "./telegram-tunnel.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const frontend = join(root, "frontend");
-const knownHosts = fileURLToPath(new URL("./localhost-run-known-hosts", import.meta.url));
+const useTunnelHunt = process.argv.includes("--tunnelhunt");
 const windows = process.platform === "win32";
 const python = join(root, ".venv", windows ? "Scripts/python.exe" : "bin/python");
 let tunnel, api, server, timeout;
@@ -27,8 +28,8 @@ function stop(code, reason) {
 process.once("SIGINT", () => stop(0));
 process.once("SIGTERM", () => stop(0));
 
-async function checkApiPort() {
-  const socket = createConnection({ host: "127.0.0.1", port: 8000 });
+async function checkPort(port) {
+  const socket = createConnection({ host: "127.0.0.1", port });
   try {
     await once(socket, "connect");
   } catch (error) {
@@ -37,27 +38,31 @@ async function checkApiPort() {
   } finally {
     socket.destroy();
   }
-  throw new Error("Порт 8000 занят. Сначала останови текущий backend через Shift+F5.");
+  throw new Error(`Порт ${port} занят. Сначала останови текущий запуск через Shift+F5.`);
 }
 
 async function run() {
-  await checkApiPort();
+  await checkPort(8000);
+  await checkPort(4173);
   await build({ root: frontend });
-  tunnel = spawn("ssh", [
-    "-F", windows ? "NUL" : "/dev/null",
-    "-o", `UserKnownHostsFile="${knownHosts}"`,
-    "-o", "StrictHostKeyChecking=yes", "-o", "HostKeyAlgorithms=ssh-ed25519",
-    "-o", "IdentityAgent=none", "-o", "IdentityFile=none", "-o", "BatchMode=yes",
-    "-o", "ConnectTimeout=12", "-o", "ExitOnForwardFailure=yes",
-    "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=2",
-    "-T", "-R", "80:127.0.0.1:4173", "nokey@localhost.run",
-  ], { stdio: ["ignore", "pipe", "inherit"] });
+  if (useTunnelHunt) {
+    console.log("TunnelHunt: сторонний HTTPS-туннель для тестовых данных. Без регистрации до 15 минут.");
+  }
+  tunnel = openTunnel(root, 4173, useTunnelHunt);
   tunnel.on("error", err => stop(1, err.message));
-  tunnel.on("exit", () => stop(1, "Туннель закрыт. Запусти профиль заново."));
-  timeout = setTimeout(() => stop(1, "localhost.run не выдал HTTPS-адрес за минуту."), 60000);
   let url;
+  tunnel.on("exit", () => {
+    if (useTunnelHunt && !url) {
+      console.error(
+        "Если TunnelHunt ответил Permission denied (publickey), добавь в аккаунт только публичный ключ " +
+        ".tools/tunnelhunt/id_ed25519.pub или выбери профиль localhost.run.",
+      );
+    }
+    stop(1, "Туннель закрыт. Запусти профиль заново.");
+  });
+  timeout = setTimeout(() => stop(1, "Туннель не выдал HTTPS-адрес за минуту."), 60000);
   for await (const line of createInterface({ input: tunnel.stdout })) {
-    const assigned = line.match(/tunneled with tls termination, (https:\/\/[\w.-]+)/i)?.[1];
+    const assigned = assignedUrl(line, useTunnelHunt);
     if (!assigned || assigned === url) continue;
     if (url) throw new Error("Адрес туннеля изменился. Перезапусти профиль и отправь /menu.");
     clearTimeout(timeout);

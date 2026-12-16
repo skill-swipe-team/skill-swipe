@@ -1,0 +1,498 @@
+{
+  "sample_id": "project_001",
+  "source_files": [
+    "project_001_order_gateway.txt",
+    "project_001_order_gateway.docx",
+    "project_001_order_gateway.pdf"
+  ],
+  "project": {
+    "name": "Единый шлюз интеграции заказов",
+    "short_name": "ЕШИЗ",
+    "customer": "ООО «Северный Ритейл»",
+    "country": "Россия",
+    "start_date": "2027-02-01",
+    "end_date": "2028-01-31",
+    "duration_months": 12,
+    "work_format": "remote",
+    "travel": "не чаще раза в квартал, Санкт-Петербург",
+    "budget_rub": 48000000,
+    "methodology": [
+      "Scrum"
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Руководитель проектов",
+      "surface_form": "Руководитель проекта",
+      "role_id": "R040",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S120",
+          "name": "Scrum",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S124",
+          "name": "PMBOK",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S126",
+          "name": "Управление бюджетом проекта",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S125",
+          "name": "Управление рисками",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S130",
+          "name": "Работа со стейкхолдерами",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S131",
+          "name": "Внедрение ПО",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S128",
+          "name": "MS Project",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ]
+    },
+    {
+      "title": "Системный аналитик",
+      "surface_form": "Системный аналитик",
+      "role_id": "R037",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S113",
+          "name": "Сбор и анализ требований",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S110",
+          "name": "BPMN",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S111",
+          "name": "UML",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S055",
+          "name": "REST API",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S058",
+          "name": "SOAP",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S114",
+          "name": "Техническое задание",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S020",
+          "name": "1С:ERP",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ]
+    },
+    {
+      "title": "Java-разработчик",
+      "surface_form": "Java-разработчик",
+      "role_id": "R003",
+      "count": 4,
+      "skills_core": [
+        {
+          "skill_id": "S002",
+          "name": "Java",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S038",
+          "name": "Spring",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S059",
+          "name": "Микросервисы",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S064",
+          "name": "Git",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ]
+    },
+    {
+      "title": "Автотестировщик (QA Automation)",
+      "surface_form": "QA Automation инженер",
+      "role_id": "R020",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S089",
+          "name": "Автоматизация тестирования",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S092",
+          "name": "API-тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": []
+    },
+    {
+      "title": "Инженер по нагрузочному тестированию",
+      "surface_form": "Инженер по нагрузочному тестированию",
+      "role_id": "R022",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S091",
+          "name": "Нагрузочное тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S068",
+          "name": "Linux",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S073",
+          "name": "Prometheus/Grafana",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "note": "срок участия 4 месяца"
+    },
+    {
+      "title": "DevOps-инженер",
+      "surface_form": "DevOps-инженер",
+      "role_id": "R023",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S065",
+          "name": "Docker",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S071",
+          "name": "Terraform",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S070",
+          "name": "Ansible",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S075",
+          "name": "Яндекс.Облако",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ]
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "surface_forms": [
+        "Java 17"
+      ]
+    },
+    {
+      "skill_id": "S038",
+      "name": "Spring",
+      "surface_forms": [
+        "Spring Boot"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S029",
+      "name": "Redis",
+      "surface_forms": [
+        "Редис"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Apache Kafka",
+        "Kafka"
+      ]
+    },
+    {
+      "skill_id": "S032",
+      "name": "RabbitMQ",
+      "surface_forms": [
+        "RabbitMQ"
+      ]
+    },
+    {
+      "skill_id": "S110",
+      "name": "BPMN",
+      "surface_forms": [
+        "BPMN 2.0",
+        "Camunda"
+      ]
+    },
+    {
+      "skill_id": "S063",
+      "name": "OpenAPI/Swagger",
+      "surface_forms": [
+        "OpenAPI/Swagger"
+      ]
+    },
+    {
+      "skill_id": "S061",
+      "name": "JSON/XML",
+      "surface_forms": [
+        "JSON",
+        "XML"
+      ]
+    },
+    {
+      "skill_id": "S058",
+      "name": "SOAP",
+      "surface_forms": [
+        "SOAP"
+      ]
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": [
+        "REST API"
+      ]
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes",
+        "k8s",
+        "Helm"
+      ]
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": [
+        "GitLab CI"
+      ]
+    },
+    {
+      "skill_id": "S075",
+      "name": "Яндекс.Облако",
+      "surface_forms": [
+        "Yandex Cloud"
+      ]
+    },
+    {
+      "skill_id": "S073",
+      "name": "Prometheus/Grafana",
+      "surface_forms": [
+        "Prometheus + Grafana"
+      ]
+    },
+    {
+      "skill_id": "S030",
+      "name": "Elasticsearch",
+      "surface_forms": [
+        "ELK"
+      ]
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": [
+        "Selenide",
+        "Rest Assured",
+        "Allure",
+        "автотесты"
+      ]
+    },
+    {
+      "skill_id": "S091",
+      "name": "Нагрузочное тестирование",
+      "surface_forms": [
+        "JMeter"
+      ]
+    },
+    {
+      "skill_id": "S095",
+      "name": "TestRail",
+      "surface_forms": [
+        "TestRail"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Jira"
+      ]
+    },
+    {
+      "skill_id": "S094",
+      "name": "Confluence",
+      "surface_forms": [
+        "Confluence"
+      ]
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": [
+        "Scrum"
+      ]
+    },
+    {
+      "skill_id": "S020",
+      "name": "1С:ERP",
+      "surface_forms": [
+        "1С:ERP"
+      ]
+    },
+    {
+      "skill_id": "S064",
+      "name": "Git",
+      "surface_forms": [
+        "Git"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "Английский язык"
+      ],
+      "level": "B1+"
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "name": "Oracle Database",
+      "reason": "явное отрицание: «Oracle в проекте не используется»"
+    }
+  ],
+  "notes": "Проверяет: извлечение ролей и количества из таблицы, разделение требований на core / «будет плюсом» (common), даты и срок, формат работы, нормализацию (k8s→Kubernetes, Редис→Redis, Yandex Cloud→Яндекс.Облако), отрицание Oracle.",
+  "edge_case": "Базовый (эталонный) случай без ловушек, кроме синонимов и отрицаний",
+  "flags": {
+    "baseline": true
+  }
+}

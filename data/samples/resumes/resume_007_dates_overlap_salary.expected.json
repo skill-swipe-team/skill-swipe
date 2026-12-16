@@ -1,0 +1,197 @@
+{
+  "sample_id": "resume_007",
+  "source_files": [
+    "resume_007_dates_overlap_salary.docx",
+    "resume_007_dates_overlap_salary.pdf"
+  ],
+  "edge_case": "Разные форматы дат («с мая 2023 по н.в.», «01.2022 – 12.2023», «2016—2018»), параллельная работа, пробел между местами, зарплатная вилка «250–300 тыс.», телефон с «8», навыки вне словаря",
+  "candidate": {
+    "fio": "Беляев Артём Николаевич",
+    "last_name": "Беляев",
+    "first_name": "Артём",
+    "middle_name": "Николаевич",
+    "birth_date": null,
+    "city": "Нижний Новгород",
+    "email": "artem.belyaev.test@example.com",
+    "phone": "+79000000007",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": "Java-разработчик",
+    "role_id": "R003",
+    "seniority": null,
+    "salary_from": 250000,
+    "salary_to": 300000,
+    "salary_currency": "RUB",
+    "salary_type": "net",
+    "work_format": "remote_or_hybrid"
+  },
+  "experience": [
+    {
+      "company": "ООО «Альфа-Софт»",
+      "position": "Java-разработчик",
+      "role_id": "R003",
+      "start": "2023-05",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "Фриланс",
+      "position": "Java-разработчик",
+      "role_id": "R003",
+      "start": "2022-01",
+      "end": "2023-12",
+      "is_current": false,
+      "parallel": true
+    },
+    {
+      "company": "АО «Банк Восток»",
+      "position": "Java-разработчик",
+      "role_id": "R003",
+      "start": "2018-03",
+      "end": "2021-11",
+      "is_current": false
+    },
+    {
+      "company": "ООО «Старт»",
+      "position": "Junior-разработчик",
+      "role_id": "R003",
+      "start": "2016",
+      "end": "2018",
+      "is_current": false,
+      "date_precision": "year"
+    }
+  ],
+  "total_experience_years": {
+    "value": 10.7,
+    "tolerance": 1.0,
+    "note": "считать объединение периодов (параллельная работа не удваивается); год без месяца — неточность"
+  },
+  "education": [
+    {
+      "institution": "ННГУ им. Лобачевского",
+      "degree": "бакалавр",
+      "specialty": "Программная инженерия",
+      "start_year": 2012,
+      "end_year": 2016
+    }
+  ],
+  "languages": [],
+  "skills_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "surface_forms": [
+        "Java 17",
+        "Java 11",
+        "Java"
+      ]
+    },
+    {
+      "skill_id": "S038",
+      "name": "Spring",
+      "surface_forms": [
+        "Spring Boot",
+        "Spring"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S026",
+      "name": "Oracle Database",
+      "surface_forms": [
+        "Oracle"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Kafka"
+      ]
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ]
+    },
+    {
+      "skill_id": "S064",
+      "name": "Git",
+      "surface_forms": [
+        "Git"
+      ]
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": [
+        "JUnit"
+      ]
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": [
+        "REST API",
+        "REST"
+      ]
+    },
+    {
+      "skill_id": "S059",
+      "name": "Микросервисы",
+      "surface_forms": [
+        "микросервисов"
+      ]
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": [
+        "Jenkins"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S003",
+      "name": "Kotlin",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "skills_unknown": [
+    "Hibernate",
+    "Maven"
+  ],
+  "role_fit": {
+    "role_id": "R003",
+    "skills_in_role": [
+      "Java",
+      "Spring",
+      "PostgreSQL",
+      "Oracle Database",
+      "Kafka",
+      "Docker",
+      "Git",
+      "REST API",
+      "Микросервисы",
+      "CI/CD"
+    ],
+    "skills_outside_role": [
+      "Автоматизация тестирования"
+    ]
+  },
+  "flags": {
+    "overlapping_jobs": true,
+    "gap_months": 2,
+    "year_only_dates": true
+  }
+}

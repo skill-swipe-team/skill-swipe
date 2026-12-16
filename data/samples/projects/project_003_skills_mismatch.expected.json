@@ -1,0 +1,248 @@
+{
+  "sample_id": "project_003",
+  "source_files": [
+    "project_003_skills_mismatch.docx",
+    "project_003_skills_mismatch.pdf"
+  ],
+  "edge_case": "Требования у ролей не соответствуют роли и проекту (тестировщик — Kubernetes/Terraform, дизайнер — SQL/Kafka, РП — Spring/PostgreSQL): извлекать как написано и помечать несоответствие",
+  "project": {
+    "name": "Мобильное приложение доставки еды",
+    "short_name": null,
+    "customer": "ООО «ВкусДом»",
+    "country": null,
+    "start_date": "2027-04-01",
+    "end_date": "2027-12-31",
+    "duration_months": 9,
+    "work_format": "remote",
+    "travel": null,
+    "budget_rub": null,
+    "methodology": []
+  },
+  "team_roles": [
+    {
+      "title": "Android-разработчик",
+      "surface_form": "Android-разработчик",
+      "role_id": "R014",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S003",
+          "name": "Kotlin",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S051",
+          "name": "Android SDK",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S055",
+          "name": "REST API",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R014",
+        "skills_in_role": [
+          "Kotlin",
+          "Android SDK",
+          "REST API"
+        ],
+        "skills_outside_role": []
+      },
+      "note": "Jetpack Compose — синоним Android SDK"
+    },
+    {
+      "title": "Тестировщик (QA)",
+      "surface_form": "Тестировщик",
+      "role_id": "R019",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S071",
+          "name": "Terraform",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S070",
+          "name": "Ansible",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R019",
+        "skills_in_role": [],
+        "skills_outside_role": [
+          "Kubernetes",
+          "Terraform",
+          "Ansible"
+        ]
+      },
+      "role_mismatch": true
+    },
+    {
+      "title": "UI/UX-дизайнер",
+      "surface_form": "UI/UX-дизайнер",
+      "role_id": "R050",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S027",
+          "name": "ClickHouse",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R050",
+        "skills_in_role": [],
+        "skills_outside_role": [
+          "SQL",
+          "Kafka",
+          "ClickHouse"
+        ]
+      },
+      "role_mismatch": true
+    },
+    {
+      "title": "Руководитель проектов",
+      "surface_form": "Руководитель проекта",
+      "role_id": "R040",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S038",
+          "name": "Spring",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S065",
+          "name": "Docker",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R040",
+        "skills_in_role": [],
+        "skills_outside_role": [
+          "PostgreSQL",
+          "Spring",
+          "Docker"
+        ]
+      },
+      "role_mismatch": true
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S003",
+      "name": "Kotlin",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S051",
+      "name": "Android SDK",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S071",
+      "name": "Terraform",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S070",
+      "name": "Ansible",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S027",
+      "name": "ClickHouse",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S038",
+      "name": "Spring",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": []
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S012",
+      "name": "Swift",
+      "reason": "в тексте отсутствует (только Android)"
+    }
+  ],
+  "flags": {
+    "role_mismatch": true,
+    "mismatch_roles": [
+      "Тестировщик (QA)",
+      "UI/UX-дизайнер",
+      "Руководитель проектов"
+    ]
+  }
+}

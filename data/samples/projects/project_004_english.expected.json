@@ -1,0 +1,332 @@
+{
+  "sample_id": "project_004",
+  "source_files": [
+    "project_004_english.docx",
+    "project_004_english.pdf"
+  ],
+  "edge_case": "Описание проекта на английском; валюта EUR, адрес в Европе; роли и «is a plus» на английском",
+  "project": {
+    "name": "Payments Reconciliation Platform",
+    "short_name": null,
+    "customer": "FinCore Ltd",
+    "country": "Cyprus",
+    "start_date": "2027-04-01",
+    "end_date": "2027-12-31",
+    "duration_months": 9,
+    "work_format": "remote",
+    "travel": null,
+    "budget_rub": null,
+    "budget": {
+      "amount": 1200000,
+      "currency": "EUR"
+    },
+    "methodology": [
+      "Scrum"
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Go-разработчик",
+      "surface_form": "Backend Engineer",
+      "role_id": "R006",
+      "count": 3,
+      "skills_core": [
+        {
+          "skill_id": "S007",
+          "name": "Go",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S057",
+          "name": "gRPC",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S059",
+          "name": "Микросервисы",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ],
+      "role_fit": {
+        "role_id": "R006",
+        "skills_in_role": [
+          "Go",
+          "gRPC",
+          "PostgreSQL",
+          "Kafka",
+          "Микросервисы",
+          "Kubernetes"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "DevOps-инженер",
+      "surface_form": "DevOps Engineer",
+      "role_id": "R023",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S065",
+          "name": "Docker",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S071",
+          "name": "Terraform",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S074",
+          "name": "AWS",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [
+        {
+          "skill_id": "S073",
+          "name": "Prometheus/Grafana",
+          "surface_forms": [],
+          "importance": "common"
+        }
+      ],
+      "role_fit": {
+        "role_id": "R023",
+        "skills_in_role": [
+          "Docker",
+          "Kubernetes",
+          "Terraform",
+          "AWS",
+          "Prometheus/Grafana"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Автотестировщик (QA Automation)",
+      "surface_form": "QA Automation Engineer",
+      "role_id": "R020",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S089",
+          "name": "Автоматизация тестирования",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S092",
+          "name": "API-тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R020",
+        "skills_in_role": [
+          "Автоматизация тестирования",
+          "API-тестирование",
+          "SQL"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Менеджер продукта",
+      "surface_form": "Product Owner",
+      "role_id": "R043",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S135",
+          "name": "Product Management",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S120",
+          "name": "Scrum",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S130",
+          "name": "Работа со стейкхолдерами",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R043",
+        "skills_in_role": [
+          "Product Management",
+          "Scrum",
+          "Работа со стейкхолдерами"
+        ],
+        "skills_outside_role": []
+      }
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S007",
+      "name": "Go",
+      "surface_forms": [
+        "Go",
+        "Golang"
+      ]
+    },
+    {
+      "skill_id": "S057",
+      "name": "gRPC",
+      "surface_forms": [
+        "gRPC"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Apache Kafka"
+      ]
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ]
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": [
+        "Kubernetes"
+      ]
+    },
+    {
+      "skill_id": "S071",
+      "name": "Terraform",
+      "surface_forms": [
+        "Terraform"
+      ]
+    },
+    {
+      "skill_id": "S074",
+      "name": "AWS",
+      "surface_forms": [
+        "AWS"
+      ]
+    },
+    {
+      "skill_id": "S073",
+      "name": "Prometheus/Grafana",
+      "surface_forms": [
+        "Prometheus",
+        "Grafana"
+      ]
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": [
+        "Playwright",
+        "Test automation"
+      ]
+    },
+    {
+      "skill_id": "S092",
+      "name": "API-тестирование",
+      "surface_forms": [
+        "API tests",
+        "API testing"
+      ]
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": [
+        "Scrum"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Jira"
+      ]
+    },
+    {
+      "skill_id": "S094",
+      "name": "Confluence",
+      "surface_forms": [
+        "Confluence"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "English"
+      ],
+      "level": "C1+"
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "flags": {
+    "language": "en"
+  }
+}

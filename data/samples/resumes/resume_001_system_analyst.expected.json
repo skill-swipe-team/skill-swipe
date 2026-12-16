@@ -1,0 +1,362 @@
+{
+  "sample_id": "resume_001",
+  "source_files": [
+    "resume_001_system_analyst.txt",
+    "resume_001_system_analyst.docx",
+    "resume_001_system_analyst.pdf"
+  ],
+  "reference_date": "2026-12-01",
+  "candidate": {
+    "fio": "Соколова Анна Викторовна",
+    "last_name": "Соколова",
+    "first_name": "Анна",
+    "middle_name": "Викторовна",
+    "birth_date": "1992-03-14",
+    "city": "Москва",
+    "email": "anna.sokolova.test@example.com",
+    "phone": "+79000000001",
+    "telegram": "@anna_sokolova_test"
+  },
+  "desired": {
+    "position_text": "Системный аналитик (IT)",
+    "role_id": "R037",
+    "seniority": "middle+",
+    "salary_from": 280000,
+    "salary_currency": "RUB",
+    "salary_type": "net",
+    "work_format": "remote"
+  },
+  "experience": [
+    {
+      "company": "ООО «Ромашка Софт»",
+      "position": "Системный аналитик",
+      "role_id": "R037",
+      "start": "2022-04",
+      "end": null,
+      "is_current": true
+    },
+    {
+      "company": "АО «ТехноФинанс»",
+      "position": "Бизнес-аналитик",
+      "role_id": "R038",
+      "start": "2019-09",
+      "end": "2022-03",
+      "is_current": false
+    },
+    {
+      "company": "ООО «Вектор»",
+      "position": "Инженер технической поддержки",
+      "role_id": "R028",
+      "start": "2017-07",
+      "end": "2019-08",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 9.4,
+    "tolerance": 0.5
+  },
+  "education": [
+    {
+      "institution": "НИУ ВШЭ",
+      "degree": "бакалавр",
+      "specialty": "Бизнес-информатика",
+      "start_year": 2010,
+      "end_year": 2014
+    }
+  ],
+  "languages": [
+    {
+      "language": "русский",
+      "level": "native"
+    },
+    {
+      "language": "английский",
+      "level": "B2"
+    }
+  ],
+  "skills_expected": [
+    {
+      "skill_id": "S113",
+      "name": "Сбор и анализ требований",
+      "surface_forms": [
+        "сбор требований",
+        "бизнес-требования",
+        "пользовательские истории",
+        "критерии приёмки",
+        "функциональные требования"
+      ]
+    },
+    {
+      "skill_id": "S110",
+      "name": "BPMN",
+      "surface_forms": [
+        "BPMN 2.0",
+        "AS-IS / TO-BE",
+        "бизнес-процессы"
+      ]
+    },
+    {
+      "skill_id": "S111",
+      "name": "UML",
+      "surface_forms": [
+        "UML",
+        "диаграммы последовательности"
+      ]
+    },
+    {
+      "skill_id": "S112",
+      "name": "ER-моделирование",
+      "surface_forms": [
+        "ER-диаграммы",
+        "ER-моделирование"
+      ]
+    },
+    {
+      "skill_id": "S114",
+      "name": "Техническое задание",
+      "surface_forms": [
+        "ТЗ",
+        "ТЗ по ГОСТ 34",
+        "ГОСТ 34"
+      ]
+    },
+    {
+      "skill_id": "S115",
+      "name": "Прототипирование",
+      "surface_forms": [
+        "Axure",
+        "прототипы интерфейсов",
+        "прототипирование"
+      ]
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": [
+        "REST",
+        "REST API"
+      ]
+    },
+    {
+      "skill_id": "S058",
+      "name": "SOAP",
+      "surface_forms": [
+        "SOAP"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Кафка",
+        "Кафку",
+        "Kafka"
+      ]
+    },
+    {
+      "skill_id": "S032",
+      "name": "RabbitMQ",
+      "surface_forms": [
+        "RabbitMQ"
+      ]
+    },
+    {
+      "skill_id": "S061",
+      "name": "JSON/XML",
+      "surface_forms": [
+        "JSON",
+        "XML"
+      ]
+    },
+    {
+      "skill_id": "S063",
+      "name": "OpenAPI/Swagger",
+      "surface_forms": [
+        "Swagger",
+        "OpenAPI 3",
+        "OpenAPI"
+      ]
+    },
+    {
+      "skill_id": "S062",
+      "name": "Интеграция систем",
+      "surface_forms": [
+        "интеграции",
+        "legacy-интеграция"
+      ]
+    },
+    {
+      "skill_id": "S059",
+      "name": "Микросервисы",
+      "surface_forms": [
+        "микросервисная архитектура"
+      ]
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": [
+        "SQL",
+        "SQL-запросы"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "Постгрес",
+        "Постгресу",
+        "PostgreSQL"
+      ],
+      "level": "confident"
+    },
+    {
+      "skill_id": "S026",
+      "name": "Oracle Database",
+      "surface_forms": [
+        "Oracle"
+      ],
+      "level": "basic"
+    },
+    {
+      "skill_id": "S107",
+      "name": "Excel",
+      "surface_forms": [
+        "Excel",
+        "сводные таблицы",
+        "ВПР"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Jira"
+      ]
+    },
+    {
+      "skill_id": "S094",
+      "name": "Confluence",
+      "surface_forms": [
+        "Confluence"
+      ]
+    },
+    {
+      "skill_id": "S118",
+      "name": "Postman",
+      "surface_forms": [
+        "Postman"
+      ]
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": [
+        "Scrum",
+        "PSM I"
+      ]
+    },
+    {
+      "skill_id": "S121",
+      "name": "Agile",
+      "surface_forms": [
+        "Agile"
+      ]
+    },
+    {
+      "skill_id": "S134",
+      "name": "ITIL",
+      "surface_forms": [
+        "ITIL"
+      ]
+    },
+    {
+      "skill_id": "S136",
+      "name": "Документация",
+      "surface_forms": [
+        "документация",
+        "ведение документации"
+      ]
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "surface_forms": [
+        "английский B2"
+      ],
+      "level": "B2"
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": [
+        "Docker"
+      ],
+      "level": "basic"
+    },
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": [
+        "Python",
+        "простые скрипты"
+      ],
+      "level": "basic"
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "name": "Java",
+      "reason": "явное отрицание: «Java и C# — не использую»"
+    },
+    {
+      "name": "C#",
+      "reason": "явное отрицание: «Java и C# — не использую»"
+    },
+    {
+      "name": "Kubernetes",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "notes": "Проверяет: нормализацию синонимов (Постгрес→PostgreSQL, Кафка→Kafka), уровни (basic/confident), отрицания, разделение «Active Directory» (синоним Windows Server) — в резюме это только администрирование УЗ, как навык Windows Server не обязателен.",
+  "edge_case": "Базовый (эталонный) случай без ловушек, кроме синонимов и отрицаний",
+  "flags": {
+    "baseline": true
+  },
+  "role_fit": {
+    "role_id": "R037",
+    "skills_in_role": [
+      "Сбор и анализ требований",
+      "BPMN",
+      "UML",
+      "ER-моделирование",
+      "Техническое задание",
+      "Прототипирование",
+      "REST API",
+      "SOAP",
+      "Kafka",
+      "RabbitMQ",
+      "JSON/XML",
+      "OpenAPI/Swagger",
+      "Интеграция систем",
+      "Микросервисы",
+      "SQL",
+      "Jira",
+      "Confluence",
+      "Postman",
+      "Scrum",
+      "Agile",
+      "Документация"
+    ],
+    "skills_outside_role": [
+      "PostgreSQL",
+      "Oracle Database",
+      "Excel",
+      "ITIL",
+      "Английский язык",
+      "Docker",
+      "Python"
+    ]
+  }
+}

@@ -11,6 +11,19 @@
   ],
   "configurations": [
     {
+      "name": "SkillSwipe: в Telegram (HTTPS TunnelHunt)",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/frontend",
+      "command": "node scripts/telegram-preview.mjs --tunnelhunt",
+      "preLaunchTask": "SkillSwipe: start PostgreSQL",
+      "windows": {
+        "env": {
+          "Path": "${workspaceFolder}\\.tools\\node-v24.23.0-win-x64;${env:Path}"
+        }
+      }
+    },
+    {
       "name": "SkillSwipe: в Telegram (HTTPS localhost.run)",
       "type": "node-terminal",
       "request": "launch",

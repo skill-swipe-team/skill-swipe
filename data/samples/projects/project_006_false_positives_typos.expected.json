@@ -1,0 +1,248 @@
+{
+  "sample_id": "project_006",
+  "source_files": [
+    "project_006_false_positives_typos.docx",
+    "project_006_false_positives_typos.pdf"
+  ],
+  "edge_case": "Ложные срабатывания: «Go-live» (не Go), «R&D» (не R), «C-level» (не C), «Spring 2027» (сезон, не Spring Framework), «SWIFT» (не Swift), «excel» как глагол (не Excel); опечатки/русские написания (Постгре, Кафка)",
+  "project": {
+    "name": "Программа лояльности для сети АЗС",
+    "short_name": null,
+    "customer": "ПАО «ТрансНефть»",
+    "country": null,
+    "start_date": "2027-02-01",
+    "end_date": "2027-08-31",
+    "duration_months": 7,
+    "work_format": "remote",
+    "travel": null,
+    "budget_rub": null,
+    "methodology": [
+      "Scrum"
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Руководитель проектов",
+      "surface_form": "Руководитель проекта",
+      "role_id": "R040",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S120",
+          "name": "Scrum",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S093",
+          "name": "Jira",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S125",
+          "name": "Управление рисками",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R040",
+        "skills_in_role": [
+          "Scrum",
+          "Jira",
+          "Управление рисками"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Java-разработчик",
+      "surface_form": "Java-разработчик",
+      "role_id": "R003",
+      "count": 3,
+      "skills_core": [
+        {
+          "skill_id": "S002",
+          "name": "Java",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R003",
+        "skills_in_role": [
+          "Java",
+          "PostgreSQL",
+          "Kafka"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Системный аналитик",
+      "surface_form": "Системный аналитик",
+      "role_id": "R037",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S113",
+          "name": "Сбор и анализ требований",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S055",
+          "name": "REST API",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R037",
+        "skills_in_role": [
+          "Сбор и анализ требований",
+          "REST API",
+          "SQL"
+        ],
+        "skills_outside_role": []
+      }
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "surface_forms": [
+        "Java"
+      ]
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": [
+        "Постгре",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": [
+        "Кафка"
+      ]
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": [
+        "Scrum"
+      ]
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": [
+        "Jira"
+      ]
+    },
+    {
+      "skill_id": "S125",
+      "name": "Управление рисками",
+      "surface_forms": [
+        "управление рисками"
+      ]
+    },
+    {
+      "skill_id": "S113",
+      "name": "Сбор и анализ требований",
+      "surface_forms": [
+        "Требования"
+      ]
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": [
+        "REST"
+      ]
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": [
+        "SQL"
+      ]
+    },
+    {
+      "skill_id": "S131",
+      "name": "Внедрение ПО",
+      "surface_forms": [
+        "Go-live"
+      ]
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S007",
+      "name": "Go",
+      "reason": "«Go-live» — запуск, не язык Go"
+    },
+    {
+      "skill_id": "S018",
+      "name": "R",
+      "reason": "«R&D» — не язык R"
+    },
+    {
+      "skill_id": "S011",
+      "name": "C",
+      "reason": "«C-level» — не язык C"
+    },
+    {
+      "skill_id": "S038",
+      "name": "Spring",
+      "reason": "«Spring 2027» — весна 2027, не Spring Framework"
+    },
+    {
+      "skill_id": "S012",
+      "name": "Swift",
+      "reason": "«SWIFT» — банковская сеть"
+    },
+    {
+      "skill_id": "S107",
+      "name": "Excel",
+      "reason": "«excel» — глагол"
+    }
+  ],
+  "flags": {
+    "false_positive_tokens": [
+      "Go-live",
+      "R&D",
+      "C-level",
+      "Spring 2027",
+      "SWIFT",
+      "excel"
+    ]
+  }
+}

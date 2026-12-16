@@ -1,0 +1,330 @@
+{
+  "sample_id": "project_007",
+  "source_files": [
+    "project_007_dates_budget_formats.docx",
+    "project_007_dates_budget_formats.pdf"
+  ],
+  "edge_case": "Сроки в виде кварталов/полугодий, длительность «21 месяц», бюджет в рублях и в скобках в долларах, гибридный формат",
+  "project": {
+    "name": "Внедрение 1С:ERP в холдинге",
+    "short_name": null,
+    "customer": "Холдинг «Электросталь-Групп»",
+    "country": "Россия",
+    "start_date": "2027-04-01",
+    "end_date": "2028-12-31",
+    "duration_months": 21,
+    "work_format": "hybrid",
+    "travel": "3 дня в неделю в офисе, Москва",
+    "budget_rub": 120000000,
+    "methodology": [],
+    "stages": [
+      {
+        "name": "Этап 1",
+        "start": "2027-04-01",
+        "end": "2027-12-31"
+      },
+      {
+        "name": "Этап 2",
+        "start": "2028-01-01",
+        "end": "2028-06-30"
+      },
+      {
+        "name": "Этап 3",
+        "start": "2028-07-01",
+        "end": "2028-12-31"
+      }
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Руководитель проектов",
+      "surface_form": "Руководитель проекта",
+      "role_id": "R040",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S131",
+          "name": "Внедрение ПО",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S126",
+          "name": "Управление бюджетом проекта",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S130",
+          "name": "Работа со стейкхолдерами",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S124",
+          "name": "PMBOK",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R040",
+        "skills_in_role": [
+          "Внедрение ПО",
+          "Управление бюджетом проекта",
+          "Работа со стейкхолдерами",
+          "PMBOK"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Бизнес-аналитик",
+      "surface_form": "Бизнес-аналитик",
+      "role_id": "R038",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S113",
+          "name": "Сбор и анализ требований",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S110",
+          "name": "BPMN",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S020",
+          "name": "1С:ERP",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R038",
+        "skills_in_role": [
+          "Сбор и анализ требований",
+          "BPMN"
+        ],
+        "skills_outside_role": [
+          "1С:ERP"
+        ]
+      }
+    },
+    {
+      "title": "Системный аналитик",
+      "surface_form": "Системный аналитик",
+      "role_id": "R037",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S114",
+          "name": "Техническое задание",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S062",
+          "name": "Интеграция систем",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S111",
+          "name": "UML",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R037",
+        "skills_in_role": [
+          "Техническое задание",
+          "Интеграция систем",
+          "SQL",
+          "UML"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "1С-программист",
+      "surface_form": "1С-программист",
+      "role_id": "R009",
+      "count": 3,
+      "skills_core": [
+        {
+          "skill_id": "S019",
+          "name": "1С:Предприятие",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S020",
+          "name": "1С:ERP",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S062",
+          "name": "Интеграция систем",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R009",
+        "skills_in_role": [
+          "1С:Предприятие",
+          "1С:ERP",
+          "SQL",
+          "Интеграция систем"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Тестировщик (QA)",
+      "surface_form": "Тестировщик",
+      "role_id": "R019",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S090",
+          "name": "Тест-документация",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S093",
+          "name": "Jira",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S088",
+          "name": "Ручное тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R019",
+        "skills_in_role": [
+          "Тест-документация",
+          "Jira",
+          "Ручное тестирование"
+        ],
+        "skills_outside_role": []
+      }
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S131",
+      "name": "Внедрение ПО",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S126",
+      "name": "Управление бюджетом проекта",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S130",
+      "name": "Работа со стейкхолдерами",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S124",
+      "name": "PMBOK",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S113",
+      "name": "Сбор и анализ требований",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S110",
+      "name": "BPMN",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S020",
+      "name": "1С:ERP",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S114",
+      "name": "Техническое задание",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S062",
+      "name": "Интеграция систем",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S111",
+      "name": "UML",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S019",
+      "name": "1С:Предприятие",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S090",
+      "name": "Тест-документация",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S088",
+      "name": "Ручное тестирование",
+      "surface_forms": []
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S021",
+      "name": "SAP",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "flags": {
+    "date_formats": "quarters_halves",
+    "budget_two_currencies": true
+  }
+}

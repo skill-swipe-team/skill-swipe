@@ -1,0 +1,667 @@
+{
+  "sample_id": "project_008",
+  "source_files": [
+    "project_008_large_duplicates_unknown.docx",
+    "project_008_large_duplicates_unknown.pdf"
+  ],
+  "edge_case": "Большой проект: 12 строк ролей, одна роль встречается дважды (по этапам), навыки вне словаря (COBOL, JCL, DB2, CICS), около 35 навыков в тексте",
+  "project": {
+    "name": "Вывод из эксплуатации мейнфрейма (Mainframe Exit)",
+    "short_name": "Mainframe Exit",
+    "customer": "АО «Банк Северный»",
+    "country": "Россия",
+    "start_date": "2027-09-01",
+    "end_date": "2029-08-31",
+    "duration_months": 24,
+    "work_format": "remote",
+    "travel": "офис в Москве — по необходимости",
+    "budget_rub": 340000000,
+    "methodology": [
+      "Scrum",
+      "SAFe"
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Руководитель проектов",
+      "surface_form": "Руководитель проекта",
+      "role_id": "R040",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S124",
+          "name": "PMBOK",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S121",
+          "name": "Agile",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S126",
+          "name": "Управление бюджетом проекта",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S125",
+          "name": "Управление рисками",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S130",
+          "name": "Работа со стейкхолдерами",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R040",
+        "skills_in_role": [
+          "PMBOK",
+          "Agile",
+          "Управление бюджетом проекта",
+          "Управление рисками",
+          "Работа со стейкхолдерами"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Администратор проектов / PMO",
+      "surface_form": "Администратор проектов / PMO",
+      "role_id": "R041",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S093",
+          "name": "Jira",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S128",
+          "name": "MS Project",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R041",
+        "skills_in_role": [
+          "Jira",
+          "MS Project"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Архитектор ПО",
+      "surface_form": "Архитектор ПО",
+      "role_id": "R046",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S059",
+          "name": "Микросервисы",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S111",
+          "name": "UML",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S062",
+          "name": "Интеграция систем",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R046",
+        "skills_in_role": [
+          "Микросервисы",
+          "Kafka",
+          "UML",
+          "Интеграция систем"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Системный аналитик",
+      "surface_form": "Системный аналитик",
+      "role_id": "R037",
+      "count": 4,
+      "skills_core": [
+        {
+          "skill_id": "S110",
+          "name": "BPMN",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S111",
+          "name": "UML",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S055",
+          "name": "REST API",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S058",
+          "name": "SOAP",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R037",
+        "skills_in_role": [
+          "BPMN",
+          "UML",
+          "SQL",
+          "REST API",
+          "SOAP"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Java-разработчик",
+      "surface_form": "Java-разработчик (этап 1)",
+      "role_id": "R003",
+      "count": 6,
+      "skills_core": [
+        {
+          "skill_id": "S002",
+          "name": "Java",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S038",
+          "name": "Spring",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S031",
+          "name": "Kafka",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R003",
+        "skills_in_role": [
+          "Java",
+          "Spring",
+          "Kafka",
+          "PostgreSQL"
+        ],
+        "skills_outside_role": []
+      },
+      "stage": 1
+    },
+    {
+      "title": "Java-разработчик",
+      "surface_form": "Java-разработчик (этап 2)",
+      "role_id": "R003",
+      "count": 4,
+      "skills_core": [
+        {
+          "skill_id": "S002",
+          "name": "Java",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S038",
+          "name": "Spring",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S026",
+          "name": "Oracle Database",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R003",
+        "skills_in_role": [
+          "Java",
+          "Spring",
+          "Oracle Database",
+          "Kubernetes"
+        ],
+        "skills_outside_role": []
+      },
+      "stage": 2,
+      "note": "та же роль второй строкой — не терять, не склеивать молча"
+    },
+    {
+      "title": "Автотестировщик (QA Automation)",
+      "surface_form": "QA Automation инженер",
+      "role_id": "R020",
+      "count": 3,
+      "skills_core": [
+        {
+          "skill_id": "S089",
+          "name": "Автоматизация тестирования",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S092",
+          "name": "API-тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R020",
+        "skills_in_role": [
+          "Автоматизация тестирования",
+          "API-тестирование",
+          "CI/CD"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Инженер по нагрузочному тестированию",
+      "surface_form": "Инженер по нагрузочному тестированию",
+      "role_id": "R022",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S091",
+          "name": "Нагрузочное тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S073",
+          "name": "Prometheus/Grafana",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R022",
+        "skills_in_role": [
+          "Нагрузочное тестирование",
+          "Prometheus/Grafana"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "DevOps-инженер",
+      "surface_form": "DevOps-инженер",
+      "role_id": "R023",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S066",
+          "name": "Kubernetes",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S071",
+          "name": "Terraform",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S070",
+          "name": "Ansible",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R023",
+        "skills_in_role": [
+          "Kubernetes",
+          "Terraform",
+          "Ansible",
+          "CI/CD"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Специалист по информационной безопасности",
+      "surface_form": "Специалист по информационной безопасности",
+      "role_id": "R029",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S085",
+          "name": "SIEM/SOC",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S086",
+          "name": "Криптография/PKI",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S087",
+          "name": "Регуляторика ИБ",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R029",
+        "skills_in_role": [
+          "SIEM/SOC",
+          "Криптография/PKI",
+          "Регуляторика ИБ"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Сетевой инженер",
+      "surface_form": "Сетевой инженер",
+      "role_id": "R026",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S080",
+          "name": "Cisco",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S082",
+          "name": "Firewall",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R026",
+        "skills_in_role": [
+          "Cisco",
+          "Firewall"
+        ],
+        "skills_outside_role": []
+      }
+    }
+  ],
+  "extra_rows_without_dictionary_role": [
+    "Разработчик COBOL"
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S038",
+      "name": "Spring",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S031",
+      "name": "Kafka",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S026",
+      "name": "Oracle Database",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S066",
+      "name": "Kubernetes",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S071",
+      "name": "Terraform",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S070",
+      "name": "Ansible",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S073",
+      "name": "Prometheus/Grafana",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S030",
+      "name": "Elasticsearch",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S080",
+      "name": "Cisco",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S082",
+      "name": "Firewall",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S085",
+      "name": "SIEM/SOC",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S086",
+      "name": "Криптография/PKI",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S121",
+      "name": "Agile",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S134",
+      "name": "ITIL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S094",
+      "name": "Confluence",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S059",
+      "name": "Микросервисы",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S111",
+      "name": "UML",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S110",
+      "name": "BPMN",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S058",
+      "name": "SOAP",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S062",
+      "name": "Интеграция систем",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S124",
+      "name": "PMBOK",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S126",
+      "name": "Управление бюджетом проекта",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S125",
+      "name": "Управление рисками",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S130",
+      "name": "Работа со стейкхолдерами",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S128",
+      "name": "MS Project",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S092",
+      "name": "API-тестирование",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S091",
+      "name": "Нагрузочное тестирование",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S087",
+      "name": "Регуляторика ИБ",
+      "surface_forms": []
+    }
+  ],
+  "skills_unknown": [
+    "COBOL",
+    "JCL",
+    "DB2",
+    "CICS"
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S007",
+      "name": "Go",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "flags": {
+    "large_project": true,
+    "duplicate_role_rows": true
+  }
+}
