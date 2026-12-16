@@ -22,6 +22,7 @@ from backend.bot.runtime import polling
 from backend.database import environment
 from backend.database import lifespan as database_lifespan
 from backend.ml.api import router as ml_router
+from backend.ml.rank_api import router as rank_router
 
 
 class HealthResponse(BaseModel):
@@ -61,6 +62,7 @@ app.include_router(auth_router)
 app.include_router(resumes_router)
 app.include_router(skills_router)
 app.include_router(ml_router)
+app.include_router(rank_router)
 
 
 @app.get(

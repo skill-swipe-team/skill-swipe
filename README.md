@@ -550,8 +550,37 @@ Run the isolated tests from the repository root:
 python -m unittest backend.tests.test_ml_ranking -v
 ```
 
-Integration still required: implement the backend data loader for the documented
-ID-only `/ml/rank` contract, embeddings generation/cache, eligibility filtering,
-RecommendationScore persistence/invalidation, and feed wiring. These are not
-silently replaced with synthetic database records. The callable ranker is ready
-for that adapter; no new public unauthenticated endpoint is introduced.
+## ML-2 — внутренний POST /ml/rank (SSK-32)
+
+Backend вызывает сервис с заголовком X-ML2-Token. Ключ задаётся через
+ML2_INTERNAL_TOKEN и остаётся на сервере. Mini App обращается к GET /api/v1/feed
+(задача #70). В режиме owner передавайте type=project и ID выбранного проекта.
+Проверки владельца, видимости и истории просмотров выполняются до ранжирования.
+
+Локальная проверка из корня репозитория без PostgreSQL (bash, зависимости из requirements.txt):
+
+```bash
+ML2_INTERNAL_TOKEN=demo-only ML2_SOURCE=samples python -m uvicorn backend.ml.rank_api:router_demo --host 127.0.0.1 --port 8012
+```
+
+Во втором терминале:
+
+```bash
+curl -s http://127.0.0.1:8012/ml/rank -H 'Content-Type: application/json' -H 'X-ML2-Token: demo-only' -d '{"subject":{"type":"expert","id":9},"candidate_ids":[1,2,10]}'
+```
+
+Режим samples читает только эталонные навыки из data/samples, ID 1–10 в каждой
+группе. Для резюме 9 первым будет проект 10. У этих примеров одинаковые веса
+навыков. Это проверка интеграции без запуска ML-1.
+
+В основном приложении подключите объект с методом RankSource.load через
+app.state.ml2_source. Один вызов загружает Batch для всей выдачи.
+Внутри Python можно вызвать rank(profile, candidates, subject_type="project")
+напрямую. Для данных ML-1 используйте Profile(tuple(Skill(s.name, s.importance)
+for s in result.skills)). Если из БД доступно только имя, Skill(name) даёт вес 1.
+
+До 500 ID за запрос. Повторы объединяются, неизвестные кандидаты пропускаются,
+пустой список даёт пустой ranking. Неизвестный субъект — 404, ошибка формата —
+422, неверный или ненастроенный ключ — 403, недоступный источник — 503.
+При 503 backend использует правила #70. Без явного выбора samples и без
+источника приложение не выдаёт демоданные.
