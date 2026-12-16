@@ -1,0 +1,79 @@
+{
+  "sample_id": "project_009",
+  "source_files": [
+    "project_009_missing_fields.docx",
+    "project_009_missing_fields.pdf"
+  ],
+  "edge_case": "Минимальное описание: нет заказчика, дат, бюджета, формата работы, количества людей, технологий — всё отсутствующее должно быть null",
+  "project": {
+    "name": "Обновление корпоративного портала",
+    "short_name": null,
+    "customer": null,
+    "country": null,
+    "start_date": null,
+    "end_date": null,
+    "duration_months": null,
+    "work_format": null,
+    "travel": null,
+    "budget_rub": null,
+    "methodology": []
+  },
+  "team_roles": [
+    {
+      "title": "Frontend-разработчик",
+      "surface_form": "Frontend-разработчик",
+      "role_id": "R010",
+      "count": null,
+      "skills_core": [],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R010",
+        "skills_in_role": [],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Backend-разработчик",
+      "surface_form": "Backend-разработчик",
+      "role_id": "R001",
+      "count": null,
+      "skills_core": [],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R001",
+        "skills_in_role": [],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Тестировщик (QA)",
+      "surface_form": "Тестировщик",
+      "role_id": "R019",
+      "count": null,
+      "skills_core": [],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R019",
+        "skills_in_role": [],
+        "skills_outside_role": []
+      }
+    }
+  ],
+  "project_skills_expected": [],
+  "skills_not_expected": [
+    {
+      "skill_id": "S008",
+      "name": "JavaScript",
+      "reason": "в тексте отсутствует"
+    },
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "flags": {
+    "many_nulls": true,
+    "no_skills": true
+  }
+}

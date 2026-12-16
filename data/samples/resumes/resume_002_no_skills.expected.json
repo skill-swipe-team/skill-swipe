@@ -1,0 +1,81 @@
+{
+  "sample_id": "resume_002",
+  "source_files": [
+    "resume_002_no_skills.docx",
+    "resume_002_no_skills.pdf"
+  ],
+  "edge_case": "Нет навыков и нет IT-опыта: нельзя выдумывать навыки, «уверенный пользователь ПК» ≠ Excel",
+  "candidate": {
+    "fio": "Кузнецова Мария Олеговна",
+    "last_name": "Кузнецова",
+    "first_name": "Мария",
+    "middle_name": "Олеговна",
+    "birth_date": "2003-09-02",
+    "city": "Казань",
+    "email": "maria.kuznetsova.test@example.com",
+    "phone": "+79000000002",
+    "telegram": null
+  },
+  "desired": {
+    "position_text": null,
+    "role_id": null,
+    "seniority": "junior",
+    "salary_from": null,
+    "salary_currency": null,
+    "salary_type": null,
+    "work_format": null
+  },
+  "experience": [
+    {
+      "company": "Кафе «Бриз»",
+      "position": "официант",
+      "role_id": null,
+      "start": "2023-06",
+      "end": "2024-08",
+      "is_current": false
+    }
+  ],
+  "total_experience_years": {
+    "value": 1.2,
+    "tolerance": 0.3
+  },
+  "education": [
+    {
+      "institution": "Казанский федеральный университет",
+      "degree": "бакалавр",
+      "specialty": "Экономика",
+      "start_year": 2021,
+      "end_year": 2025
+    }
+  ],
+  "languages": [
+    {
+      "language": "русский",
+      "level": "native"
+    },
+    {
+      "language": "татарский",
+      "level": "native"
+    },
+    {
+      "language": "английский",
+      "level": "A2"
+    }
+  ],
+  "skills_expected": [],
+  "skills_not_expected": [
+    {
+      "skill_id": "S107",
+      "name": "Excel",
+      "reason": "«уверенный пользователь ПК» — не указание на Excel"
+    },
+    {
+      "skill_id": "S137",
+      "name": "Английский язык",
+      "reason": "уровень A2 — ниже порога навыка; допустимо как язык, но не как навык"
+    }
+  ],
+  "flags": {
+    "no_skills": true
+  }
+}

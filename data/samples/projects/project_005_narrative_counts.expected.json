@@ -1,0 +1,307 @@
+{
+  "sample_id": "project_005",
+  "source_files": [
+    "project_005_narrative_counts.docx",
+    "project_005_narrative_counts.pdf"
+  ],
+  "edge_case": "Нет таблицы: роли и количества «спрятаны» в прозе («пара», «двое», «от двух до трёх», «на полставки»), даты словами («15 мая 2027», «до конца 2027 года»)",
+  "project": {
+    "name": "Портал поставщиков",
+    "short_name": null,
+    "customer": "АгроТрейд",
+    "country": null,
+    "start_date": "2027-05-15",
+    "end_date": "2027-12-31",
+    "duration_months": 8,
+    "work_format": "remote",
+    "travel": null,
+    "budget_rub": null,
+    "methodology": [
+      "Scrum"
+    ]
+  },
+  "team_roles": [
+    {
+      "title": "Технический лидер (Tech Lead)",
+      "surface_form": "тимлид",
+      "role_id": "R044",
+      "count": 1,
+      "skills_core": [],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R044",
+        "skills_in_role": [],
+        "skills_outside_role": []
+      },
+      "note": "«тимлид» → Tech Lead/руководитель группы разработки"
+    },
+    {
+      "title": "Python-разработчик",
+      "surface_form": "backend-разработчики на Python",
+      "role_id": "R002",
+      "count": 2,
+      "skills_core": [
+        {
+          "skill_id": "S001",
+          "name": "Python",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S039",
+          "name": "Django",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S023",
+          "name": "PostgreSQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S029",
+          "name": "Redis",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S065",
+          "name": "Docker",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R002",
+        "skills_in_role": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "CI/CD"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Тестировщик (QA)",
+      "surface_form": "QA",
+      "role_id": "R019",
+      "count": {
+        "min": 1,
+        "max": 2,
+        "note": "2–3 QA всего, из них 1 автоматизатор"
+      },
+      "skills_core": [
+        {
+          "skill_id": "S088",
+          "name": "Ручное тестирование",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S090",
+          "name": "Тест-документация",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R019",
+        "skills_in_role": [
+          "Ручное тестирование",
+          "Тест-документация"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Автотестировщик (QA Automation)",
+      "surface_form": "автоматизатор",
+      "role_id": "R020",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S001",
+          "name": "Python",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S089",
+          "name": "Автоматизация тестирования",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R020",
+        "skills_in_role": [
+          "Python",
+          "Автоматизация тестирования"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "DevOps-инженер",
+      "surface_form": "DevOps",
+      "role_id": "R023",
+      "count": 1,
+      "skills_core": [
+        {
+          "skill_id": "S065",
+          "name": "Docker",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S067",
+          "name": "CI/CD",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R023",
+        "skills_in_role": [
+          "Docker",
+          "CI/CD"
+        ],
+        "skills_outside_role": []
+      }
+    },
+    {
+      "title": "Системный аналитик",
+      "surface_form": "системный аналитик на полставки",
+      "role_id": "R037",
+      "count": 0.5,
+      "skills_core": [
+        {
+          "skill_id": "S113",
+          "name": "Сбор и анализ требований",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S022",
+          "name": "SQL",
+          "surface_forms": [],
+          "importance": "core"
+        },
+        {
+          "skill_id": "S055",
+          "name": "REST API",
+          "surface_forms": [],
+          "importance": "core"
+        }
+      ],
+      "skills_common": [],
+      "role_fit": {
+        "role_id": "R037",
+        "skills_in_role": [
+          "Сбор и анализ требований",
+          "SQL",
+          "REST API"
+        ],
+        "skills_outside_role": []
+      },
+      "note": "count=0.5 (полставки)"
+    }
+  ],
+  "project_skills_expected": [
+    {
+      "skill_id": "S001",
+      "name": "Python",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S039",
+      "name": "Django",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S023",
+      "name": "PostgreSQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S029",
+      "name": "Redis",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S065",
+      "name": "Docker",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S067",
+      "name": "CI/CD",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S093",
+      "name": "Jira",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S120",
+      "name": "Scrum",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S089",
+      "name": "Автоматизация тестирования",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S088",
+      "name": "Ручное тестирование",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S090",
+      "name": "Тест-документация",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S113",
+      "name": "Сбор и анализ требований",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S022",
+      "name": "SQL",
+      "surface_forms": []
+    },
+    {
+      "skill_id": "S055",
+      "name": "REST API",
+      "surface_forms": []
+    }
+  ],
+  "skills_not_expected": [
+    {
+      "skill_id": "S002",
+      "name": "Java",
+      "reason": "в тексте отсутствует"
+    }
+  ],
+  "flags": {
+    "roles_in_prose": true,
+    "fuzzy_counts": true
+  }
+}
