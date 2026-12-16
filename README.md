@@ -584,3 +584,22 @@ for s in result.skills)). Если из БД доступно только им�
 422, неверный или ненастроенный ключ — 403, недоступный источник — 503.
 При 503 backend использует правила #70. Без явного выбора samples и без
 источника приложение не выдаёт демоданные.
+
+### SSK-33 — локальные эмбеддинги
+
+Optional dependency: `pip install 'sentence-transformers>=3.4,<6'`.
+Use a locally provisioned snapshot of sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+(384 dimensions, CPU). At startup set the following once per worker.
+
+```python
+from pathlib import Path
+from backend.ml.embeddings import Embeddings, LocalEncoder
+
+app.state.ml2_embeddings = Embeddings(LocalEncoder(Path(snapshot_dir), revision))
+```
+
+Pass the snapshot commit hash as revision. Leave the encoder unset when the
+snapshot is unavailable. The loader can supply Batch.descriptions with subject,
+candidate and liked/skipped descriptions. Encoding runs off the event loop.
+No profile text leaves the machine. The in-memory LRU stores up to 1024 vectors
+by revision and SHA-256. Inference failures discard semantic signals for the batch.

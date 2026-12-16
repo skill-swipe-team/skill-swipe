@@ -1,7 +1,8 @@
 """Internal ID-only contract. Only the backend holds the service token."""
 
 import json
-from dataclasses import dataclass, field
+from asyncio import to_thread
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from secrets import compare_digest
@@ -41,10 +42,53 @@ class RankResponse(BaseModel):
 
 
 @dataclass(frozen=True)
+class Descriptions:
+    subject: str
+    candidates: dict[int, str]
+    liked: tuple[str, ...] = ()
+    skipped: tuple[str, ...] = ()
+
+
+def enrich(batch, encoder):
+    texts = batch.descriptions
+    ids = list(batch.candidates)
+    try:
+        vectors = encoder.vectors(
+            [
+                texts.subject,
+                *(texts.candidates.get(i, "") for i in ids),
+                *texts.liked,
+                *texts.skipped,
+            ]
+        )
+    except (RuntimeError, ValueError, OSError, TypeError, OverflowError):
+        return Batch(
+            replace(batch.subject, embedding=()),
+            {i: replace(p, embedding=()) for i, p in batch.candidates.items()},
+        )
+    start = 1 + len(ids)
+    split = start + len(texts.liked)
+    return Batch(
+        replace(batch.subject, embedding=vectors[0]),
+        {
+            i: replace(batch.candidates[i], embedding=vectors[j])
+            for j, i in enumerate(ids, 1)
+        },
+        History(
+            tuple(filter(bool, vectors[start:split])),
+            tuple(filter(bool, vectors[split:])),
+        ),
+        version=encoder.encoder.version,
+    )
+
+
+@dataclass(frozen=True)
 class Batch:
     subject: Profile
     candidates: dict[int, Profile]
     history: History = field(default_factory=History)
+    descriptions: Descriptions | None = None
+    version: str = ""
 
 
 class RankSource(Protocol):
@@ -117,7 +161,9 @@ router = APIRouter(prefix="/ml", tags=["ML"])
     },
 )
 async def rank_ids(
-    payload: RankRequest, source: Annotated[RankSource, Depends(source_for)]
+    request: Request,
+    payload: RankRequest,
+    source: Annotated[RankSource, Depends(source_for)],
 ) -> RankResponse:
     ids = tuple(dict.fromkeys(payload.candidate_ids))
     try:
@@ -127,14 +173,21 @@ async def rank_ids(
     if batch is None:
         raise HTTPException(404, "Unknown subject")
     candidates = {i: batch.candidates[i] for i in ids if i in batch.candidates}
-    return RankResponse(
+    batch = replace(batch, candidates=candidates)
+    encoder = getattr(request.app.state, "ml2_embeddings", None)
+    if encoder is not None and batch.descriptions is not None:
+        batch = await to_thread(enrich, batch, encoder)
+    response = RankResponse(
         **rank(
             batch.subject,
-            candidates,
+            batch.candidates,
             subject_type=payload.subject.type,
             history=batch.history,
         )
     )
+    if batch.version:
+        response.model_version += "/" + batch.version
+    return response
 
 
 router_demo = FastAPI(title="ML2 local integration")
