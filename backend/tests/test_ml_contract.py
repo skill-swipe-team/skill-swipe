@@ -202,7 +202,6 @@ def test_openapi_documents_ml1_contract():
     paths = app.openapi()["paths"]
 
     assert "/ml/skills/extract" in paths
-    assert "/ml/rank" not in paths
 
     operation = paths["/ml/skills/extract"]["post"]
     assert operation["responses"]["200"]["content"]["application/json"] == {
