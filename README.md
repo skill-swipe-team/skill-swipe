@@ -572,5 +572,40 @@ names from skills. Do not infer levels, availability or swipe history from IDs.
 
 For owner mode the subject is the selected project after ownership checks.
 Apply eligibility filters before scoring, then paginate the global ranking.
-Reordering one SQL page would miss relevant cards on later pages. The internal
-HTTP contract (#59) and production feed integration (#62) are separate tasks.
+Reordering one SQL page would miss relevant cards on later pages.
+
+### SSK-32 — internal POST /ml/rank
+
+Only backend services send the X-ML2-Token header (ML2_INTERNAL_TOKEN).
+The Mini App keeps calling GET /api/v1/feed. The backend checks ownership,
+project status and eligibility before ranking. Use subject type `expert`
+for a user or `project` for the owner's selected project.
+
+Install a RankSource on `app.state.ml2_source`. Its async load(subject, ids)
+returns a Batch of profiles built with Profile.from_skills and optional history.
+Use None for a missing subject. Translate provider outages into OSError or
+RuntimeError. The production database adapter and feed wiring belong to #62.
+
+Send at most 500 positive bigint candidate IDs per request. Duplicate IDs
+are collapsed. Unknown candidates are omitted. An empty list for a known
+subject returns an empty ranking. Scores are in [0, 1], descending, then ID
+ascending. Errors are 403 for missing or incorrect credentials (including
+an unset service key), 404 for an unknown subject, 422 for invalid input
+and 503 for a missing or unavailable source.
+
+Run the standalone demo from the repository root with requirements installed
+(no database, uses only expected skill names from data/samples):
+
+```bash
+ML2_INTERNAL_TOKEN=demo-only python -m uvicorn backend.ml.rank_api:create_demo --factory --host 127.0.0.1 --port 8012
+```
+
+From another terminal:
+
+```bash
+curl -s http://127.0.0.1:8012/ml/rank -H 'Content-Type: application/json' -H 'X-ML2-Token: demo-only' -d '{"subject":{"type":"expert","id":9},"candidate_ids":[1,2,9,10]}'
+```
+
+Expected first item: `{"id":10,"score":0.7142857142857143}` in `ranking`,
+with `model_version` set to `ml2-weighted-v1`. Switch the subject to
+`{"type":"project","id":10}` to rank experts instead.
