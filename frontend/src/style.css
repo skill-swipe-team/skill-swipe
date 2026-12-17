@@ -442,6 +442,60 @@ h1 small {
 .detail {
   max-width: 640px;
 }
+.projects {
+  overflow-wrap: anywhere;
+}
+.projects > .panel,
+.projects > .primary,
+.projects > .secondary {
+  margin-bottom: 1rem;
+}
+.project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.project-meta span {
+  padding: 0.3rem 0.65rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+}
+.project-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-description {
+  white-space: pre-wrap;
+}
+.project-form > div {
+  display: grid;
+  gap: 0.5rem;
+}
+.project-form label {
+  font-weight: 600;
+}
+.project-form :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+}
+.project-form textarea {
+  resize: vertical;
+}
+.project-form [aria-invalid="true"] {
+  border-color: var(--accent);
+}
 .detail .intro p {
   margin-top: 0.75rem;
 }

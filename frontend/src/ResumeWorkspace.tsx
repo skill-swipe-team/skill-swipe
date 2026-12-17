@@ -8,11 +8,12 @@ import {
   type User,
 } from "./api";
 import { Home } from "./Home";
+import { ProjectWorkspace } from "./ProjectWorkspace";
 import { ResumeUpload } from "./ResumeUpload";
 import { isPreview } from "./telegram";
 import type { Launch } from "./startup";
 
-type Page = "home" | "skills" | "upload" | "profile";
+type Page = "home" | "skills" | "upload" | "profile" | "projects";
 const params = new URLSearchParams(location.search);
 const section = params.get("section");
 const demo = isPreview ? params.get("demo") : null;
@@ -67,7 +68,7 @@ export function ResumeWorkspace({
 
   useEffect(() => () => upload.current?.abort(), []);
   useEffect(() => {
-    if (!launch || !initialPageReady) return;
+    if (!launch || !initialPageReady || page === "projects") return;
     // Let the browser paint the initial interactive screen before reporting it.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => launch.finish(page));
@@ -75,7 +76,7 @@ export function ResumeWorkspace({
     return () => cancelAnimationFrame(frame);
   }, [launch, page, initialPageReady]);
   useEffect(() => {
-    if (page === "home" || skills !== null) return;
+    if (page === "home" || page === "projects" || skills !== null) return;
     const controller = new AbortController();
     async function load() {
       try {
@@ -152,6 +153,14 @@ export function ResumeWorkspace({
 
   if (page === "home")
     return <Home user={user} open={open} matches={section === "matches"} />;
+  if (page === "projects")
+    return (
+      <ProjectWorkspace
+        user={user}
+        onBack={() => open("home")}
+        onExpired={onExpired}
+      />
+    );
   const isUpload = page === "upload";
   return (
     <main className="home detail">

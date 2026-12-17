@@ -13,7 +13,10 @@ type State =
 const developer: User = {
   id: 0,
   username: "developer",
-  active_mode: "expert",
+  active_mode:
+    new URLSearchParams(location.search).get("mode") === "owner"
+      ? "owner"
+      : "expert",
 };
 
 function BotLink({ label }: { label: string }) {

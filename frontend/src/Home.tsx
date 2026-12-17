@@ -27,7 +27,7 @@ export function Home({
   matches,
 }: {
   user: User;
-  open: (page: "upload" | "skills") => void;
+  open: (page: "upload" | "skills" | "projects") => void;
   matches: boolean;
 }) {
   const owner = user.active_mode === "owner";
@@ -50,6 +50,15 @@ export function Home({
       name: "Мои навыки",
       note: "Навыки, найденные в твоём резюме",
       tint: "mint",
+    },
+    {
+      Icon: BriefcaseBusiness,
+      page: "projects" as const,
+      name: "Мои проекты",
+      note: owner
+        ? "Создавай проекты и управляй ими"
+        : "Просмотр ранее созданных проектов",
+      tint: "violet",
     },
     {
       Icon: Compass,
