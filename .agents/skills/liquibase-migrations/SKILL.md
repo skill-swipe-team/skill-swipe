@@ -7,7 +7,7 @@ description: Create or update PostgreSQL schema and data migrations for Skill Sw
 
 - Use the task ID supplied by the user or established by the work context. For `SSK-2`, use `migrations/changelogs/ssk-2.xml`, `id="ssk-2"` for the tag changeset, and `tag="SSK-2"`. If the ID is missing from the request, check the active branch before asking.
 - Append the XML file to `migrations/master.yaml` in dependency order. Use `file: changelogs/ssk-2.xml` and `relativeToChangelogFile: true`.
-- Start each task changelog with a dedicated `tagDatabase` changeset. Put at least one SQL changeset after it. Use `author="skillswipe"`.
+- Start each task changelog with a dedicated `tagDatabase` changeset. Put at least one SQL changeset after it. Set `author` on every new changeset, including the tag changeset, to the GitHub username of the person writing the migration. Use their supplied username or the login in their configured GitHub noreply email. If the username is unclear, ask the contributor.
 - In changeset IDs, separate the action, optional object type, and object name with hyphens. Use the exact database object name, keeping underscores between words in its name. Examples include `create-table-skill_synonyms`, `create-table-user_skills`, `create-schema-skillswipe`, and `insert-skill_synonyms`.
 - Write inline `<sql>` and reverse SQL in `<rollback><sql>…</sql></rollback>`. Use plain XML text with escaping where required. Keep `preConditions`, CDATA, and `dbms` out of routine changesets.
 - Choose SQL guards when the task calls for them. When `IF NOT EXISTS` can skip creation, account for the fact that a later rollback with `DROP` can still remove an object that existed before the migration.
@@ -31,6 +31,8 @@ INSERT INTO skill_synonyms (skill_id, synonym, lang) VALUES
 
 ## Schema migration example
 
+Replace `YOUR_GITHUB_USERNAME` with your GitHub username.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
@@ -39,11 +41,11 @@ INSERT INTO skill_synonyms (skill_id, synonym, lang) VALUES
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd">
 
-    <changeSet id="ssk-2" author="skillswipe">
+    <changeSet id="ssk-2" author="YOUR_GITHUB_USERNAME">
         <tagDatabase tag="SSK-2"/>
     </changeSet>
 
-    <changeSet id="create-schema-skillswipe" author="skillswipe">
+    <changeSet id="create-schema-skillswipe" author="YOUR_GITHUB_USERNAME">
         <sql>
             CREATE SCHEMA IF NOT EXISTS skillswipe;
         </sql>

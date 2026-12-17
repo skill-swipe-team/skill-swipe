@@ -11,7 +11,7 @@ from backend.main import app
 from backend.ml import api as ml_api
 from backend.ml.evaluation import ExtractedSkill
 from backend.ml.openrouter import LLMResult, LLMUsage
-from backend.services import resume_processing
+from backend.services import resume_processing, skill_extraction
 from backend.services.resume_parser import MAX_FILE_BYTES
 from backend.tests.test_resume_parser import docx_bytes, pdf_bytes
 
@@ -68,9 +68,9 @@ def test_maps_only_known_extraction_results(monkeypatch):
             for name in ("Unknown", "Local Skill", "Local Skill")
         ]
 
-    monkeypatch.setattr(resume_processing, "fallback_extract_skills", fake_extract)
+    monkeypatch.setattr(skill_extraction, "fallback_extract_skills", fake_extract)
     rows = [{"id": 72, "name": "Local Skill", "synonym": "local-alias"}]
-    assert resume_processing.extract_resume_skills("synthetic", rows) == [72]
+    assert skill_extraction._match_skill_ids("synthetic", rows) == [72]
 
 
 @pytest.fixture
