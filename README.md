@@ -516,3 +516,61 @@ required importance is always higher, the order is stable in every case, and
 the required-skill delta is `0.0`. Optional Docker importance varied by up to
 `0.3` between runs; the report records it as `max_importance_delta`, while the
 `0.1` tolerance applies to the required skill.
+
+## ML-2 ranking baseline
+
+`backend.ml.ranking.rank(subject, candidates, subject_type="expert")` ranks an
+ID-to-Profile mapping and returns `ranking[{id, score}]` plus `model_version`.
+Use `subject_type="project"` to rank experts for a project. Candidates must be
+filtered by the backend (active, unseen, not blocked, not self-owned).
+
+Skills accept the ML-1 `name` and `importance` fields. Importance is a weight,
+not proficiency. Optional `level` values are 1=Begin, 2=Middle, 3=Senior;
+missing proficiency cannot satisfy an explicit level requirement. Current ML-1
+does not produce levels. Names use the existing dictionary and synonyms.
+Unknown names only match identical normalized names; duplicate skills are rejected.
+
+Each direction uses weights 0.6 skills, 0.2 embedding cosine, 0.1 participation,
+0.1 weekly hours. Missing optional signals are omitted and weights renormalized.
+The final score is the harmonic mean of project coverage and expert interest.
+Skill-only empty profiles score zero. Levels affect project coverage only;
+additional expert skills affect the reverse coverage. Ties use ascending ID.
+History adds up to 0.1 similarity to the liked centroid and subtracts up to 0.1
+similarity to the skipped centroid, clipping each direction to [0,1].
+
+Embeddings are optional precomputed vectors from one shared model/version.
+This baseline does not download models or send profile text to an external API.
+Zero vectors omit the semantic signal; invalid vectors fail explicitly.
+`backend.ml.ranking_evaluation.ndcg` provides NDCG@10 for offline evaluation.
+No improvement over the rules baseline is claimed without an independent labeled set.
+
+Run the isolated tests from the repository root:
+
+```sh
+python -m unittest backend.tests.test_ml_ranking -v
+```
+
+### Compatibility with the SSK-41 feed
+
+`GET /api/v1/feed` still uses `skills-overlap-v1` (matched skills divided
+by required project skills). That SQL ranking and its pagination are unchanged.
+The ML-2 scorer accepts the serialized skills from SSK-39 and SSK-41:
+
+```python
+from backend.ml.ranking import Profile, rank
+
+expert = Profile.from_skills([{"id": 1, "name": "Python"}])
+project = Profile.from_skills([{"id": 1, "name": "Python", "weight": None}])
+projects = rank(expert, {42: project})
+experts = rank(project, {7: expert}, subject_type="project")
+```
+
+Pass the complete skills array, not just matching_skills. ML-1 importance takes
+precedence over project_skills.weight. Missing or null weights default to 1.
+Zero stays zero. The current local extractor stores only skill IDs, so retrieve
+names from skills. Do not infer levels, availability or swipe history from IDs.
+
+For owner mode the subject is the selected project after ownership checks.
+Apply eligibility filters before scoring, then paginate the global ranking.
+Reordering one SQL page would miss relevant cards on later pages. The internal
+HTTP contract (#59) and production feed integration (#62) are separate tasks.
