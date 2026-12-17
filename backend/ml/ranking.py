@@ -4,6 +4,7 @@ Inputs are normalized ML-1 skills. Embeddings must come from the same model.
 Candidate eligibility and loading belong to the backend.
 """
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from math import hypot, isfinite
 
@@ -35,6 +36,23 @@ class Profile:
     embedding: tuple[float, ...] = ()
     participation: str | None = None
     hours: float | None = None
+
+    @classmethod
+    def from_skills(cls, rows: Iterable[Mapping]) -> "Profile":
+        """Build from serialized ML-1 skills or project/user skill rows."""
+        skills = []
+        for row in rows:
+            weight = row.get("importance")
+            if weight is None:
+                weight = row.get("weight")
+            skills.append(
+                Skill(
+                    name=row["name"],
+                    importance=1.0 if weight is None else float(weight),
+                    level=row.get("level"),
+                )
+            )
+        return cls(tuple(skills))
 
     def __post_init__(self):
         if any(not isfinite(x) for x in self.embedding):

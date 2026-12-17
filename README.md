@@ -550,8 +550,27 @@ Run the isolated tests from the repository root:
 python -m unittest backend.tests.test_ml_ranking -v
 ```
 
-Integration still required: implement the backend data loader for the documented
-ID-only `/ml/rank` contract, embeddings generation/cache, eligibility filtering,
-RecommendationScore persistence/invalidation, and feed wiring. These are not
-silently replaced with synthetic database records. The callable ranker is ready
-for that adapter; no new public unauthenticated endpoint is introduced.
+### Compatibility with the SSK-41 feed
+
+`GET /api/v1/feed` still uses `skills-overlap-v1` (matched skills divided
+by required project skills). That SQL ranking and its pagination are unchanged.
+The ML-2 scorer accepts the serialized skills from SSK-39 and SSK-41:
+
+```python
+from backend.ml.ranking import Profile, rank
+
+expert = Profile.from_skills([{"id": 1, "name": "Python"}])
+project = Profile.from_skills([{"id": 1, "name": "Python", "weight": None}])
+projects = rank(expert, {42: project})
+experts = rank(project, {7: expert}, subject_type="project")
+```
+
+Pass the complete skills array, not just matching_skills. ML-1 importance takes
+precedence over project_skills.weight. Missing or null weights default to 1.
+Zero stays zero. The current local extractor stores only skill IDs, so retrieve
+names from skills. Do not infer levels, availability or swipe history from IDs.
+
+For owner mode the subject is the selected project after ownership checks.
+Apply eligibility filters before scoring, then paginate the global ranking.
+Reordering one SQL page would miss relevant cards on later pages. The internal
+HTTP contract (#59) and production feed integration (#62) are separate tasks.

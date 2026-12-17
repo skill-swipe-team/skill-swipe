@@ -1,4 +1,5 @@
 import unittest
+from decimal import Decimal
 
 from backend.ml.ranking import History, Profile, Skill, rank, score_pair
 
@@ -58,3 +59,51 @@ class RankingTests(unittest.TestCase):
         p = Profile((Skill("Python"),), (1.0, 0.0))
         with self.assertRaises(ValueError):
             score_pair(p, p, expert_history=History(liked=((),)))
+
+    def test_project_and_feed_rows(self):
+        expert = Profile.from_skills([{"id": 1, "name": "Python"}])
+        project = Profile.from_skills(
+            [
+                {"id": 1, "name": "Python", "weight": None},
+                {"id": 2, "name": "Docker", "weight": Decimal("0.000")},
+            ]
+        )
+        self.assertEqual(score_pair(expert, project), 1)
+        self.assertEqual(score_pair(expert, Profile.from_skills([])), 0)
+
+    def test_weight_changes_ranking_in_both_modes(self):
+        project = Profile.from_skills(
+            [
+                {"name": "Python", "importance": 0.9},
+                {"name": "Docker", "importance": 0.1},
+            ]
+        )
+        python = Profile.from_skills([{"id": 1, "name": "Python"}])
+        docker = Profile.from_skills([{"id": 2, "name": "Docker"}])
+        other = Profile.from_skills(
+            [
+                {"name": "Python", "weight": Decimal("0.1")},
+                {"name": "Docker", "weight": Decimal("0.9")},
+            ]
+        )
+        for result in (
+            rank(project, {1: docker, 2: python}, subject_type="project"),
+            rank(python, {1: other, 2: project}),
+        ):
+            self.assertEqual(result["ranking"][0]["id"], 2)
+            self.assertGreater(
+                result["ranking"][0]["score"], result["ranking"][1]["score"]
+            )
+
+    def test_liked_history_breaks_tie_in_both_modes(self):
+        subject = Profile((Skill("Python"), Skill("Docker")))
+        a = Profile((Skill("Python"),), (1.0, 0.0))
+        b = Profile((Skill("Python"),), (0.0, 1.0))
+        for mode in ("expert", "project"):
+            result = rank(
+                subject,
+                {1: a, 2: b},
+                subject_type=mode,
+                history=History(liked=(b.embedding,)),
+            )
+            self.assertEqual(result["ranking"][0]["id"], 2)
