@@ -22,6 +22,71 @@ export interface SkillList {
   skills: Skill[];
 }
 
+export type ProjectStatus = "draft" | "active" | "paused" | "closed";
+export interface ProjectSkill extends Skill {
+  weight: number | null;
+}
+export interface ProjectUpdate {
+  title: string;
+  description: string;
+  status: ProjectStatus;
+}
+export interface ProjectCreate extends ProjectUpdate {
+  status: "draft" | "active";
+}
+export interface Project extends ProjectUpdate {
+  id: number;
+  owner_id: number;
+  created_at: string;
+  skills: ProjectSkill[];
+}
+export interface ProjectList {
+  projects: Project[];
+}
+
+export function getMyProjects(
+  limit = 20,
+  offset = 0,
+  signal?: AbortSignal,
+): Promise<ProjectList> {
+  return request(
+    `/projects/me?limit=${limit}&offset=${offset}`,
+    { signal },
+    true,
+  );
+}
+export function getProject(id: number, signal?: AbortSignal): Promise<Project> {
+  return request(`/projects/${id}`, { signal }, true);
+}
+function writeProject(
+  path: string,
+  method: "POST" | "PUT",
+  data: ProjectUpdate,
+  signal?: AbortSignal,
+): Promise<Project> {
+  const { title, description, status } = data;
+  return request(
+    path,
+    {
+      method,
+      signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, description, status }),
+    },
+    true,
+  );
+}
+export function createProject(data: ProjectCreate, signal?: AbortSignal) {
+  return writeProject("/projects", "POST", data, signal);
+}
+export function updateProject(
+  id: number,
+  data: ProjectUpdate,
+  signal?: AbortSignal,
+) {
+  return writeProject(`/projects/${id}`, "PUT", data, signal);
+}
+
 export interface ResumeExtractionResult extends SkillList {
   model_version: string;
 }
