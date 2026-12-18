@@ -13,6 +13,7 @@ from backend.main import app
 
 @pytest.fixture
 def api(monkeypatch):
+    monkeypatch.setenv("JWT_SECRET_KEY", "swipe-test-fixture-" * 3)
     monkeypatch.setitem(app.dependency_overrides, get_connection, lambda: AsyncMock())
     client = TestClient(app)
     yield client
