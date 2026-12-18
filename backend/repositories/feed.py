@@ -15,6 +15,8 @@ PROJECT_PAGE = """
     LEFT JOIN project_skills ps ON ps.project_id = p.id
     LEFT JOIN user_skills us ON us.user_id = $1 AND us.skill_id = ps.skill_id
     WHERE p.status = 'active' AND p.owner_id <> $1 AND owner.consent_at IS NOT NULL
+      AND NOT EXISTS (SELECT FROM swipes sw WHERE sw.expert_id = $1
+                      AND sw.project_id = p.id AND sw.actor_side = 'expert')
     GROUP BY p.id
     ORDER BY score DESC, matched_count DESC, p.created_at DESC, p.id DESC
     LIMIT $2 OFFSET $3
@@ -29,6 +31,8 @@ EXPERT_PAGE = """
     JOIN user_skills us ON us.user_id = u.id
     LEFT JOIN required r ON r.skill_id = us.skill_id
     WHERE u.active_mode = 'expert' AND u.consent_at IS NOT NULL AND u.id <> $2
+      AND NOT EXISTS (SELECT FROM swipes sw WHERE sw.project_id = $1
+                      AND sw.expert_id = u.id AND sw.actor_side = 'owner')
     GROUP BY u.id
     ORDER BY score DESC, matched_count DESC, u.id
     LIMIT $3 OFFSET $4
