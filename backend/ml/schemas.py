@@ -1,6 +1,6 @@
 """Pydantic models for the internal ML-1 contract.
 
-The contract follows docs/total.md, section 11: ``POST /ml/skills/extract``
+The contract follows docs/architecture/ml.md and docs/api/overview.md: ``POST /ml/skills/extract``
 returns skill names with importance and the model/prompt version.
 
 The ML layer never returns user identifiers: the backend binds results to a
