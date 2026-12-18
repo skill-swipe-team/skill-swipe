@@ -1,7 +1,7 @@
 """Configuration for the LLM provider used by ML-1.
 
 OpenRouter is the temporary working provider (see task SSK-27); the final
-provider choice remains D4 in ``docs/personal-data.md``.
+provider choice remains D4 in ``docs/legal/personal-data.md``.
 """
 
 from __future__ import annotations

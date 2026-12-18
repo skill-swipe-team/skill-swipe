@@ -5,7 +5,7 @@ to ``skills`` rows before saving them. This module implements the deterministic
 part of that mapping: exact canonical names and the aliases from
 ``data/database/skill_synonyms_v1.csv``.
 
-The embedding fallback from ``docs/total.md`` is intentionally not implemented
+The embedding fallback described in ``docs/architecture/ml.md`` is intentionally not implemented
 here yet: it belongs to the later ML-2/search stage. Names that do not match the
 dictionary are reported as unknown and must be dropped, rather than assigned to
 an arbitrary skill.
