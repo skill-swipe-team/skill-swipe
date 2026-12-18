@@ -70,6 +70,9 @@ class History:
     skipped: tuple[tuple[float, ...], ...] = ()
 
 
+_EMPTY_HISTORY = History()
+
+
 def _key(name):
     return default_dictionary().normalize(name) or normalize_skill_key(name)
 
@@ -121,7 +124,9 @@ def _preference(vector, examples):
     return cosine(vector, centroid) or 0.0
 
 
-def score_pair(expert, project, *, expert_history=History(), project_history=History()):
+def score_pair(
+    expert, project, *, expert_history=_EMPTY_HISTORY, project_history=_EMPTY_HISTORY
+):
     """Return [0,1] harmonic compatibility; missing optional signals are omitted."""
     shared = []
     similarity = cosine(expert.embedding, project.embedding)
@@ -149,7 +154,7 @@ def score_pair(expert, project, *, expert_history=History(), project_history=His
     return 2 * fit * interest / (fit + interest) if fit + interest else 0.0
 
 
-def rank(subject, candidates, *, subject_type="expert", history=History()):
+def rank(subject, candidates, *, subject_type="expert", history=_EMPTY_HISTORY):
     """Rank an ID -> Profile mapping; ties use ascending ID, independent of input order."""
     if subject_type not in {"expert", "project"}:
         raise ValueError("Invalid subject type")
