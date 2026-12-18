@@ -16,6 +16,31 @@ URL = "/api/v1/feed"
 SAMPLES = Path(__file__).resolve().parents[2] / "data/samples"
 
 
+@pytest.mark.parametrize("direction", ["left", "right"])
+def test_swiped_pairs_filtered_before_paging(swipe_db, direction):
+    user, project, swipe, request, _ = swipe_db
+    owner, expert, other = user("owner"), user("expert"), user("expert")
+    first, second = project(owner), project(owner)
+    assert swipe(expert, second, direction).status_code == 201
+    page = request(expert, "GET", "feed", params={"limit": 1}).json()
+    assert [i["project"]["id"] for i in page["items"]] == [first]
+    assert not page["has_more"]
+    assert request(other, "GET", "feed").json()["items"][0]["project"]["id"] == second
+
+    def experts(pid):
+        return [
+            i["expert"]["id"]
+            for i in request(owner, "GET", "feed", params={"project_id": pid}).json()[
+                "items"
+            ]
+        ]
+
+    assert expert in experts(second)
+    assert swipe(owner, second, direction, expert_id=expert).status_code == 201
+    assert experts(second) == [other]
+    assert expert in experts(first)
+
+
 @pytest.fixture
 def api(monkeypatch):
     monkeypatch.setenv("JWT_SECRET_KEY", "feed-test-" * 5)
