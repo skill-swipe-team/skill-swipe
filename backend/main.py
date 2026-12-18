@@ -17,6 +17,7 @@ if __name__ == "__main__" and not __package__:
 
 from backend.api.auth import router as auth_router
 from backend.api.feed import router as feed_router
+from backend.api.matches import router as matches_router
 from backend.api.projects import router as projects_router
 from backend.api.resumes import router as resumes_router
 from backend.api.skills import router as skills_router
@@ -63,6 +64,7 @@ app.add_middleware(
 )
 app.include_router(auth_router)
 app.include_router(feed_router)
+app.include_router(matches_router)
 app.include_router(projects_router)
 app.include_router(resumes_router)
 app.include_router(skills_router)
