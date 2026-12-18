@@ -1,6 +1,6 @@
 # ML: извлечение навыков (ML-1) и ранжирование (ML-2)
 
-Страница объединяет описание реализации ML-1 (английский текст перенесен из README) и обоснование дизайна из аналитики (русский). ML-2 пока не реализован. Переменные окружения: [development/configuration.md](../development/configuration.md), оценка качества: [development/testing.md](../development/testing.md).
+Страница объединяет описание реализации ML-1 (английский текст перенесен из README) и обоснование дизайна из аналитики (русский). Ядро ML-2 и внутренний API реализованы. Лента пока использует skills-overlap-v1. Переменные окружения: [development/configuration.md](../development/configuration.md), оценка качества: [development/testing.md](../development/testing.md).
 
 ## Implementation (ML-1)
 
@@ -109,7 +109,8 @@ preserve the prior selection. Set `SSK7_TEST_POSTGRES=1` when running
 
 5\. Результаты хранятся в RecommendationScore, пересчитываются при новом свайпе или смене профиля и фоном; лента читает кэш. На холодном старте работают только шаги 1-2.
 
-Эмбеддинги: через LLM-провайдера, если у выбранной модели есть такой метод, иначе небольшая локальная модель (sentence-transformers) в контейнере; проверить на спринте 2 \[TBD\]. Хранение: pgvector. Оценка ML-2: синтетический набор пар (профили и проекты генерирует LLM с известной эталонной разметкой), метрика NDCG@10 против правилового ранжирования.
+Для SSK-33 выбрана локальная MiniLM с кэшем в памяти. Хранение в pgvector не требуется для текущей реализации. Сравнение с правилами по NDCG@10 запланировано в SSK-34.
+
 
 
 ### Риски внешнего LLM и меры
@@ -122,3 +123,133 @@ preserve the prior selection. Set `SSK7_TEST_POSTGRES=1` when running
 | Конфиденциальность | Согласие, маскирование контактов, отправка только нужного текста |
 | Недоступность сервиса | Запасной путь: извлечение навыков по справочнику и синонимам без LLM |
 | Воспроизводимость | Модель пишется в `llm_call.model`; версия промпта возвращается в `model_version` ответа ML-1, а в журнал вызовов пока не пишется (поля `prompt_version` в таблице нет) |
+
+## ML-2 ranking baseline
+
+`backend.ml.ranking.rank(subject, candidates, subject_type="expert")` ranks an
+ID-to-Profile mapping and returns `ranking[{id, score}]` plus `model_version`.
+Use `subject_type="project"` to rank experts for a project. Candidates must be
+filtered by the backend (active, unseen, not blocked, not self-owned).
+
+Skills accept the ML-1 `name` and `importance` fields. Importance is a weight,
+not proficiency. Optional `level` values are 1=Begin, 2=Middle, 3=Senior;
+missing proficiency cannot satisfy an explicit level requirement. Current ML-1
+does not produce levels. Names use the existing dictionary and synonyms.
+Unknown names only match identical normalized names; duplicate skills are rejected.
+
+Each direction uses weights 0.6 skills, 0.2 embedding cosine, 0.1 participation,
+0.1 weekly hours. Missing optional signals are omitted and weights renormalized.
+The final score is the harmonic mean of project coverage and expert interest.
+Skill-only empty profiles score zero. Levels affect project coverage only;
+additional expert skills affect the reverse coverage. Ties use ascending ID.
+History adds up to 0.1 similarity to the liked centroid and subtracts up to 0.1
+similarity to the skipped centroid, clipping each direction to [0,1].
+
+Embeddings are optional precomputed vectors from one shared model/version.
+This baseline does not download models or send profile text to an external API.
+Zero vectors omit the semantic signal; invalid vectors fail explicitly.
+`backend.ml.ranking_evaluation.ndcg` provides NDCG@10 for offline evaluation.
+No improvement over the rules baseline is claimed without an independent labeled set.
+
+Run the isolated tests from the repository root:
+
+```sh
+python -m unittest backend.tests.test_ml_ranking -v
+```
+
+### Compatibility with the SSK-41 feed
+
+`GET /api/v1/feed` still uses `skills-overlap-v1` (matched skills divided
+by required project skills). That SQL ranking and its pagination are unchanged.
+The ML-2 scorer accepts the serialized skills from SSK-39 and SSK-41:
+
+```python
+from backend.ml.ranking import Profile, rank
+
+expert = Profile.from_skills([{"id": 1, "name": "Python"}])
+project = Profile.from_skills([{"id": 1, "name": "Python", "weight": None}])
+projects = rank(expert, {42: project})
+experts = rank(project, {7: expert}, subject_type="project")
+```
+
+Pass the complete skills array, not just matching_skills. ML-1 importance takes
+precedence over project_skills.weight. Missing or null weights default to 1.
+Zero stays zero. The current local extractor stores only skill IDs, so retrieve
+names from skills. Do not infer levels, availability or swipe history from IDs.
+
+For owner mode the subject is the selected project after ownership checks.
+Apply eligibility filters before scoring, then paginate the global ranking.
+Reordering one SQL page would miss relevant cards on later pages.
+
+### SSK-32 — internal POST /ml/rank
+
+Only backend services send the X-ML2-Token header (ML2_INTERNAL_TOKEN).
+The Mini App keeps calling GET /api/v1/feed. The backend checks ownership,
+project status and eligibility before ranking. Use subject type `expert`
+for a user or `project` for the owner's selected project.
+
+Install a RankSource on `app.state.ml2_source`. Its async load(subject, ids)
+returns a Batch of profiles built with Profile.from_skills and optional history.
+Use None for a missing subject. Translate provider outages into OSError or
+RuntimeError. The production database adapter and feed wiring belong to #62.
+
+Send at most 500 positive bigint candidate IDs per request. Duplicate IDs
+are collapsed. Unknown candidates are omitted. An empty list for a known
+subject returns an empty ranking. Scores are in [0, 1], descending, then ID
+ascending. Errors are 403 for missing or incorrect credentials (including
+an unset service key), 404 for an unknown subject, 422 for invalid input
+and 503 for a missing or unavailable source.
+
+Run the standalone demo from the repository root with requirements installed
+(no database, uses only expected skill names from data/samples):
+
+```bash
+ML2_INTERNAL_TOKEN=demo-only python -m uvicorn backend.ml.rank_api:create_demo --factory --host 127.0.0.1 --port 8012
+```
+
+From another terminal:
+
+```bash
+curl -s http://127.0.0.1:8012/ml/rank -H 'Content-Type: application/json' -H 'X-ML2-Token: demo-only' -d '{"subject":{"type":"expert","id":9},"candidate_ids":[1,2,9,10]}'
+```
+
+Expected first item: `{"id":10,"score":0.7142857142857143}` in `ranking`,
+with `model_version` set to `ml2-weighted-v1`. Switch the subject to
+`{"type":"project","id":10}` to rank experts instead.
+
+### SSK-33 — optional local text embeddings
+
+The internal API uses the CPU AVX2 quantized ONNX export of
+[sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42).
+The revision is pinned below. Output is 384-dimensional, with attention-mask
+mean pooling and L2 normalization. Input is truncated at 128 tokens.
+Install on an x86-64 AVX2 host (tested with Python 3.11):
+
+```bash
+python -m pip install -r requirements-ml2.txt
+export ML2_MODEL_DIR="$HOME/.cache/skillswipe/minilm-e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+mkdir -p "$ML2_MODEL_DIR"
+base=https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+curl -fL "$base/tokenizer.json" -o "$ML2_MODEL_DIR/tokenizer.json"
+curl -fL "$base/onnx/model_quint8_avx2.onnx" -o "$ML2_MODEL_DIR/model_quint8_avx2.onnx"
+```
+
+Start the backend with ML2_MODEL_DIR exported. The worker verifies SHA-256
+before loading either file. Restart after changing or repairing the snapshot.
+No model download or external inference is performed during requests.
+The per-worker LRU holds up to 1024 vectors keyed by revision and SHA-256
+of the text. Text changes trigger a cache miss. Restarting clears the cache.
+
+The request remains ID-only. RankSource can return a Batch with
+`descriptions=Descriptions(subject=about, candidates={42: description},
+liked=(previous_like,), skipped=(previous_skip,))`. Supply only eligible
+descriptions. Pass empty strings for missing text, never raw resumes or
+invented biographies. The current ExpertCard contains skills only. The demo
+uses only skills. Production data loading belongs to #62.
+
+Descriptions are encoded together in batches of up to 16 outside the event
+loop. When used, the encoder revision is appended to model_version. With no
+configured directory or no usable texts the existing scorer runs unchanged.
+Unavailable weights, missing packages or invalid model output leave the
+original profiles available. Incompatible supplied vectors are dropped
+for the batch. The API does not expose texts or vectors.
