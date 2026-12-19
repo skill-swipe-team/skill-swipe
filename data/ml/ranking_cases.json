@@ -1,0 +1,235 @@
+{
+  "version": "ssk34-v1",
+  "expert": [
+    {
+      "id": 1,
+      "description": "Разрабатываю REST API на FastAPI для интернет-магазинов",
+      "hours": 20,
+      "core": ["Python", "FastAPI", "PostgreSQL"],
+      "extra": ["Docker"],
+      "liked": ["Сервис заказов и платежей"],
+      "skipped": ["Настройка серверов"],
+      "grades": [0, 3, 1, 0, 0, 0, 2, 0, 0, 2, 2, 0]
+    },
+    {
+      "id": 2,
+      "description": "Пишу интерфейсы кабинетов и дашборды на React",
+      "hours": 15,
+      "core": ["React", "JavaScript"],
+      "extra": ["Figma"],
+      "grades": [0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 1, 3]
+    },
+    {
+      "id": 3,
+      "description": "Строю витрины и пайплайны загрузки данных",
+      "hours": 30,
+      "core": ["Python", "SQL", "Airflow"],
+      "extra": ["PostgreSQL"],
+      "liked": ["Интеграция источников данных"],
+      "skipped": ["Разработка сайта"],
+      "grades": [2, 1, 0, 0, 0, 0, 1, 0, 3, 2, 1, 0]
+    },
+    {
+      "id": 4,
+      "description": "Разрабатываю микросервисы на Java и Spring",
+      "hours": 40,
+      "core": ["Java", "Spring", "PostgreSQL"],
+      "extra": ["Docker"],
+      "grades": [0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": 5,
+      "description": "Настраиваю инфраструктуру и кластеры Kubernetes",
+      "hours": 20,
+      "core": ["Docker", "Kubernetes", "Terraform"],
+      "extra": ["Python"],
+      "liked": ["Управление облачной инфраструктурой"],
+      "skipped": ["Поддержка веб-магазина"],
+      "grades": [0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+    },
+    {
+      "id": 6,
+      "description": "Изучаю Python, ищу небольшие задачи на выходные",
+      "hours": 5,
+      "core": ["Python"],
+      "extra": [],
+      "grades": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0]
+    },
+    {
+      "id": 7,
+      "description": "Проектирую интерфейсы и прототипы приложений",
+      "hours": 20,
+      "core": ["Figma"],
+      "extra": ["React"],
+      "liked": ["Дизайн мобильных приложений"],
+      "skipped": ["Поддержка фронтенда"],
+      "grades": [0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 1]
+    },
+    {
+      "id": 8,
+      "description": "Делаю веб-приложения целиком, от API до React",
+      "hours": 30,
+      "core": ["React", "Python", "FastAPI"],
+      "extra": ["JavaScript", "Docker"],
+      "grades": [0, 3, 0, 2, 0, 1, 1, 0, 0, 3, 3, 3]
+    },
+    {
+      "id": 9,
+      "description": "Делаю отчёты для отдела продаж и аналитические панели",
+      "hours": 10,
+      "core": ["SQL", "Power BI"],
+      "extra": ["Python"],
+      "liked": ["Бизнес-аналитика и отчётность"],
+      "skipped": ["Автоматизация инфраструктуры"],
+      "grades": [3, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0]
+    },
+    {
+      "id": 10,
+      "description": "Поддерживаю магазины на Django",
+      "hours": 20,
+      "core": ["Python", "Django", "PostgreSQL"],
+      "extra": ["Redis"],
+      "grades": [0, 2, 0, 0, 0, 0, 3, 0, 0, 2, 1, 0]
+    },
+    {
+      "id": 11,
+      "description": "Разрабатываю мобильные приложения под Android",
+      "hours": 30,
+      "core": ["Kotlin", "Android SDK"],
+      "extra": ["Java"],
+      "liked": ["Нативные приложения для телефонов"],
+      "skipped": ["Серверные микросервисы"],
+      "grades": [0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0]
+    },
+    {
+      "id": 12,
+      "description": "Верстаю интерактивные компоненты на React по макетам",
+      "hours": 5,
+      "core": ["React", "JavaScript", "Figma"],
+      "extra": [],
+      "grades": [0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 3]
+    }
+  ],
+  "project": [
+    {
+      "id": 1,
+      "description": "Построить отчёты о продажах в Power BI",
+      "hours": 10,
+      "core": ["Power BI", "SQL"],
+      "extra": ["Python"],
+      "created_at": 3,
+      "grades": [0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0]
+    },
+    {
+      "id": 2,
+      "description": "Создать API заказов на FastAPI",
+      "hours": 20,
+      "core": ["Python", "FastAPI"],
+      "extra": ["PostgreSQL", "Docker"],
+      "created_at": 5,
+      "liked": ["Разработчик серверных API"],
+      "skipped": ["Вёрстка сайтов"],
+      "grades": [3, 0, 1, 0, 0, 1, 0, 3, 0, 2, 0, 0]
+    },
+    {
+      "id": 3,
+      "description": "Развернуть кластер контейнеров в облаке",
+      "hours": 20,
+      "core": ["Kubernetes", "Docker"],
+      "extra": ["Python"],
+      "created_at": 7,
+      "grades": [1, 0, 0, 0, 3, 0, 0, 1, 0, 0, 0, 0]
+    },
+    {
+      "id": 4,
+      "description": "Собрать личный кабинет на React",
+      "hours": 15,
+      "core": ["React", "JavaScript"],
+      "extra": ["Figma"],
+      "created_at": 2,
+      "liked": ["Разработка интерфейсов кабинета"],
+      "skipped": ["Графический дизайн"],
+      "grades": [0, 3, 0, 0, 0, 0, 1, 2, 0, 0, 0, 1]
+    },
+    {
+      "id": 5,
+      "description": "Сервис платежей на Spring",
+      "hours": 35,
+      "core": ["Spring", "Java"],
+      "extra": ["PostgreSQL"],
+      "created_at": 1,
+      "grades": [0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0]
+    },
+    {
+      "id": 6,
+      "description": "Подготовить интерактивный прототип мобильного приложения",
+      "hours": 10,
+      "core": ["Figma"],
+      "extra": ["React"],
+      "created_at": 9,
+      "liked": ["Проектирование интерфейсов"],
+      "skipped": ["Интеграция с API"],
+      "grades": [0, 1, 0, 0, 0, 0, 3, 1, 0, 0, 0, 2]
+    },
+    {
+      "id": 7,
+      "description": "Расширить каталог магазина на Django",
+      "hours": 20,
+      "core": ["Django", "Python"],
+      "extra": ["PostgreSQL"],
+      "created_at": 4,
+      "grades": [2, 0, 1, 0, 0, 0, 0, 1, 0, 3, 0, 0]
+    },
+    {
+      "id": 8,
+      "description": "Создать мобильный клиент под Android",
+      "hours": 20,
+      "core": ["Kotlin", "Android SDK"],
+      "extra": [],
+      "created_at": 8,
+      "liked": ["Разработка под Android"],
+      "skipped": ["Веб-приложения"],
+      "grades": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0]
+    },
+    {
+      "id": 9,
+      "description": "Собрать ETL для хранилища данных",
+      "hours": 25,
+      "core": ["SQL", "Airflow", "Python"],
+      "extra": [],
+      "created_at": 6,
+      "grades": [1, 0, 3, 0, 0, 0, 0, 1, 1, 1, 0, 0]
+    },
+    {
+      "id": 10,
+      "description": "Написать небольшой скрипт импорта за выходные",
+      "hours": 5,
+      "core": ["Python"],
+      "extra": ["FastAPI"],
+      "created_at": 5,
+      "liked": ["Автоматизация обработки файлов"],
+      "skipped": ["Крупные серверные системы"],
+      "grades": [2, 0, 3, 0, 1, 3, 0, 2, 2, 2, 0, 0]
+    },
+    {
+      "id": 11,
+      "description": "Реализовать портал с FastAPI и React",
+      "hours": 30,
+      "core": ["React", "FastAPI", "Python"],
+      "extra": ["Docker"],
+      "created_at": 3,
+      "grades": [2, 1, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0]
+    },
+    {
+      "id": 12,
+      "description": "Добавить компонент выбора даты на React",
+      "hours": 5,
+      "core": ["JavaScript", "React"],
+      "extra": [],
+      "created_at": 7,
+      "liked": ["Разработка UI компонентов"],
+      "skipped": ["Проектирование баз данных"],
+      "grades": [0, 3, 0, 0, 0, 0, 1, 2, 0, 0, 0, 3]
+    }
+  ]
+}
