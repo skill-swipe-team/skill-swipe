@@ -23,3 +23,6 @@ databaseChangeLog:
   - include:
       file: changelogs/ssk-46.xml
       relativeToChangelogFile: true
+  - include:
+      file: changelogs/ssk-35.xml
+      relativeToChangelogFile: true

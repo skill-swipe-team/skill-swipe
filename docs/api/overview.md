@@ -73,9 +73,17 @@
 
 Коды ошибок: 400 неверный формат, 401 нет токена, 403 нет права на проект или чужой `expert_id`, 404 объект не найден, 409 повторный свайп (возвращается сохраненный результат).
 
-**Пример: лента эксперта (запланирована).** GET /feed?limit=2, ответ 200:
+**Лента** — `GET /api/v1/feed?limit=20&offset=0`. Для владельца добавьте
+`project_id`. Поле `ranking_version` содержит версию ML-2 или `skills-overlap-v1`
+для правил. Значение `score` от 0 до 1 отражает совместимость, точное пересечение
+навыков доступно отдельно.
 
-`{ "items": [ { "project_id": 42, "title": "Сервис учета склада", "stage": "MVP", "skills": ["Python", "PostgreSQL"], "score": 0.82, "why": ["Python", "PostgreSQL"] } ], "next_cursor": "abc" }`
+```json
+{"mode":"expert","project_id":null,"limit":20,"offset":0,"has_more":false,
+ "ranking_version":"ml2-weighted-v1","items":[{"project":{"id":42,"title":"API",
+ "description":"Python","skills":[{"id":1,"name":"Python"}]},"score":1,
+ "matched_count":1,"required_count":1,"matching_skills":[{"id":1,"name":"Python"}]}]}
+```
 
 **Контракт ML-1 (извлечение навыков), внутренний, реализован.** POST /ml/skills/extract.
 

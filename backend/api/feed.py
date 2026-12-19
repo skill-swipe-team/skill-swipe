@@ -38,7 +38,7 @@ class RecommendedExpert(MatchMetrics):
 
 
 class FeedPage(BaseModel):
-    ranking_version: Literal["skills-overlap-v1"] = "skills-overlap-v1"
+    ranking_version: str = "skills-overlap-v1"
     limit: int
     offset: int
     has_more: bool
@@ -76,28 +76,31 @@ async def get_feed(
     offset: Annotated[int, Query(ge=0, le=2**63 - 1)] = 0,
 ):
     """Rank active projects for experts or experts for an owner's selected project.
-    Score is the fraction of required project skills matched, or zero for an empty requirement.
+    Score is ML-2 compatibility or skill coverage when using the rules fallback.
     """
     mode = user["active_mode"]
-    if mode == "expert":
-        if project_id is not None:
-            raise HTTPException(422, "PROJECT_ID_NOT_ALLOWED")
-        page = await feed.get_recommended_projects(
-            connection, user["id"], limit, offset
-        )
-    elif mode == "owner":
-        if project_id is None:
-            raise HTTPException(422, "PROJECT_ID_REQUIRED")
-        try:
-            page = await feed.get_recommended_experts(
-                connection, user["id"], project_id, limit, offset
+    try:
+        if mode == "expert":
+            if project_id is not None:
+                raise HTTPException(422, "PROJECT_ID_NOT_ALLOWED")
+            page = await feed.get_recommended_projects(
+                connection, user["id"], limit, offset
             )
-        except feed.ProjectNotFound:
-            raise HTTPException(404, "PROJECT_NOT_FOUND") from None
-        except feed.ProjectNotActive:
-            raise HTTPException(409, "PROJECT_NOT_ACTIVE") from None
-    else:
-        raise HTTPException(403, "FEED_MODE_REQUIRED")
+        elif mode == "owner":
+            if project_id is None:
+                raise HTTPException(422, "PROJECT_ID_REQUIRED")
+            try:
+                page = await feed.get_recommended_experts(
+                    connection, user["id"], project_id, limit, offset
+                )
+            except feed.ProjectNotFound:
+                raise HTTPException(404, "PROJECT_NOT_FOUND") from None
+            except feed.ProjectNotActive:
+                raise HTTPException(409, "PROJECT_NOT_ACTIVE") from None
+        else:
+            raise HTTPException(403, "FEED_MODE_REQUIRED")
+    except PermissionError:
+        raise HTTPException(403, "FEED_ACCESS_DENIED") from None
     return {
         "mode": mode,
         "project_id": project_id,
