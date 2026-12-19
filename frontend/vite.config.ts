@@ -62,7 +62,7 @@ export default defineConfig({
             !/^[a-f0-9]{12}$/.test(id) ||
             !/^\d{13}$/.test(start) ||
             !/^\d{1,9}$/.test(duration) ||
-            !/^(home|skills|upload|registration|sdk_error|auth_error|skills_error)$/.test(
+            !/^(home|skills|upload|feed|matches|registration|sdk_error|auth_error|skills_error)$/.test(
               outcome,
             )
           ) {

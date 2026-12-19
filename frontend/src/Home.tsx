@@ -6,7 +6,7 @@ import {
   Compass,
   FileText,
   Layers,
-  LockKeyhole,
+  Heart,
   Sparkles,
   UserRound,
 } from "lucide-react";
@@ -24,11 +24,9 @@ export function Mark() {
 export function Home({
   user,
   open,
-  matches,
 }: {
   user: User;
-  open: (page: "upload" | "skills" | "projects") => void;
-  matches: boolean;
+  open: (page: "upload" | "skills" | "projects" | "feed" | "matches") => void;
 }) {
   const owner = user.active_mode === "owner";
   const mode = owner
@@ -62,9 +60,17 @@ export function Home({
     },
     {
       Icon: Compass,
+      page: "feed" as const,
       name: owner ? "Поиск экспертов" : "Поиск проектов",
       note: owner ? "Подбор экспертов для команды" : "Подбор подходящих команд",
       tint: "apricot",
+    },
+    {
+      Icon: Heart,
+      page: "matches" as const,
+      name: "Мои мэтчи",
+      note: "Взаимные совпадения с проектами и экспертами",
+      tint: "mint",
     },
   ];
   return (
@@ -117,30 +123,20 @@ export function Home({
         <ul>
           {sections.map(({ Icon, name, note, tint, page }) => (
             <li key={name}>
-              <button
-                className="section-link"
-                disabled={!page}
-                onClick={() => page && open(page)}
-              >
+              <button className="section-link" onClick={() => open(page)}>
                 <span className={"tile-icon " + tint}>
                   <Icon size={24} />
                 </span>
                 <span className="tile-copy">
                   <strong>{name}</strong>
                   <span>{note}</span>
-                  {!page && <small>В разработке</small>}
                 </span>
-                {page ? (
-                  <ChevronRight className="lock" size={18} />
-                ) : (
-                  <LockKeyhole className="lock" size={15} />
-                )}
+                <ChevronRight className="lock" size={18} />
               </button>
             </li>
           ))}
         </ul>
       </section>
-      {matches && <p className="notice">Раздел мэтчей пока в разработке.</p>}
       {isPreview && (
         <aside className="dev">
           <Braces size={21} />

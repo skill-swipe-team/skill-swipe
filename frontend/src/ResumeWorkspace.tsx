@@ -8,12 +8,15 @@ import {
   type User,
 } from "./api";
 import { Home } from "./Home";
+import { FeedWorkspace } from "./FeedWorkspace";
+import { MatchesWorkspace } from "./MatchesWorkspace";
 import { ProjectWorkspace } from "./ProjectWorkspace";
 import { ResumeUpload } from "./ResumeUpload";
 import { isPreview } from "./telegram";
 import type { Launch } from "./startup";
 
-type Page = "home" | "skills" | "upload" | "profile" | "projects";
+type Page =
+  "home" | "skills" | "upload" | "profile" | "projects" | "feed" | "matches";
 const params = new URLSearchParams(location.search);
 const section = params.get("section");
 const demo = isPreview ? params.get("demo") : null;
@@ -53,7 +56,9 @@ export function ResumeWorkspace({
   onExpired: () => void;
 }) {
   const [page, setPage] = useState<Page>(
-    section === "profile" ? "profile" : "home",
+    section === "profile" || section === "feed" || section === "matches"
+      ? section
+      : "home",
   );
   const [skills, setSkills] = useState<Skill[] | null>(null);
   const [attempt, retry] = useState(0);
@@ -64,7 +69,11 @@ export function ResumeWorkspace({
   const upload = useRef<AbortController | null>(null);
   const demoError = useRef(demo === "error");
   const initialPageReady =
-    page !== "profile" && (page === "home" || skills !== null);
+    page !== "profile" &&
+    (page === "home" ||
+      page === "feed" ||
+      page === "matches" ||
+      skills !== null);
 
   useEffect(() => () => upload.current?.abort(), []);
   useEffect(() => {
@@ -76,7 +85,11 @@ export function ResumeWorkspace({
     return () => cancelAnimationFrame(frame);
   }, [launch, page, initialPageReady]);
   useEffect(() => {
-    if (page === "home" || page === "projects" || skills !== null) return;
+    if (
+      (page !== "profile" && page !== "skills" && page !== "upload") ||
+      skills !== null
+    )
+      return;
     const controller = new AbortController();
     async function load() {
       try {
@@ -151,8 +164,26 @@ export function ResumeWorkspace({
     }
   }
 
-  if (page === "home")
-    return <Home user={user} open={open} matches={section === "matches"} />;
+  if (page === "home") return <Home user={user} open={open} />;
+  if (page === "feed")
+    return (
+      <FeedWorkspace
+        user={user}
+        onBack={() => open("home")}
+        onProjects={() => open("projects")}
+        onMatches={() => open("matches")}
+        onExpired={onExpired}
+      />
+    );
+  if (page === "matches")
+    return (
+      <MatchesWorkspace
+        user={user}
+        onBack={() => open("home")}
+        onFeed={() => open("feed")}
+        onExpired={onExpired}
+      />
+    );
   if (page === "projects")
     return (
       <ProjectWorkspace
