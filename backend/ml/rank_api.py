@@ -1,7 +1,8 @@
 """Internal ID-only contract. Only the backend holds the service token."""
 
 import json
-from dataclasses import dataclass, field
+import logging
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from secrets import compare_digest
@@ -10,10 +11,13 @@ from typing import Annotated, Literal, Protocol
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Security
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
 
 from backend.database import environment
+from backend.ml.embeddings import Embeddings, LocalEncoder
 from backend.ml.ranking import History, Profile, rank
 
+logger = logging.getLogger(__name__)
 Identifier = Annotated[int, Field(strict=True, gt=0, le=2**63 - 1)]
 Kind = Literal["expert", "project"]
 
@@ -41,10 +45,87 @@ class RankResponse(BaseModel):
 
 
 @dataclass(frozen=True)
+class Descriptions:
+    subject: str = ""
+    candidates: dict[int, str] = field(default_factory=dict)
+    liked: tuple[str, ...] = ()
+    skipped: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class Batch:
     subject: Profile
     candidates: dict[int, Profile]
     history: History = field(default_factory=History)
+    descriptions: Descriptions | None = None
+
+
+@lru_cache(maxsize=1)
+def configured_encoder(directory):
+    try:
+        return Embeddings(LocalEncoder(Path(directory)))
+    except Exception:  # noqa: BLE001 - optional native libraries raise provider-specific errors
+        logger.warning("ML2 encoder unavailable, using profile features")
+        return None
+
+
+def with_embeddings(batch, encoder):
+    texts = batch.descriptions
+    ids = list(batch.candidates)
+    vectors = encoder.vectors(
+        [
+            texts.subject,
+            *(texts.candidates.get(i, "") for i in ids),
+            *texts.liked,
+            *texts.skipped,
+        ]
+    )
+    start = 1 + len(ids)
+    split = start + len(texts.liked)
+    return Batch(
+        replace(batch.subject, embedding=vectors[0]),
+        {
+            i: replace(batch.candidates[i], embedding=vectors[j])
+            for j, i in enumerate(ids, 1)
+        },
+        History(
+            tuple(filter(bool, vectors[start:split])),
+            tuple(filter(bool, vectors[split:])),
+        ),
+    )
+
+
+def score_batch(batch, kind, directory):
+    version = ""
+    texts = batch.descriptions
+    if (
+        texts
+        and directory
+        and (texts.subject.strip() or texts.liked or texts.skipped)
+        and any(texts.candidates.get(i, "").strip() for i in batch.candidates)
+    ):
+        encoder = configured_encoder(directory)
+        if encoder:
+            try:
+                batch = with_embeddings(batch, encoder)
+                version = encoder.encoder.version
+            except Exception:  # noqa: BLE001 - optional native libraries raise provider-specific errors
+                logger.warning("ML2 encoding failed, using profile features")
+    try:
+        result = rank(
+            batch.subject, batch.candidates, subject_type=kind, history=batch.history
+        )
+    except ValueError:
+        # Legacy sources may supply incompatible precomputed vectors.
+        result = rank(
+            replace(batch.subject, embedding=()),
+            {i: replace(p, embedding=()) for i, p in batch.candidates.items()},
+            subject_type=kind,
+        )
+        version = ""
+    if version:
+        result["model_version"] += "/" + version
+    return RankResponse(**result)
 
 
 class RankSource(Protocol):
@@ -128,13 +209,11 @@ async def rank_ids(
     if batch is None:
         raise HTTPException(404, "Unknown subject")
     candidates = {i: batch.candidates[i] for i in ids if i in batch.candidates}
-    return RankResponse(
-        **rank(
-            batch.subject,
-            candidates,
-            subject_type=payload.subject.type,
-            history=batch.history,
-        )
+    return await run_in_threadpool(
+        score_batch,
+        replace(batch, candidates=candidates),
+        payload.subject.type,
+        environment().get("ML2_MODEL_DIR"),
     )
 
 

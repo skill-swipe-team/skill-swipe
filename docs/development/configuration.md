@@ -53,3 +53,8 @@ How the pipeline uses these values: [architecture/ml.md](../architecture/ml.md).
 | `VITE_API_URL` | empty | Empty means the same origin; Vite proxies local `/api/v1` requests to FastAPI |
 | `VITE_BOT_URL` | `https://t.me/skillswipebot` | Link to the bot shown in the Mini App |
 | `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` | not set | Extra host allowed by the Vite preview, used with temporary HTTPS tunnels (see [Setup and run](setup.md)) |
+
+## ML-2
+
+- `ML2_INTERNAL_TOKEN` — серверный ключ для POST /ml/rank. Без ключа доступ закрыт.
+- `ML2_MODEL_DIR` — папка с локальной моделью и токенизатором. Без неё используются имеющиеся признаки. [Установка и проверка модели](../architecture/ml.md#ssk-33--optional-local-text-embeddings).
