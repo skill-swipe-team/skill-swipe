@@ -58,7 +58,7 @@ test("upload replaces skills with a single authenticated multipart request", asy
   await page.goto(prod);
   await expect(
     page.getByRole("button", { name: /Поиск экспертов/ }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await page.getByRole("button", { name: /Загрузить резюме/ }).click();
   await expect(
     page.getByText(/сохранённые навыки будут заменены/),
@@ -225,10 +225,10 @@ for (const [width, theme] of [
     for (const section of ["feed", "matches"]) {
       await page.goto(prod + "/?section=" + section);
       await expect(
-        page.getByRole("button", { name: /Поиск экспертов/ }),
-      ).toBeDisabled();
-      if (section === "matches")
-        await expect(page.getByText(/Раздел мэтчей/)).toBeVisible();
+        page.getByRole("heading", {
+          name: section === "feed" ? "Выбери проект" : "Мои мэтчи",
+        }),
+      ).toBeVisible();
     }
   });
 }

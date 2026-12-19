@@ -445,6 +445,44 @@ h1 small {
 .projects {
   overflow-wrap: anywhere;
 }
+.vote-actions,
+.role-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.vote-actions button,
+.role-filter button {
+  flex: 1;
+  min-height: 46px;
+}
+.role-filter button {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.role-filter button[aria-pressed="true"],
+.tags .matched-skill {
+  background: var(--accent);
+  color: var(--surface);
+}
+.vote-actions button {
+  width: auto;
+  margin: 0;
+}
+.recommendation {
+  touch-action: pan-y pinch-zoom;
+}
+.match-notice {
+  border-color: var(--accent);
+}
+.match-notice svg {
+  color: var(--accent);
+}
 .projects > .panel,
 .projects > .primary,
 .projects > .secondary {

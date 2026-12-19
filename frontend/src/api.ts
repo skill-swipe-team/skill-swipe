@@ -22,6 +22,120 @@ export interface SkillList {
   skills: Skill[];
 }
 
+export interface FeedMetrics {
+  score: number;
+  matched_count: number;
+  required_count: number;
+  matching_skills: Skill[];
+}
+export type FeedProject = Pick<Project, "id" | "title" | "description"> & {
+  skills: Skill[];
+};
+export interface FeedExpert {
+  id: number;
+  skills: Skill[];
+}
+export interface RecommendedProject extends FeedMetrics {
+  project: FeedProject;
+}
+export interface RecommendedExpert extends FeedMetrics {
+  expert: FeedExpert;
+}
+interface PageInfo {
+  limit: number;
+  offset: number;
+  has_more: boolean;
+}
+export interface ProjectFeed extends PageInfo {
+  mode: "expert";
+  project_id: null;
+  ranking_version: string;
+  items: RecommendedProject[];
+}
+export interface ExpertFeed extends PageInfo {
+  mode: "owner";
+  project_id: number;
+  ranking_version: string;
+  items: RecommendedExpert[];
+}
+export type FeedResponse = ProjectFeed | ExpertFeed;
+export type Direction = "left" | "right";
+export interface SwipeResult {
+  swipe_id: number;
+  matched: boolean;
+  match_id: number | null;
+}
+export type MatchRole = "all" | "expert" | "owner";
+export interface MatchItem {
+  id: number;
+  role: Exclude<MatchRole, "all">;
+  status: string;
+  created_at: string;
+  project: FeedProject & { status: ProjectStatus };
+  expert: FeedExpert;
+}
+export interface MatchesPage extends PageInfo {
+  items: MatchItem[];
+}
+export function getFeed(
+  projectId?: number,
+  limit = 20,
+  offset = 0,
+  signal?: AbortSignal,
+): Promise<FeedResponse> {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  if (projectId !== undefined) params.set("project_id", String(projectId));
+  return request("/feed?" + params, { signal }, true);
+}
+function sendSwipe(
+  body: { project_id: number; expert_id?: number; direction: Direction },
+  signal?: AbortSignal,
+): Promise<SwipeResult> {
+  return request(
+    "/swipes",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal,
+    },
+    true,
+  );
+}
+export function swipeProject(
+  projectId: number,
+  direction: Direction,
+  signal?: AbortSignal,
+) {
+  return sendSwipe({ project_id: projectId, direction }, signal);
+}
+export function swipeExpert(
+  projectId: number,
+  expertId: number,
+  direction: Direction,
+  signal?: AbortSignal,
+) {
+  return sendSwipe(
+    { project_id: projectId, expert_id: expertId, direction },
+    signal,
+  );
+}
+export function getMatches(
+  role: MatchRole = "all",
+  limit = 20,
+  offset = 0,
+  signal?: AbortSignal,
+): Promise<MatchesPage> {
+  return request(
+    `/matches?role=${role}&limit=${limit}&offset=${offset}`,
+    { signal },
+    true,
+  );
+}
+
 export type ProjectStatus = "draft" | "active" | "paused" | "closed";
 export interface ProjectSkill extends Skill {
   weight: number | null;

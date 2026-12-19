@@ -21,7 +21,7 @@ type Screen =
 
 const pageSize = 20;
 // Dev preview keeps edits across visits to Home for the lifetime of the tab.
-const demoProjects: Project[] =
+export const demoProjects: Project[] =
   isPreview && new URLSearchParams(location.search).get("demo") !== "empty"
     ? [
         {
