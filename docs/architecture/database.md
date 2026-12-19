@@ -6,7 +6,7 @@
 
 > Статус на 18.12.2026. Раздел описывает реализованную схему (миграции в `migrations/changelogs/`) и целевую модель, они разнесены. Решения о том, какие персональные данные хранить и как долго, принимаются в `docs/legal/personal-data.md` (раздел 3); при расхождении приоритет у него.
 
-СУБД: PostgreSQL 17 (образ `postgres:17` в Docker Compose), схема `skillswipe`, миграции Liquibase. Причины выбора: реляционные связи, ограничения уникальности (один свайп на пару), JSONB для результатов ML. Расширение pgvector для эмбеддингов нужно вместе с ML-2: сейчас оно не установлено и потребует образа с расширением.
+СУБД: PostgreSQL 17 (образ `postgres:17` в Docker Compose), схема `skillswipe`, миграции Liquibase. Причины выбора: реляционные связи, ограничения уникальности (один свайп на пару), JSONB для результатов ML. Локальные эмбеддинги ML-2 хранятся в памяти процесса.
 
 ### Реализовано (миграции ssk-2, ssk-4, ssk-13, ssk-22, ssk-27)
 
@@ -79,7 +79,7 @@ erDiagram
 
 | Сущность | Ключевые атрибуты и примечания |
 | --- | --- |
-| users (дополнение) | language (`ru` или `en`) и `CHECK` на `active_mode`: решено сделать сейчас (B1, B3). status (active / blocked): позже, вместе с блокировками. `first_name` не хранить (минимизация) |
+| users (дополнение) | language (`ru` или `en`) и `CHECK` на `active_mode`: решено сделать сейчас (B1, B3). status (active / blocked) добавлен в SSK-35 для фильтрации ленты. `first_name` не хранить (минимизация) |
 | resumes (изменение) | `original_filename` переименовать в `file_ext`, `s3_key` сделать необязательным, добавить `CHECK` на `processing_status` (B5, B7, B8) |
 | consents | id (PK), user_id (FK), consent_type (core / llm_processing, позже profile_publication / digest / username_visibility), document_version, granted_at, revoked_at; уникальность активного согласия на пару (user_id, consent_type). Целевая схема с `subject_hash` и `document_hash`: `docs/legal/personal-data.md`, раздел 6.1 |
 | ExpertProfile | user_id (PK, FK), full_name, bio, experience_years, hours_per_week, participation_format. По решению B4 пока не создаётся |
@@ -90,10 +90,10 @@ erDiagram
 | Match | id (PK), expert_id (FK), project_id (FK), created_at, status; уникальность (expert_id, project_id) |
 | Message | id (PK), match_id (FK), sender_id (FK), text, sent_at, delivered_at, tg_message_id |
 | Report | id (PK), reporter_id (FK), target_user_id (FK, необязательный), target_project_id (FK, необязательный), reason, status, created_at |
-| RecommendationScore | expert_id, project_id, score, model_version, computed_at (кэш результатов ML-2) |
+| recommendation_scores (SSK-35) | PK (expert_id, project_id, actor_side), score, model_version, input_hash, computed_at. Удаляется каскадно. |
 | EventLog | id, user_id, event_type, payload (JSONB), created_at (источник продуктовых метрик) |
 | Embedding | owner_type (expert / project), owner_id, vector (pgvector), model, updated_at. Предложено заменить `owner_id` двумя внешними ключами с каскадом (B10) |
-| UserBlock | id (PK), blocker_id (FK), blocked_id (FK), created_at (скрытие: пользователь скрыл другого от себя) |
+| user_blocks (SSK-35) | PK (blocker_id, blocked_id), created_at (скрытие: пользователь скрыл другого от себя) |
 | BotStart | user_id (FK), bot_type (swipes / chat / reports), started_at, can_message |
 | blocked_subjects | subject_hash, created_at, expires_at: до публичного запуска, вместе с блокировками |
 

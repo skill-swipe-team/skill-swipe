@@ -70,14 +70,16 @@ def test_visibility_and_fallback(swipe_db, monkeypatch):
     user, project, swipe, request, sql = swipe_db
     owner, hidden, blocked, expert = (
         user("owner"),
-        user("expert"),
-        user("expert"),
-        user("expert"),
+        user("owner"),
+        user("owner"),
+        user("owner"),
     )
     allowed, seen = project(owner), project(owner)
     project(expert)
     project(hidden)
     project(blocked)
+    for uid in (expert, hidden, blocked):
+        sql("UPDATE users SET active_mode='expert' WHERE id=$1", uid)
     sql(
         "INSERT INTO user_blocks(blocker_id,blocked_id) VALUES ($1,$2),($3,$2)",
         expert,

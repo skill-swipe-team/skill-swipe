@@ -1,6 +1,6 @@
 # ML: извлечение навыков (ML-1) и ранжирование (ML-2)
 
-Страница объединяет описание реализации ML-1 (английский текст перенесен из README) и обоснование дизайна из аналитики (русский). Ядро ML-2 и внутренний API реализованы. Лента пока использует skills-overlap-v1. Переменные окружения: [development/configuration.md](../development/configuration.md), оценка качества: [development/testing.md](../development/testing.md).
+Страница объединяет описание реализации ML-1 (английский текст перенесен из README) и обоснование дизайна из аналитики (русский). Ядро ML-2 и внутренний API реализованы. Лента использует ML-2 с резервным ранжированием skills-overlap-v1. Переменные окружения: [development/configuration.md](../development/configuration.md), оценка качества: [development/testing.md](../development/testing.md).
 
 ## Implementation (ML-1)
 
@@ -107,9 +107,9 @@ preserve the prior selection. Set `SSK7_TEST_POSTGRES=1` when running
 
 4\. (Should) LLM-переранжирование первой десятки с короткой причиной, которая показывается как объяснение релевантности.
 
-5\. Результаты хранятся в RecommendationScore, пересчитываются при новом свайпе или смене профиля и фоном; лента читает кэш. На холодном старте работают только шаги 1-2.
+5\. Результаты хранятся в RecommendationScore, пересчитываются по запросу после изменения данных; лента читает кэш. На холодном старте работают только шаги 1-2.
 
-Для SSK-33 выбрана локальная MiniLM с кэшем в памяти. Хранение в pgvector не требуется для текущей реализации. Сравнение с правилами по NDCG@10 запланировано в SSK-34.
+Для SSK-33 выбрана локальная MiniLM с кэшем в памяти. Хранение в pgvector не требуется для текущей реализации. Результаты SSK-34 приведены в development/testing.md.
 
 
 
@@ -159,8 +159,8 @@ python -m unittest backend.tests.test_ml_ranking -v
 
 ### Compatibility with the SSK-41 feed
 
-`GET /api/v1/feed` still uses `skills-overlap-v1` (matched skills divided
-by required project skills). That SQL ranking and its pagination are unchanged.
+`GET /api/v1/feed` uses ML-2 by default. Its fallback is `skills-overlap-v1`
+(matched skills divided by required project skills).
 The ML-2 scorer accepts the serialized skills from SSK-39 and SSK-41:
 
 ```python
@@ -191,7 +191,7 @@ for a user or `project` for the owner's selected project.
 Install a RankSource on `app.state.ml2_source`. Its async load(subject, ids)
 returns a Batch of profiles built with Profile.from_skills and optional history.
 Use None for a missing subject. Translate provider outages into OSError or
-RuntimeError. The production database adapter and feed wiring belong to #62.
+RuntimeError. The application lifespan installs PostgresRankSource.
 
 Send at most 500 positive bigint candidate IDs per request. Duplicate IDs
 are collapsed. Unknown candidates are omitted. An empty list for a known
@@ -245,7 +245,7 @@ The request remains ID-only. RankSource can return a Batch with
 liked=(previous_like,), skipped=(previous_skip,))`. Supply only eligible
 descriptions. Pass empty strings for missing text, never raw resumes or
 invented biographies. The current ExpertCard contains skills only. The demo
-uses only skills. Production data loading belongs to #62.
+uses only skills.
 
 Descriptions are encoded together in batches of up to 16 outside the event
 loop. When used, the encoder revision is appended to model_version. With no
@@ -253,3 +253,24 @@ configured directory or no usable texts the existing scorer runs unchanged.
 Unavailable weights, missing packages or invalid model output leave the
 original profiles available. Incompatible supplied vectors are dropped
 for the batch. The API does not expose texts or vectors.
+
+### SSK-35 — подбор в ленте
+
+После миграции SSK-35 лента вызывает ранжирование внутри backend. Внутренний
+POST /ml/rank использует тот же источник PostgreSQL и требует серверный ключ.
+Ключ не нужен Mini App. Проект проверяется на принадлежность владельцу и
+активность. Учитываются согласие, статус пользователя и личные скрытия.
+Собственные проекты и решения текущей стороны исключены из кандидатов.
+Нулевые совпадения остаются в выдаче для холодного старта.
+
+История владельца ограничена выбранным проектом. Для сравнения с понравившимися
+и пропущенными карточками используются векторы присутствия навыков. Для эксперта
+с историей и настроенной MiniLM доступны описания просмотренных и новых проектов.
+В профиле эксперта нет текста, поэтому попарная семантическая близость эксперта
+и проекта не рассчитывается. Сырые резюме не загружаются.
+
+Один запрос читает весь доступный набор в repeatable read. Кэш оценок проверяется
+по направлению, версии модели и хэшу входных данных. При изменениях весь набор
+пересчитывается при следующем чтении. Только затем применяются offset и limit.
+Такой подход рассчитан на небольшие каталоги. Ошибка расчёта или кэша откатывает
+вложенную транзакцию и сохраняет SQL-порядок с теми же фильтрами.
