@@ -69,11 +69,15 @@ async def database_pool() -> AsyncIterator[asyncpg.Pool]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    from backend.repositories.feed import PostgresRankSource
+
     async with database_pool() as pool:
+        app.state.ml2_source = PostgresRankSource(pool)
         app.state.db_pool = pool
         try:
             yield
         finally:
+            del app.state.ml2_source
             del app.state.db_pool
 
 

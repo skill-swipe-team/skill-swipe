@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd">
+    <changeSet id="ssk-35" author="Nazgul-123">
+        <tagDatabase tag="SSK-35"/>
+    </changeSet>
+    <changeSet id="add-column-users-status" author="Nazgul-123">
+        <sql>
+            ALTER TABLE users ADD COLUMN status TEXT NOT NULL DEFAULT 'active'
+                CHECK (status IN ('active', 'blocked'));
+        </sql>
+        <rollback><sql>ALTER TABLE users DROP COLUMN status;</sql></rollback>
+    </changeSet>
+    <changeSet id="create-table-user_blocks" author="Nazgul-123">
+        <sql>
+            CREATE TABLE user_blocks (
+                blocker_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                blocked_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                PRIMARY KEY (blocker_id, blocked_id),
+                CHECK (blocker_id != blocked_id)
+            );
+        </sql>
+        <rollback><sql>DROP TABLE user_blocks;</sql></rollback>
+    </changeSet>
+    <changeSet id="create-table-recommendation_scores" author="Nazgul-123">
+        <sql>
+            CREATE TABLE recommendation_scores (
+                expert_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                actor_side TEXT NOT NULL CHECK (actor_side IN ('expert','owner')),
+                score DOUBLE PRECISION NOT NULL CHECK (score BETWEEN 0 AND 1),
+                model_version TEXT NOT NULL,
+                input_hash TEXT NOT NULL,
+                computed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+                PRIMARY KEY (expert_id, project_id, actor_side)
+            );
+            CREATE INDEX idx_recommendation_scores_project ON recommendation_scores(project_id, actor_side);
+        </sql>
+        <rollback><sql>DROP TABLE recommendation_scores;</sql></rollback>
+    </changeSet>
+</databaseChangeLog>

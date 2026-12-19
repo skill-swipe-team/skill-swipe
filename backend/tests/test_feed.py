@@ -17,7 +17,8 @@ SAMPLES = Path(__file__).resolve().parents[2] / "data/samples"
 
 
 @pytest.mark.parametrize("direction", ["left", "right"])
-def test_swiped_pairs_filtered_before_paging(swipe_db, direction):
+def test_swiped_pairs_filtered_before_paging(swipe_db, direction, monkeypatch):
+    monkeypatch.setenv("ML2_FEED_ENABLED", "0")
     user, project, swipe, request, _ = swipe_db
     owner, expert, other = user("owner"), user("expert"), user("expert")
     first, second = project(owner), project(owner)
@@ -105,6 +106,7 @@ def test_openapi(api):
 
 @pytest.fixture
 def feed_db(monkeypatch):
+    monkeypatch.setenv("ML2_FEED_ENABLED", "0")
     if os.getenv("SSK42_TEST_POSTGRES") != "1":
         pytest.skip("Set SSK42_TEST_POSTGRES=1 on a dedicated migrated test database")
     monkeypatch.setenv("JWT_SECRET_KEY", "feed-test-" * 5)
