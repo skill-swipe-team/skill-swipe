@@ -25,6 +25,12 @@ const history = [
     false,
   ),
 ];
+if (new URLSearchParams(location.search).get("demo") === "unread") {
+  history.push(
+    message(1, "Получилось посмотреть проект?", false),
+    message(1, "Буду рад обсудить детали.", false),
+  );
+}
 export async function getChats(limit = 20, offset = 0) {
   const all = [];
   for (let start = 0; ; start += 20) {

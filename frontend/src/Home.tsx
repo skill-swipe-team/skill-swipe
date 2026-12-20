@@ -24,9 +24,11 @@ export function Mark() {
 
 export function Home({
   user,
+  unread,
   open,
 }: {
   user: User;
+  unread: boolean;
   open: (
     page: "upload" | "skills" | "projects" | "feed" | "matches" | "chats",
   ) => void;
@@ -138,7 +140,16 @@ export function Home({
                   <Icon size={24} />
                 </span>
                 <span className="tile-copy">
-                  <strong>{name}</strong>
+                  <strong>
+                    {name}
+                    {page === "chats" && unread && (
+                      <span
+                        className="home-unread"
+                        role="img"
+                        aria-label="Есть непрочитанные сообщения"
+                      />
+                    )}
+                  </strong>
                   <span>{note}</span>
                 </span>
                 <ChevronRight className="lock" size={18} />

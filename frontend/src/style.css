@@ -755,3 +755,44 @@ h1 small {
   width: auto;
   margin: 0;
 }
+
+.chat-card strong {
+  font-weight: 500;
+}
+.chat-card.unread strong,
+.chat-card.unread .incoming {
+  font-weight: 700;
+  color: var(--ink);
+}
+.chat-card .chat-count {
+  background: var(--accent);
+  color: var(--surface);
+}
+.chat-count.dot,
+.tile-copy .home-unread {
+  display: inline-block;
+  padding: 0;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tile-copy .home-unread {
+  margin-inline-start: 0.55rem;
+  vertical-align: middle;
+}
+.unread-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.unread-divider::before,
+.unread-divider::after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  flex: 1;
+  opacity: 0.45;
+}
