@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react";
-import { getMatches, type MatchRole, type User } from "./api";
+import { useCallback } from "react";
+import { getMatches, type MatchItem, type MatchRole, type User } from "./api";
 import { PageActions, Screen, Tags, modeHint, usePages } from "./Discovery";
 import { statusLabels } from "./ProjectForm";
 import { isPreview } from "./telegram";
@@ -10,12 +10,14 @@ type Props = {
   onFeed: () => void;
   onBack: () => void;
   onExpired: () => void;
+  onChat: (match: MatchItem) => void;
 };
 function History({
   role,
   user,
   onFeed,
   onExpired,
+  onChat,
 }: Omit<Props, "onBack"> & { role: MatchRole }) {
   const load = useCallback(
     async (offset: number, signal: AbortSignal) => {
@@ -49,6 +51,9 @@ function History({
           <Tags skills={m.expert.skills} />
           <h3>Навыки проекта</h3>
           <Tags skills={m.project.skills} />
+          <button className="secondary" onClick={() => onChat(m)}>
+            Написать
+          </button>
         </article>
       ))}
       {!page.rows.length && !page.error && !page.busy && (
@@ -70,8 +75,14 @@ function History({
     </>
   );
 }
-export function MatchesWorkspace(props: Props) {
-  const [role, setRole] = useState<MatchRole>("all");
+export function MatchesWorkspace({
+  role,
+  setRole,
+  ...props
+}: Props & {
+  role: MatchRole;
+  setRole: (role: MatchRole) => void;
+}) {
   return (
     <Screen
       title="Мои мэтчи"

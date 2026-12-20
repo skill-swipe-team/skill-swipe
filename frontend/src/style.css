@@ -642,3 +642,116 @@ h1 small {
     animation: none;
   }
 }
+
+.chat-card {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.chat-card > :not(.chat-count) {
+  grid-column: 1;
+}
+.chat-card strong {
+  font-size: 1.1rem;
+}
+.chat-card span,
+.chat-card time,
+.conversation header p,
+.bubble time {
+  color: var(--muted);
+}
+.chat-excerpt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-count {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  padding: 0.3rem 0.6rem;
+  border-radius: 2rem;
+  background: var(--soft);
+  color: var(--accent);
+}
+.conversation {
+  height: var(--chat-height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.conversation .back-link {
+  align-self: flex-start;
+  margin: 0;
+}
+.conversation header h1 {
+  font-size: clamp(1.15rem, 5vw, 1.7rem);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.chat-history {
+  overflow-y: auto;
+  overflow-anchor: none;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem;
+}
+.chat-history > * {
+  flex-shrink: 0;
+}
+.bubble {
+  align-self: flex-start;
+  max-width: 85%;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.bubble.mine {
+  align-self: flex-end;
+  background: var(--soft);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+.bubble p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble time {
+  display: block;
+  font-size: 0.75rem;
+  text-align: right;
+  margin-top: 0.25rem;
+}
+.chat-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+.chat-compose p {
+  grid-column: 1 / -1;
+}
+.chat-compose textarea {
+  resize: none;
+  padding: 0.65rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  font: inherit;
+}
+.chat-compose button {
+  width: auto;
+  margin: 0;
+}
