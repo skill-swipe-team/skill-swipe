@@ -7,6 +7,7 @@ import {
   FileText,
   Layers,
   Heart,
+  MessageCircle,
   Sparkles,
   UserRound,
 } from "lucide-react";
@@ -26,7 +27,9 @@ export function Home({
   open,
 }: {
   user: User;
-  open: (page: "upload" | "skills" | "projects" | "feed" | "matches") => void;
+  open: (
+    page: "upload" | "skills" | "projects" | "feed" | "matches" | "chats",
+  ) => void;
 }) {
   const owner = user.active_mode === "owner";
   const mode = owner
@@ -71,6 +74,13 @@ export function Home({
       name: "Мои мэтчи",
       note: "Взаимные совпадения с проектами и экспертами",
       tint: "mint",
+    },
+    {
+      Icon: MessageCircle,
+      page: "chats" as const,
+      name: "Чаты",
+      note: "Общайся с участниками взаимных мэтчей",
+      tint: "violet",
     },
   ];
   return (

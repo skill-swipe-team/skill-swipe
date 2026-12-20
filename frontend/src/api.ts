@@ -281,3 +281,108 @@ export async function authenticate(
     throw error;
   }
 }
+
+export interface ChatLastMessage {
+  id: number;
+  body: string;
+  created_at: string;
+  is_mine: boolean;
+}
+export interface ChatMessage extends ChatLastMessage {
+  match_id: number;
+  sender_id: number;
+  read_at: string | null;
+}
+export interface ChatItem {
+  match_id: number;
+  role: MatchItem["role"];
+  project: Pick<Project, "id" | "title" | "status">;
+  match_status: string;
+  last_message: ChatLastMessage | null;
+  last_activity_at: string;
+  unread_count: number;
+}
+export interface ChatsPage extends PageInfo {
+  items: ChatItem[];
+}
+export interface MessagesPage {
+  match_id: number;
+  items: ChatMessage[];
+  limit: number;
+  has_more: boolean;
+  next_before_id: number | null;
+  next_after_id: number | null;
+}
+export interface SentMessage extends ChatMessage {
+  client_message_id: string;
+}
+export interface MarkReadResult {
+  marked_read: number;
+}
+export interface HistoryOptions {
+  limit?: number;
+  beforeId?: number;
+  afterId?: number;
+  signal?: AbortSignal;
+}
+export interface MessageInput {
+  client_message_id: string;
+  body: string;
+}
+
+export function getChats(
+  limit = 20,
+  offset = 0,
+  signal?: AbortSignal,
+): Promise<ChatsPage> {
+  return request(`/chats?limit=${limit}&offset=${offset}`, { signal }, true);
+}
+export function getChatMessages(
+  matchId: number,
+  options: HistoryOptions = {},
+): Promise<MessagesPage> {
+  const params = new URLSearchParams({ limit: String(options.limit ?? 50) });
+  if (options.beforeId !== undefined)
+    params.set("before_id", String(options.beforeId));
+  if (options.afterId !== undefined)
+    params.set("after_id", String(options.afterId));
+  return request(
+    `/matches/${matchId}/messages?${params}`,
+    { signal: options.signal },
+    true,
+  );
+}
+function chatPost<T>(
+  path: string,
+  data: MessageInput | { up_to_message_id: number },
+  signal?: AbortSignal,
+) {
+  return request<T>(
+    path,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      signal,
+    },
+    true,
+  );
+}
+export function sendChatMessage(
+  matchId: number,
+  data: MessageInput,
+  signal?: AbortSignal,
+) {
+  return chatPost<SentMessage>(`/matches/${matchId}/messages`, data, signal);
+}
+export function markChatRead(
+  matchId: number,
+  upToMessageId: number,
+  signal?: AbortSignal,
+) {
+  return chatPost<MarkReadResult>(
+    `/matches/${matchId}/read`,
+    { up_to_message_id: upToMessageId },
+    signal,
+  );
+}

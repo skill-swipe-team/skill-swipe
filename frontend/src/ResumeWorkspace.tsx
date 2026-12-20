@@ -5,18 +5,29 @@ import {
   extractResume,
   getMySkills,
   type Skill,
+  type MatchRole,
   type User,
 } from "./api";
 import { Home } from "./Home";
 import { FeedWorkspace } from "./FeedWorkspace";
 import { MatchesWorkspace } from "./MatchesWorkspace";
+import { ChatsWorkspace, type Dialog } from "./ChatsWorkspace";
+import { ChatConversation } from "./ChatConversation";
 import { ProjectWorkspace } from "./ProjectWorkspace";
 import { ResumeUpload } from "./ResumeUpload";
 import { isPreview } from "./telegram";
 import type { Launch } from "./startup";
 
 type Page =
-  "home" | "skills" | "upload" | "profile" | "projects" | "feed" | "matches";
+  | "home"
+  | "skills"
+  | "upload"
+  | "profile"
+  | "projects"
+  | "feed"
+  | "matches"
+  | "chats"
+  | "conversation";
 const params = new URLSearchParams(location.search);
 const section = params.get("section");
 const demo = isPreview ? params.get("demo") : null;
@@ -56,11 +67,22 @@ export function ResumeWorkspace({
   onExpired: () => void;
 }) {
   const [page, setPage] = useState<Page>(
-    section === "profile" || section === "feed" || section === "matches"
+    section === "profile" ||
+      section === "feed" ||
+      section === "matches" ||
+      section === "chats"
       ? section
       : "home",
   );
   const [skills, setSkills] = useState<Skill[] | null>(null);
+  const [role, setRole] = useState<MatchRole>("all");
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [origin, setOrigin] = useState<"chats" | "matches">("chats");
+  function openDialog(selected: Dialog, from: typeof origin) {
+    setDialog(selected);
+    setOrigin(from);
+    open("conversation");
+  }
   const [attempt, retry] = useState(0);
   const [loadError, setLoadError] = useState("");
   const [uploadError, setUploadError] = useState("");
@@ -73,6 +95,8 @@ export function ResumeWorkspace({
     (page === "home" ||
       page === "feed" ||
       page === "matches" ||
+      page === "chats" ||
+      page === "conversation" ||
       skills !== null);
 
   useEffect(() => () => upload.current?.abort(), []);
@@ -165,6 +189,24 @@ export function ResumeWorkspace({
   }
 
   if (page === "home") return <Home user={user} open={open} />;
+  if (page === "chats")
+    return (
+      <ChatsWorkspace
+        onBack={() => open("home")}
+        onMatches={() => open("matches")}
+        onChat={(chat) => openDialog(chat, "chats")}
+        onExpired={onExpired}
+      />
+    );
+  if (page === "conversation" && dialog)
+    return (
+      <ChatConversation
+        key={dialog.id}
+        dialog={dialog}
+        onBack={() => open(origin)}
+        onExpired={onExpired}
+      />
+    );
   if (page === "feed")
     return (
       <FeedWorkspace
@@ -178,6 +220,14 @@ export function ResumeWorkspace({
   if (page === "matches")
     return (
       <MatchesWorkspace
+        role={role}
+        setRole={setRole}
+        onChat={(m) =>
+          openDialog(
+            { id: m.id, title: m.project.title, status: m.status },
+            "matches",
+          )
+        }
         user={user}
         onBack={() => open("home")}
         onFeed={() => open("feed")}

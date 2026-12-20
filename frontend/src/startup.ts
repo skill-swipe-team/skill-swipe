@@ -1,6 +1,8 @@
 type Stage = "sdk_wait_ms" | "auth_ms" | "skills_ms";
 type Outcome =
   | "matches"
+  | "chats"
+  | "conversation"
   | "feed"
   | "home"
   | "skills"

@@ -8,6 +8,11 @@ export const modeHint =
 export function message(e: unknown) {
   if (e instanceof ApiError) {
     const codes: Record<string, string> = {
+      CONSENT_REQUIRED: "Заверши регистрацию в Telegram-боте.",
+      CHAT_NOT_FOUND: "Диалог недоступен",
+      MESSAGE_NOT_FOUND: "Сообщение недоступно. Перезагрузи историю.",
+      CHAT_NOT_ACTIVE: "Переписка недоступна для новых сообщений",
+      CLIENT_MESSAGE_CONFLICT: "Не удалось подтвердить отправку. Проверь текст и повтори.",
       FEED_MODE_REQUIRED: modeHint,
       SWIPE_MODE_REQUIRED: modeHint,
       SELF_MATCH_NOT_ALLOWED: "Эта карточка недоступна.",
