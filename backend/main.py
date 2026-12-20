@@ -16,6 +16,7 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from backend.api.auth import router as auth_router
+from backend.api.chats import router as chats_router
 from backend.api.feed import router as feed_router
 from backend.api.matches import router as matches_router
 from backend.api.projects import router as projects_router
@@ -63,6 +64,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth_router)
+app.include_router(chats_router)
 app.include_router(feed_router)
 app.include_router(matches_router)
 app.include_router(projects_router)
