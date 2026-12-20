@@ -1,6 +1,7 @@
-import { useCallback } from "react";
+import { useCallback, useRef, useState } from "react";
+import { useChatPolling } from "./useChatPolling";
 import * as api from "./api";
-import { PageActions, Screen, usePages } from "./Discovery";
+import { PageActions, Screen, message } from "./Discovery";
 import { isPreview } from "./telegram";
 
 export interface Dialog {
@@ -29,15 +30,43 @@ export function ChatsWorkspace({
   onChat: (dialog: Dialog) => void;
   onExpired: () => void;
 }) {
-  const load = useCallback(async (offset: number, signal: AbortSignal) => {
+  const [rows, setRows] = useState<api.ChatItem[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [more, setMore] = useState(false);
+  const [error, setError] = useState("");
+  const next = useRef(0);
+  const attempt = useRef(0);
+  const load = useCallback(async (signal: AbortSignal, offset: number) => {
+    attempt.current = offset;
+    setBusy(true);
     const data = await (await chatApi()).getChats(20, offset, signal);
-    return {
-      items: data.items.map((item) => ({ ...item, id: item.match_id })),
-      more: data.has_more,
-      count: data.items.length,
-    };
+    if (signal.aborted) return;
+    setRows((prev) => [
+      ...new Map(
+        [...(offset ? prev : []), ...data.items].map((chat) => [
+          chat.match_id,
+          chat,
+        ]),
+      ).values(),
+    ]);
+    next.current = offset + data.items.length;
+    setMore(data.has_more && data.items.length > 0);
+    setError("");
+    setBusy(false);
   }, []);
-  const page = usePages(load, onExpired);
+  const failed = useCallback((e: unknown) => {
+    setError(message(e));
+    setBusy(false);
+  }, []);
+  const request = useChatPolling(true, load, onExpired, failed);
+  const page = {
+    rows,
+    busy,
+    error,
+    more,
+    retry: () => request.current(attempt.current),
+    advance: () => request.current(next.current),
+  };
   return (
     <Screen
       title="Чаты"
@@ -46,11 +75,11 @@ export function ChatsWorkspace({
     >
       {page.rows.map((chat) => (
         <button
-          key={chat.id}
-          className="panel chat-card"
+          key={chat.match_id}
+          className={"panel chat-card" + (chat.unread_count ? " unread" : "")}
           onClick={() =>
             onChat({
-              id: chat.id,
+              id: chat.match_id,
               title: chat.project.title,
               status: chat.match_status,
             })
@@ -59,9 +88,16 @@ export function ChatsWorkspace({
           <strong>{chat.project.title}</strong>
           <span>
             {chat.role === "owner" ? "Как владелец" : "Как эксперт"} · Диалог №
-            {chat.id}
+            {chat.match_id}
           </span>
-          <span className="chat-excerpt">
+          <span
+            className={
+              "chat-excerpt" +
+              (chat.last_message && !chat.last_message.is_mine
+                ? " incoming"
+                : "")
+            }
+          >
             {chat.last_message
               ? (chat.last_message.is_mine ? "Вы: " : "") +
                 chat.last_message.body
@@ -75,10 +111,14 @@ export function ChatsWorkspace({
           </time>
           {chat.unread_count > 0 && (
             <b
-              className="chat-count"
+              className={"chat-count" + (chat.unread_count === 1 ? " dot" : "")}
               aria-label={`Непрочитанных: ${chat.unread_count}`}
             >
-              {chat.unread_count}
+              {chat.unread_count === 1
+                ? null
+                : chat.unread_count > 99
+                  ? "99+"
+                  : chat.unread_count}
             </b>
           )}
         </button>

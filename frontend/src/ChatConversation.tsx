@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -45,6 +46,11 @@ export function ChatConversation({
   const scrollBottom = useRef(false);
   const anchor = useRef<{ node: Element; top: number } | null>(null);
   const cursor = useRef<number | undefined>(undefined);
+  const [confirmed, setConfirmed] = useState<number | null>(null);
+  const boundary = rows.findIndex((row) => row.id === confirmed);
+  const firstUnread = rows.find(
+    (row, i) => i > boundary && !row.is_mine && row.read_at === null,
+  );
   const readThrough = useRef<number | null>(null);
 
   useLayoutEffect(() => {
@@ -193,6 +199,7 @@ export function ChatConversation({
         await api.markChatRead(dialog.id, id, controller.signal);
         if (!controller.signal.aborted) {
           readThrough.current = id;
+          setConfirmed(id);
           setReadError("");
           schedule();
         }
@@ -333,19 +340,25 @@ export function ChatConversation({
             {!ready && !historyError && <p role="status">Загрузка…</p>}
             {ready && !rows.length && <p>Начните общение</p>}
             {rows.map((row) => (
-              <article
-                key={row.id}
-                className={"bubble" + (row.is_mine ? " mine" : "")}
-                data-unread={!row.is_mine && !row.read_at ? row.id : undefined}
-              >
-                <p>{row.body}</p>
-                <time dateTime={row.created_at}>
-                  {new Date(row.created_at).toLocaleTimeString("ru-RU", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </time>
-              </article>
+              <Fragment key={row.id}>
+                {row.id === firstUnread?.id && (
+                  <div className="unread-divider">Новые сообщения</div>
+                )}
+                <article
+                  className={"bubble" + (row.is_mine ? " mine" : "")}
+                  data-unread={
+                    !row.is_mine && !row.read_at ? row.id : undefined
+                  }
+                >
+                  <p>{row.body}</p>
+                  <time dateTime={row.created_at}>
+                    {new Date(row.created_at).toLocaleTimeString("ru-RU", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </time>
+                </article>
+              </Fragment>
             ))}
           </div>
           {unseen && (

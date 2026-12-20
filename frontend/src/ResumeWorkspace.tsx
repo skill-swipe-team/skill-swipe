@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, Blocks, LoaderCircle } from "lucide-react";
 import {
   ApiError,
@@ -11,7 +11,8 @@ import {
 import { Home } from "./Home";
 import { FeedWorkspace } from "./FeedWorkspace";
 import { MatchesWorkspace } from "./MatchesWorkspace";
-import { ChatsWorkspace, type Dialog } from "./ChatsWorkspace";
+import { useChatPolling } from "./useChatPolling";
+import { chatApi, ChatsWorkspace, type Dialog } from "./ChatsWorkspace";
 import { ChatConversation } from "./ChatConversation";
 import { ProjectWorkspace } from "./ProjectWorkspace";
 import { ResumeUpload } from "./ResumeUpload";
@@ -74,6 +75,28 @@ export function ResumeWorkspace({
       ? section
       : "home",
   );
+  const [unread, setUnread] = useState(false);
+  const checkUnread = useCallback(async (signal: AbortSignal) => {
+    const api = await chatApi();
+    const seen = new Set<number>();
+    for (let offset = 0; !signal.aborted;) {
+      const page = await api.getChats(100, offset, signal);
+      if (signal.aborted) return;
+      if (page.items.some((chat) => chat.unread_count > 0)) {
+        setUnread(true);
+        return;
+      }
+      if (!page.has_more) {
+        setUnread(false);
+        return;
+      }
+      const previous = seen.size;
+      page.items.forEach((chat) => seen.add(chat.match_id));
+      if (previous === seen.size) return;
+      offset += page.items.length;
+    }
+  }, []);
+  useChatPolling(page === "home", checkUnread, onExpired);
   const [skills, setSkills] = useState<Skill[] | null>(null);
   const [role, setRole] = useState<MatchRole>("all");
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -188,7 +211,7 @@ export function ResumeWorkspace({
     }
   }
 
-  if (page === "home") return <Home user={user} open={open} />;
+  if (page === "home") return <Home unread={unread} user={user} open={open} />;
   if (page === "chats")
     return (
       <ChatsWorkspace

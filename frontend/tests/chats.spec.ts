@@ -34,6 +34,8 @@ test("chat list retries, paginates without merging matches of one project and re
   let calls = 0;
   await page.route("**/chats?*", (r) => {
     expect(r.request().headers().authorization).toBe("Bearer fixture");
+    if (new URL(r.request().url()).searchParams.get("limit") === "100")
+      return r.fulfill({ json: { items: [], has_more: false } });
     if (++calls === 1) return r.abort();
     const params = new URL(r.request().url()).searchParams;
     expect(params.get("limit")).toBe("20");
@@ -166,7 +168,7 @@ test("history pagination preserves position, polling drains pages, reads only vi
   await expect(page.locator(".bubble")).toHaveCount(52);
   expect(queries).toContain("51");
   expect(reads).not.toContain(51);
-  await page.getByText("Новые сообщения").click();
+  await page.getByRole("button", { name: "Новые сообщения" }).click();
   await expect.poll(() => reads.includes(51)).toBe(true);
   expect(reads).not.toContain(52);
   await page.evaluate(() => {
@@ -275,12 +277,6 @@ test("hidden input is not marked read and returning refreshes the unread badge",
   page,
 }) => {
   let read = false;
-  await page.addInitScript(() =>
-    Object.defineProperty(document, "hidden", {
-      configurable: true,
-      value: true,
-    }),
-  );
   await page.route("**/chats?*", (r) =>
     r.fulfill({
       json: {
@@ -298,6 +294,11 @@ test("hidden input is not marked read and returning refreshes the unread badge",
     return r.fulfill({ json: { marked_read: 1 } });
   });
   await launch(page, "owner", "chats");
+  await expect(page.getByLabel("Непрочитанных: 1")).toBeVisible();
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
   await page.getByLabel("Непрочитанных: 1").click();
   await expect(page.getByLabel("Сообщение", { exact: true })).toBeVisible();
   expect(read).toBe(false);
@@ -360,4 +361,88 @@ test("access lost after opening a conversation hides its history and composer", 
   await expect(page.getByText("Диалог недоступен")).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
   await expect(page.locator(".bubble")).toHaveCount(0);
+});
+
+test("home scans later pages, retains unread on failure and clears it after refresh", async ({
+  page,
+}) => {
+  await page.clock.install();
+  let state = "unread";
+  await page.route("**/chats?*", (r) => {
+    const p = new URL(r.request().url()).searchParams;
+    expect(p.get("limit")).toBe("100");
+    if (state === "failure") return r.abort();
+    const first = p.get("offset") === "0";
+    return r.fulfill({
+      json: {
+        items: [
+          first
+            ? chat(18)
+            : { ...chat(17), unread_count: state === "unread" ? 1 : 0 },
+        ],
+        has_more: first,
+      },
+    });
+  });
+  await launch(page, "expert");
+  const dot = page.getByLabel("Есть непрочитанные сообщения");
+  await expect(dot).toBeVisible();
+  state = "failure";
+  const failed = page.waitForEvent("requestfailed", (r) =>
+    r.url().includes("/chats?"),
+  );
+  await page.clock.fastForward(21000);
+  await failed;
+  await expect(dot).toBeVisible();
+  state = "read";
+  await page.clock.fastForward(21000);
+  await expect(dot).toHaveCount(0);
+});
+
+test("chat refresh replaces order and formats unread counts", async ({
+  page,
+}) => {
+  await page.clock.install();
+  let changed = false;
+  await page.route("**/chats?*", (r) =>
+    r.fulfill({
+      json: {
+        items: changed
+          ? [{ ...chat(18), unread_count: 110 }, chat(17)]
+          : [chat(17), { ...chat(18), unread_count: 1 }],
+        has_more: false,
+      },
+    }),
+  );
+  await launch(page, "expert", "chats");
+  await expect(page.locator(".chat-count.dot")).toBeEmpty();
+  await expect(page.locator(".chat-count.dot")).toBeVisible();
+  changed = true;
+  await page.clock.fastForward(21000);
+  await expect(page.locator(".chat-card").first()).toContainText("99+");
+  await expect(page.locator(".chat-card")).toHaveCount(2);
+});
+
+test("divider waits for successful read confirmation", async ({ page }) => {
+  await page.clock.install();
+  let fail = true;
+  await page.route("**/matches/17/messages?*", (r) =>
+    r.fulfill({
+      json: {
+        items: [row(1, "Свое", true), row(2, "Первое"), row(3, "Второе")],
+        has_more: false,
+      },
+    }),
+  );
+  await page.route("**/matches/17/read", (r) =>
+    fail ? r.abort() : r.fulfill({ json: { marked_read: 2 } }),
+  );
+  await open(page);
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator(".unread-divider + article")).toContainText(
+    "Первое",
+  );
+  fail = false;
+  await page.clock.fastForward(4100);
+  await expect(page.locator(".unread-divider")).toHaveCount(0);
 });
