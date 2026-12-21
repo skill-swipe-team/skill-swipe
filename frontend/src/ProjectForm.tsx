@@ -22,6 +22,7 @@ export function ProjectForm({
   const [status, setStatus] = useState<ProjectStatus>(
     project?.status ?? "active",
   );
+  const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const statuses: ProjectStatus[] = project
     ? ["active", "draft", "paused", "closed"]
@@ -36,11 +37,20 @@ export function ProjectForm({
     : description.trim().length > 10000
       ? "Максимум 10 000 символов."
       : "";
+  const consentError = consent
+    ? ""
+    : "Подтверди согласие на передачу описания проекта в LLM.";
 
   function submit(event: FormEvent) {
     event.preventDefault();
     setSubmitted(true);
-    if (!busy && !titleError && !descriptionError && statuses.includes(status))
+    if (
+      !busy &&
+      !titleError &&
+      !descriptionError &&
+      !consentError &&
+      statuses.includes(status)
+    )
       onSave({ title: title.trim(), description: description.trim(), status });
   }
   return (
@@ -106,6 +116,35 @@ export function ProjectForm({
             </option>
           ))}
         </select>
+      </div>
+      <div className="consent-field">
+        <div className="consent-row">
+          <input
+            id="project-llm-consent"
+            type="checkbox"
+            checked={consent}
+            disabled={busy}
+            onChange={(e) => setConsent(e.target.checked)}
+            aria-invalid={submitted && !!consentError}
+            aria-describedby={
+              submitted && consentError
+                ? "consent-error consent-hint"
+                : "consent-hint"
+            }
+          />
+          <label htmlFor="project-llm-consent">
+            Я разрешаю передать текст проекта в LLM для извлечения навыков.
+          </label>
+        </div>
+        <p id="consent-hint">
+          Без согласия сохранить проект нельзя. Навыки определяются
+          автоматически; если описание не меняется, LLM не вызывается.
+        </p>
+        {submitted && consentError && (
+          <p id="consent-error" role="alert">
+            {consentError}
+          </p>
+        )}
       </div>
       <button className="primary" disabled={busy}>
         {project

@@ -45,6 +45,10 @@ function errorText(error: unknown) {
     if (error.status === 404) return "Проект не найден или недоступен.";
     if (error.code === "OWNER_MODE_REQUIRED")
       return "Для изменений переключись в режим владельца через Telegram-бота.";
+    if (error.code === "LLM_PROCESSING_CONSENT_REQUIRED")
+      return "Нужно подтвердить согласие на обработку описания проекта с помощью LLM.";
+    if (error.status === 429)
+      return "На сегодня лимит извлечения навыков исчерпан. Попробуй завтра.";
     if (error.status === 403) return "Нет доступа к этому проекту.";
     if (error.status === 409)
       return "Справочник навыков обновился. Попробуй сохранить ещё раз.";

@@ -534,6 +534,40 @@ h1 small {
 .project-form [aria-invalid="true"] {
   border-color: var(--accent);
 }
+.project-form .consent-field {
+  gap: 0.4rem;
+}
+.project-form .consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.project-form .consent-row input[type="checkbox"] {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--accent);
+}
+.project-form .consent-row input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.project-form .consent-row label {
+  font-weight: 500;
+  line-height: 1.4;
+}
+.project-form .consent-field p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.project-form .consent-field [role="alert"] {
+  color: var(--ink);
+}
 .detail .intro p {
   margin-top: 0.75rem;
 }

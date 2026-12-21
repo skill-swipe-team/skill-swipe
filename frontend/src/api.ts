@@ -180,7 +180,7 @@ function writeProject(
 ): Promise<Project> {
   const { title, description, status } = data;
   return request(
-    path,
+    `${path}?llm_processing=true`,
     {
       method,
       signal,
