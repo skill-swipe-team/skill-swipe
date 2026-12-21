@@ -98,6 +98,14 @@ JavaScript SDK. **Загрузить резюме** submits a PDF or DOCX (up to
 skills. **Мои навыки** displays the saved selection from
 `GET /api/v1/users/me/skills`. The Mini App uses local dictionary extraction.
 
+**Мои проекты** creates and edits projects through `POST/PUT /api/v1/projects`.
+The project form requires explicit consent to send the project text to the LLM
+and adds `llm_processing=true` to the request. ML-1 extracts project skills
+automatically; if the description is unchanged during an edit, the API keeps the
+existing skills without calling the LLM. Errors `LLM_PROCESSING_CONSENT_REQUIRED`,
+`DAILY_LLM_LIMIT_EXCEEDED` and `SKILL_DICTIONARY_CHANGED` appear above the form
+without clearing its fields.
+
 The Vite development server offers an offline demo in a browser. Open
 `/?demo=empty` to start with an empty skill list or `/?demo=error` to simulate
 a failed upload and retry it. Demo files stay in the browser and reloading

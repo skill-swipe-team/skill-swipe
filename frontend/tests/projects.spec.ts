@@ -9,8 +9,11 @@ test("owner can retry a failed write without losing the form", async ({
   await page.route("**/api/v1/projects/me?*", (r) =>
     r.fulfill({ json: { projects: [] } }),
   );
-  await page.route("**/api/v1/projects", (r) => {
+  await page.route("**/api/v1/projects?*", (r) => {
     attempts++;
+    expect(new URL(r.request().url()).searchParams.get("llm_processing")).toBe(
+      "true",
+    );
     return attempts === 1
       ? r.fulfill({ status: 409, json: { detail: "SKILL_DICTIONARY_CHANGED" } })
       : r.fulfill({
@@ -27,9 +30,20 @@ test("owner can retry a failed write without losing the form", async ({
   await page.getByLabel("Статус").selectOption("draft");
   await create.click();
   await expect(page.getByRole("alert")).toContainText(
+    "Подтверди согласие на передачу описания проекта в LLM",
+  );
+  expect(attempts).toBe(0);
+  const consent = page.getByRole("checkbox", {
+    name: /Я разрешаю передать текст проекта в LLM/,
+  });
+  await expect(consent).not.toBeChecked();
+  await consent.check();
+  await create.click();
+  await expect(page.getByRole("alert")).toContainText(
     "Справочник навыков обновился",
   );
   await expect(page.getByLabel("Название проекта")).toHaveValue(title);
+  await expect(consent).toBeChecked();
   await create.click();
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
   await expect(page.getByText("Навыки пока не определены")).toBeVisible();
@@ -77,8 +91,9 @@ test("owner creates, reads and edits projects through authenticated API", async 
   let reads = 0;
   await page.route("**/api/v1/projects**", async (route) => {
     const req = route.request();
+    const url = new URL(req.url());
     expect(req.headers().authorization).toBe("Bearer fixture");
-    if (req.url().includes("/me?")) {
+    if (url.pathname.endsWith("/me")) {
       expect(req.url()).toContain("limit=20&offset=0");
       return route.fulfill({ json: { projects: saved ? [saved] : [] } });
     }
@@ -86,6 +101,7 @@ test("owner creates, reads and edits projects through authenticated API", async 
       reads++;
       return route.fulfill({ json: saved });
     }
+    expect(url.searchParams.get("llm_processing")).toBe("true");
     const edit = req.method() === "PUT";
     expect(req.headers()["content-type"]).toBe("application/json");
     expect(req.postDataJSON()).toEqual(
@@ -107,6 +123,11 @@ test("owner creates, reads and edits projects through authenticated API", async 
   });
   await login(page, "owner");
   await page.getByRole("button", { name: "Создать проект" }).click();
+  const consent = page.getByRole("checkbox", {
+    name: /Я разрешаю передать текст проекта в LLM/,
+  });
+  await expect(consent).not.toBeChecked();
+  await consent.check();
   const submit = page.getByRole("button", { name: "Создать проект" });
   await page.getByLabel("Название проекта").fill("   ");
   await submit.click();
@@ -132,11 +153,57 @@ test("owner creates, reads and edits projects through authenticated API", async 
   await expect(page.locator("select option")).toHaveCount(4);
   await page.getByLabel("Описание проекта").fill("Docker");
   await page.getByLabel("Статус").selectOption("paused");
+  await expect(consent).not.toBeChecked();
+  await consent.check();
   await page.getByRole("button", { name: "Сохранить изменения" }).click();
   await expect(page.getByText("Изменения сохранены")).toBeVisible();
   await expect(page.locator(".tags li")).toHaveText(["Docker"]);
   await page.getByRole("button", { name: "Назад" }).click();
   await expect(page.getByText("Приостановлен")).toBeVisible();
+});
+
+test("owner sees LLM limit and consent errors and keeps the form", async ({
+  page,
+}) => {
+  let attempts = 0;
+  await page.route("**/api/v1/projects/me?*", (r) =>
+    r.fulfill({ json: { projects: [] } }),
+  );
+  await page.route("**/api/v1/projects?*", (r) => {
+    attempts++;
+    expect(new URL(r.request().url()).searchParams.get("llm_processing")).toBe(
+      "true",
+    );
+    return attempts === 1
+      ? r.fulfill({
+          status: 429,
+          json: { detail: "DAILY_LLM_LIMIT_EXCEEDED" },
+        })
+      : r.fulfill({
+          status: 403,
+          json: { detail: "LLM_PROCESSING_CONSENT_REQUIRED" },
+        });
+  });
+  await login(page, "owner");
+  await page.getByRole("button", { name: "Создать проект" }).click();
+  await page.getByLabel("Название проекта").fill("Проект");
+  await page.getByLabel("Описание проекта").fill("Нужен Python");
+  await page
+    .getByRole("checkbox", {
+      name: /Я разрешаю передать текст проекта в LLM/,
+    })
+    .check();
+  const submit = page.getByRole("button", { name: "Создать проект" });
+  await submit.click();
+  await expect(page.getByRole("alert")).toContainText(
+    "лимит извлечения навыков исчерпан",
+  );
+  await expect(page.getByLabel("Описание проекта")).toHaveValue("Нужен Python");
+  await submit.click();
+  await expect(page.getByRole("alert")).toContainText(
+    "согласие на обработку описания проекта",
+  );
+  expect(attempts).toBe(2);
 });
 
 test("expert browses pages, retries errors and sees no edit controls", async ({
@@ -192,6 +259,11 @@ test("offline preview retains a created project when reopening the list", async 
   await page.getByRole("button", { name: "Создать проект" }).click();
   await page.getByLabel("Название проекта").fill("Демо");
   await page.getByLabel("Описание проекта").fill("Описание");
+  await page
+    .getByRole("checkbox", {
+      name: /Я разрешаю передать текст проекта в LLM/,
+    })
+    .check();
   await page.getByRole("button", { name: "Создать проект" }).click();
   await expect(page.getByText("Проект успешно создан")).toBeVisible();
   await page.getByRole("button", { name: "Назад" }).click();
