@@ -3,7 +3,6 @@ import json
 import asyncpg
 
 from backend.repositories.skills import InvalidSkillIds
-from backend.services.skill_extraction import extract_skill_ids
 
 
 class ProjectNotFound(Exception):
@@ -12,6 +11,10 @@ class ProjectNotFound(Exception):
 
 class ProjectAccessDenied(Exception):
     pass
+
+
+class ProjectChanged(Exception):
+    """The project changed while its new skills were being extracted."""
 
 
 # Fetch skills in the same statement so reads see a consistent project snapshot.
@@ -56,13 +59,16 @@ async def list_projects(connection, owner_id, limit, offset):
     return [_project(row) for row in rows]
 
 
-async def _insert_skills(connection, project_id, skill_ids):
+async def _insert_skills(connection, project_id, skill_weights):
     try:
         await connection.execute(
-            """INSERT INTO project_skills (project_id, skill_id)
-               SELECT $1, skill_id FROM unnest($2::bigint[]) AS ids(skill_id)""",
+            """INSERT INTO project_skills (project_id, skill_id, weight)
+               SELECT $1, skill_id, weight::numeric(4,3)
+               FROM unnest($2::bigint[], $3::double precision[])
+                   AS skills(skill_id, weight)""",
             project_id,
-            skill_ids,
+            [skill_id for skill_id, _ in skill_weights],
+            [weight for _, weight in skill_weights],
         )
     except asyncpg.ForeignKeyViolationError as exc:
         if exc.constraint_name == "project_skills_skill_id_fkey":
@@ -70,8 +76,9 @@ async def _insert_skills(connection, project_id, skill_ids):
         raise
 
 
-async def create_project(connection, owner_id, title, description, status):
-    skill_ids = await extract_skill_ids(connection, description)
+async def create_project(
+    connection, owner_id, title, description, status, skill_weights
+):
     async with connection.transaction():
         project_id = await connection.fetchval(
             """INSERT INTO projects (owner_id, title, description, status)
@@ -81,11 +88,32 @@ async def create_project(connection, owner_id, title, description, status):
             description,
             status,
         )
-        await _insert_skills(connection, project_id, skill_ids)
+        await _insert_skills(connection, project_id, skill_weights)
         return await get_project(connection, project_id, owner_id)
 
 
-async def update_project(connection, project_id, owner_id, title, description, status):
+async def get_owned_project_description(connection, project_id, owner_id):
+    current = await connection.fetchrow(
+        "SELECT owner_id, description FROM projects WHERE id = $1", project_id
+    )
+    if current is None:
+        raise ProjectNotFound
+    if current["owner_id"] != owner_id:
+        raise ProjectAccessDenied
+    return current["description"]
+
+
+async def update_project(
+    connection,
+    project_id,
+    owner_id,
+    title,
+    description,
+    status,
+    *,
+    expected_description,
+    skill_weights,
+):
     async with connection.transaction():
         current = await connection.fetchrow(
             "SELECT owner_id, description FROM projects WHERE id = $1 FOR UPDATE",
@@ -95,12 +123,15 @@ async def update_project(connection, project_id, owner_id, title, description, s
             raise ProjectNotFound
         if current["owner_id"] != owner_id:
             raise ProjectAccessDenied
+        if current["description"] != expected_description:
+            raise ProjectChanged
         if current["description"] != description:
-            skill_ids = await extract_skill_ids(connection, description)
+            if skill_weights is None:
+                raise ProjectChanged
             await connection.execute(
                 "DELETE FROM project_skills WHERE project_id = $1", project_id
             )
-            await _insert_skills(connection, project_id, skill_ids)
+            await _insert_skills(connection, project_id, skill_weights)
         await connection.execute(
             "UPDATE projects SET title = $2, description = $3, status = $4 WHERE id = $1",
             project_id,

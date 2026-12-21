@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from backend.auth.jwt import issue_token
 from backend.main import app
+from backend.ml import api as ml_api
 
 
 @pytest.fixture
@@ -13,6 +14,8 @@ def swipe_db(monkeypatch):
     if os.getenv("SWIPES_TEST_POSTGRES") != "1":
         pytest.skip("Set SWIPES_TEST_POSTGRES=1 on a dedicated migrated test database")
     monkeypatch.setenv("JWT_SECRET_KEY", "swipe-test-" * 5)
+    monkeypatch.setenv("OPENROUTER_TOKEN", "")
+    monkeypatch.setitem(app.dependency_overrides, ml_api.llm_store, lambda: None)
     with TestClient(app) as client:
         pool = app.state.db_pool
         call = client.portal.call
@@ -49,6 +52,7 @@ def swipe_db(monkeypatch):
                 owner,
                 "POST",
                 "projects",
+                params={"llm_processing": "true"},
                 json={"title": "Test", "description": "Python"},
             )
             assert response.status_code == 201
