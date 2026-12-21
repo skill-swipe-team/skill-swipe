@@ -1,13 +1,18 @@
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from backend.api.skills import CurrentUser, Skill
 from backend.auth.dependencies import Connection
+from backend.ml import api as ml_api
+from backend.ml.config import LLMConfig
+from backend.ml.llm import LLMClient
+from backend.ml.service import DailyLimitExceeded, LLMCallStore
 from backend.repositories import projects
 from backend.repositories.skills import InvalidSkillIds
+from backend.services.skill_extraction import extract_project_skills
 
 router = APIRouter(prefix="/api/v1/projects", tags=["Projects"])
 ProjectId = Annotated[int, Path(ge=1, le=2**63 - 1)]
@@ -55,16 +60,48 @@ def require_owner(user):
         raise HTTPException(403, "OWNER_MODE_REQUIRED")
 
 
+def require_llm_processing(llm_processing: bool) -> None:
+    if not llm_processing:
+        raise HTTPException(403, "LLM_PROCESSING_CONSENT_REQUIRED")
+
+
 @router.post("", response_model=Project, status_code=201)
 async def create_project(
-    body: ProjectCreate, connection: Connection, user: CurrentUser
+    body: ProjectCreate,
+    connection: Connection,
+    user: CurrentUser,
+    config: Annotated[LLMConfig, Depends(ml_api.llm_config)],
+    client: Annotated[LLMClient, Depends(ml_api.llm_client)],
+    prompt: Annotated[str, Depends(ml_api.extraction_prompt)],
+    store: Annotated[LLMCallStore | None, Depends(ml_api.llm_store)],
+    llm_processing: Annotated[
+        bool,
+        Query(
+            description="Я разрешаю передать описание проекта в LLM для извлечения навыков."
+        ),
+    ] = False,
 ):
-    """Create a project in owner mode and extract its skills locally."""
+    """Create a project in owner mode and extract its skills with ML-1."""
     require_owner(user)
+    require_llm_processing(llm_processing)
     try:
-        return await projects.create_project(
-            connection, user["id"], **body.model_dump()
+        skill_weights = await extract_project_skills(
+            connection,
+            body.description,
+            prompt=prompt,
+            config=config,
+            client=client,
+            store=store,
+            user_id=user["id"],
         )
+        return await projects.create_project(
+            connection,
+            user["id"],
+            **body.model_dump(),
+            skill_weights=skill_weights,
+        )
+    except DailyLimitExceeded:
+        raise HTTPException(429, "DAILY_LLM_LIMIT_EXCEEDED") from None
     except InvalidSkillIds:
         raise HTTPException(409, "SKILL_DICTIONARY_CHANGED") from None
 
@@ -97,13 +134,49 @@ async def update_project(
     body: ProjectUpdate,
     connection: Connection,
     user: CurrentUser,
+    config: Annotated[LLMConfig, Depends(ml_api.llm_config)],
+    client: Annotated[LLMClient, Depends(ml_api.llm_client)],
+    prompt: Annotated[str, Depends(ml_api.extraction_prompt)],
+    store: Annotated[LLMCallStore | None, Depends(ml_api.llm_store)],
+    llm_processing: Annotated[
+        bool,
+        Query(
+            description="Я разрешаю передать описание проекта в LLM для извлечения навыков."
+        ),
+    ] = False,
 ):
-    """Update your project in owner mode. A changed description replaces its extracted skills."""
+    """Update your project in owner mode. A changed description replaces its skills."""
     require_owner(user)
+    require_llm_processing(llm_processing)
     try:
-        return await projects.update_project(
-            connection, project_id, user["id"], **body.model_dump()
-        )
+        while True:
+            expected_description = await projects.get_owned_project_description(
+                connection, project_id, user["id"]
+            )
+            skill_weights = None
+            if expected_description != body.description:
+                skill_weights = await extract_project_skills(
+                    connection,
+                    body.description,
+                    prompt=prompt,
+                    config=config,
+                    client=client,
+                    store=store,
+                    user_id=user["id"],
+                )
+            try:
+                return await projects.update_project(
+                    connection,
+                    project_id,
+                    user["id"],
+                    **body.model_dump(),
+                    expected_description=expected_description,
+                    skill_weights=skill_weights,
+                )
+            except projects.ProjectChanged:
+                continue
+    except DailyLimitExceeded:
+        raise HTTPException(429, "DAILY_LLM_LIMIT_EXCEEDED") from None
     except projects.ProjectAccessDenied:
         raise HTTPException(403, "PROJECT_ACCESS_DENIED") from None
     except projects.ProjectNotFound:
