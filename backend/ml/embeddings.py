@@ -13,6 +13,17 @@ FILES = {
 }
 
 
+def model_directory(settings):
+    """Use only the configured snapshot or the documented local installation."""
+    value = (settings.get("ML2_MODEL_DIR") or "").strip()
+    if value.lower() == "off":
+        return None
+    if value:
+        return str(Path(value).expanduser())
+    default = Path.home() / ".cache" / "skillswipe" / f"minilm-{REVISION}"
+    return str(default) if all((default / name).is_file() for name in FILES) else None
+
+
 class LocalEncoder:
     dimension = 384
     version = f"paraphrase-multilingual-MiniLM-L12-v2-quint8@{REVISION}"

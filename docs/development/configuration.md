@@ -57,5 +57,5 @@ How the pipeline uses these values: [architecture/ml.md](../architecture/ml.md).
 ## ML-2
 
 - `ML2_INTERNAL_TOKEN` — серверный ключ для POST /ml/rank. Без ключа доступ закрыт.
-- `ML2_MODEL_DIR` — папка с локальной моделью и токенизатором. Без неё используются имеющиеся признаки. [Установка и проверка модели](../architecture/ml.md#ssk-33--optional-local-text-embeddings).
+- `ML2_MODEL_DIR` — путь к локальной MiniLM. Пустое значение включает поиск в стандартной папке установки. Значение `off` отключает MiniLM. Без модели работают навыки и история свайпов. [Установка и проверка модели](../architecture/ml.md#ssk-33--optional-local-text-embeddings).
 - `ML2_FEED_ENABLED` — по умолчанию 1. Для возврата к правилам задайте 0. Миграция SSK-35 нужна в обоих режимах.

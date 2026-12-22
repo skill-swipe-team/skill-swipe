@@ -60,35 +60,47 @@ def skill_history(candidates, previous):
     )
 
 
-async def load_batch(connection, kind, subject_id, rows):
+def skill_text(profile):
+    """Only dictionary skills from the current profile, never resume contents."""
+    return ", ".join(skill.name for skill in profile.skills)
+
+
+async def load_batch(connection, kind, subject_id, rows, project):
     target = (await profiles(connection, kind, [subject_id]))[subject_id]
     other = "project" if kind == "expert" else "expert"
     cards = await profiles(connection, other, [r["id"] for r in rows])
     candidates = {r["id"]: cards[r["id"]] for r in rows if not r["direction"]}
     past = [r for r in rows if r["direction"]]
     history = History()
-    texts = None
     if past:
         candidates, history = skill_history(
             candidates, [(r["direction"], cards[r["id"]]) for r in past]
         )
-        if kind == "expert":
-            texts = Descriptions(
-                candidates={
-                    r["id"]: r["description"] for r in rows if not r["direction"]
-                },
-                liked=tuple(
-                    r["description"] for r in past if r["direction"] == "right"
-                ),
-                skipped=tuple(
-                    r["description"] for r in past if r["direction"] == "left"
-                ),
-            )
+    if kind == "expert":
+        subject_text = skill_text(target)
+        descriptions = {r["id"]: r["description"] for r in rows}
+    else:
+        subject_text = project["description"]
+        descriptions = {i: skill_text(profile) for i, profile in cards.items()}
+
+    def history_text(direction):
+        return tuple(descriptions[r["id"]] for r in past if r["direction"] == direction)
+
+    texts = Descriptions(
+        subject=subject_text,
+        candidates={i: descriptions[i] for i in candidates},
+        liked=history_text("right"),
+        skipped=history_text("left"),
+    )
+    if not (texts.subject or texts.liked or texts.skipped) or not any(
+        texts.candidates.values()
+    ):
+        texts = None
     return Batch(target, candidates, history, texts)
 
 
 async def cached_scores(connection, kind, subject_id, rows, directory, project):
-    batch = await load_batch(connection, kind, subject_id, rows)
+    batch = await load_batch(connection, kind, subject_id, rows, project)
     side = "expert" if kind == "expert" else "owner"
     version = ranking.MODEL_VERSION
     if directory and batch.descriptions:

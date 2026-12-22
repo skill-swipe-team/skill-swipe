@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
 from backend.database import environment
-from backend.ml.embeddings import Embeddings, LocalEncoder
+from backend.ml.embeddings import Embeddings, LocalEncoder, model_directory
 from backend.ml.ranking import History, Profile, rank
 
 logger = logging.getLogger(__name__)
@@ -213,7 +213,7 @@ async def rank_ids(
         score_batch,
         replace(batch, candidates=candidates),
         payload.subject.type,
-        environment().get("ML2_MODEL_DIR"),
+        model_directory(environment()),
     )
 
 

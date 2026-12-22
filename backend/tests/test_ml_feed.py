@@ -7,7 +7,7 @@ from backend.repositories import recommendations
 def test_personalized_feed(swipe_db, monkeypatch):
     user, project, swipe, request, sql = swipe_db
     monkeypatch.setenv("ML2_FEED_ENABLED", "1")
-    monkeypatch.setenv("ML2_MODEL_DIR", "")
+    monkeypatch.setenv("ML2_MODEL_DIR", "off")
     owner, expert, other = user("owner"), user("expert"), user("expert")
     a, b = project(owner), project(owner)
     sql("DELETE FROM user_skills WHERE user_id=$1", expert)
@@ -67,6 +67,7 @@ def test_personalized_feed(swipe_db, monkeypatch):
 
 
 def test_visibility_and_fallback(swipe_db, monkeypatch):
+    monkeypatch.setenv("ML2_MODEL_DIR", "off")
     user, project, swipe, request, sql = swipe_db
     owner, hidden, blocked, expert = (
         user("owner"),
@@ -122,3 +123,58 @@ def test_history_is_directional():
             ]["id"]
             == 2
         )
+
+
+def test_semantic_cold_start_and_weights(swipe_db, monkeypatch):
+    from backend.ml import rank_api
+    from backend.ml.embeddings import Embeddings, LocalEncoder
+
+    class Encoder:
+        version = LocalEncoder.version
+        dimension = 2
+
+        def encode(self, texts):
+            assert set(texts) <= {"Python", "Python backend", "Docker"}
+            return [(1, 0) if text.startswith("Python") else (0, 1) for text in texts]
+
+    encoder = Embeddings(Encoder())
+    monkeypatch.setattr(rank_api, "configured_encoder", lambda _: encoder)
+    monkeypatch.setenv("ML2_MODEL_DIR", "test")
+    user, project, _, request, sql = swipe_db
+    owner, expert, other = user("owner"), user("expert"), user("expert")
+    pid = project(owner)
+    sql("UPDATE projects SET description='Python backend' WHERE id=$1", pid)
+    sql("DELETE FROM user_skills WHERE user_id IN ($1,$2)", expert, other)
+    for uid, name in [(expert, "Python"), (other, "Docker")]:
+        sql(
+            "INSERT INTO user_skills(user_id,skill_id) SELECT $1,id FROM skills WHERE name=$2",
+            uid,
+            name,
+        )
+    sql(
+        "INSERT INTO project_skills(project_id,skill_id,weight) SELECT $1,id,0.5 FROM skills WHERE name='Docker'",
+        pid,
+    )
+
+    def page(uid, **params):
+        data = request(uid, "GET", "feed", params=params).json()
+        assert (
+            data["ranking_version"]
+            == ranking.MODEL_VERSION + "/" + LocalEncoder.version
+        )
+        return data["items"]
+
+    first, second = page(owner, project_id=pid)
+    assert first["expert"]["id"] == expert
+    assert first["score"] > second["score"]
+    assert page(expert)[0]["score"] == first["score"]
+    sql(
+        "UPDATE project_skills SET weight=0 WHERE project_id=$1 AND skill_id=(SELECT id FROM skills WHERE name='Python')",
+        pid,
+    )
+    assert page(owner, project_id=pid)[0]["expert"]["id"] == other
+    assert page(expert)[0]["score"] < first["score"]
+    monkeypatch.setenv("ML2_MODEL_DIR", "off")
+    data = request(expert, "GET", "feed").json()
+    assert data["ranking_version"] == ranking.MODEL_VERSION
+    assert data["items"][0]["score"] == 0
