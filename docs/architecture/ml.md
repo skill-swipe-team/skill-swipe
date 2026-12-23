@@ -227,6 +227,18 @@ Install on an x86-64 AVX2 host (tested with Python 3.11):
 
 ```bash
 python -m pip install -r requirements-ml2.txt
+```
+
+With ML2_MODEL_DIR empty, the backend downloads missing files from Hugging Face
+(about 128 MB) in the background on startup. It checks SHA-256 before publishing
+each file. Both feeds use skill ranking while the files are missing and pick
+up the model on the next request once ready. Failed downloads are retried on
+the next startup. Setting ML2_MODEL_DIR to `off` or to an explicit directory
+prevents downloads, as does ML2_FEED_ENABLED=0. No user data is sent.
+
+For manual installation on an offline host, stage these files in advance:
+
+```bash
 export ML2_MODEL_DIR="$HOME/.cache/skillswipe/minilm-e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 mkdir -p "$ML2_MODEL_DIR"
 base=https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
