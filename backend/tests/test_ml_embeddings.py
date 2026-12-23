@@ -93,3 +93,19 @@ def test_incompatible_source_vectors():
     p = Profile((Skill("Python"),), (1, 0))
     q = Profile(p.skills, (1,))
     assert api.score_batch(api.Batch(p, {2: q}), "project", None).ranking[0].score == 1
+
+
+def test_local_snapshot_discovery(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    from backend.ml.embeddings import FILES, REVISION, model_directory
+
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    directory = tmp_path / ".cache" / "skillswipe" / f"minilm-{REVISION}"
+    directory.mkdir(parents=True)
+    assert model_directory({}) is None
+    for name in FILES:
+        (directory / name).touch()
+    assert model_directory({"ML2_MODEL_DIR": ""}) == str(directory)
+    assert model_directory({"ML2_MODEL_DIR": "off"}) is None
+    assert model_directory({"ML2_MODEL_DIR": "custom"}) == "custom"

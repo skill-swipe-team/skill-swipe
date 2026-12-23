@@ -227,6 +227,18 @@ Install on an x86-64 AVX2 host (tested with Python 3.11):
 
 ```bash
 python -m pip install -r requirements-ml2.txt
+```
+
+With ML2_MODEL_DIR empty, the backend downloads missing files from Hugging Face
+(about 128 MB) in the background on startup. It checks SHA-256 before publishing
+each file. Both feeds use skill ranking while the files are missing and pick
+up the model on the next request once ready. Failed downloads are retried on
+the next startup. Setting ML2_MODEL_DIR to `off` or to an explicit directory
+prevents downloads, as does ML2_FEED_ENABLED=0. No user data is sent.
+
+For manual installation on an offline host, stage these files in advance:
+
+```bash
 export ML2_MODEL_DIR="$HOME/.cache/skillswipe/minilm-e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 mkdir -p "$ML2_MODEL_DIR"
 base=https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
@@ -234,7 +246,9 @@ curl -fL "$base/tokenizer.json" -o "$ML2_MODEL_DIR/tokenizer.json"
 curl -fL "$base/onnx/model_quint8_avx2.onnx" -o "$ML2_MODEL_DIR/model_quint8_avx2.onnx"
 ```
 
-Start the backend with ML2_MODEL_DIR exported. The worker verifies SHA-256
+With ML2_MODEL_DIR unset or empty, both the feed and the internal rank API
+look for the two files in the directory shown above. Set ML2_MODEL_DIR to
+a different local directory to override it, or to `off` to disable MiniLM. The worker verifies SHA-256
 before loading either file. Restart after changing or repairing the snapshot.
 No model download or external inference is performed during requests.
 The per-worker LRU holds up to 1024 vectors keyed by revision and SHA-256
@@ -249,7 +263,7 @@ uses only skills.
 
 Descriptions are encoded together in batches of up to 16 outside the event
 loop. When used, the encoder revision is appended to model_version. With no
-configured directory or no usable texts the existing scorer runs unchanged.
+installed model or no usable texts the existing scorer runs unchanged.
 Unavailable weights, missing packages or invalid model output leave the
 original profiles available. Incompatible supplied vectors are dropped
 for the batch. The API does not expose texts or vectors.
@@ -263,11 +277,15 @@ POST /ml/rank использует тот же источник PostgreSQL и т
 Собственные проекты и решения текущей стороны исключены из кандидатов.
 Нулевые совпадения остаются в выдаче для холодного старта.
 
-История владельца ограничена выбранным проектом. Для сравнения с понравившимися
-и пропущенными карточками используются векторы присутствия навыков. Для эксперта
-с историей и настроенной MiniLM доступны описания просмотренных и новых проектов.
-В профиле эксперта нет текста, поэтому попарная семантическая близость эксперта
-и проекта не рассчитывается. Сырые резюме не загружаются.
+История владельца ограничена выбранным проектом. Без MiniLM для сравнения
+с понравившимися и пропущенными карточками используются векторы наличия навыков.
+
+С SSK-52 локальная MiniLM сравнивает описание проекта со списком словарных
+навыков эксперта в обеих лентах с первой карточки. Веса требований ML-1
+учитываются отдельно при расчёте покрытия навыков. В истории эксперта модель
+сравнивает описания проектов, в истории владельца — списки навыков кандидатов.
+При отсутствии текста профиля попарная близость не учитывается. Исходные
+резюме и контакты не используются. Версия модели видна в `ranking_version`.
 
 Один запрос читает весь доступный набор в repeatable read. Кэш оценок проверяется
 по направлению, версии модели и хэшу входных данных. При изменениях весь набор

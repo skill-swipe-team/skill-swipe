@@ -9,6 +9,11 @@ from backend.main import app
 from backend.ml import api as ml_api
 
 
+@pytest.fixture(autouse=True)
+def offline_snapshot(monkeypatch):
+    monkeypatch.setenv("ML2_MODEL_DIR", "off")
+
+
 @pytest.fixture
 def swipe_db(monkeypatch):
     if os.getenv("SWIPES_TEST_POSTGRES") != "1":

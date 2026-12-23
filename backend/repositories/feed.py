@@ -1,6 +1,7 @@
 import logging
 
 from backend.database import environment
+from backend.ml.embeddings import model_directory
 from backend.repositories.recommendations import cached_scores, load_batch
 
 logger = logging.getLogger(__name__)
@@ -108,17 +109,19 @@ class PostgresRankSource:
                     subject.id,
                 )
                 pid = None
+                project = None
             else:
                 pid = subject.id
-                uid = await connection.fetchval(
-                    """SELECT owner_id FROM projects JOIN users ON owner_id=users.id
+                project = await connection.fetchrow(
+                    """SELECT owner_id, description FROM projects JOIN users ON owner_id=users.id
                     WHERE projects.id=$1 AND projects.status='active' AND users.status='active' AND consent_at IS NOT NULL""",
                     pid,
                 )
+                uid = project["owner_id"] if project else None
             if uid is None:
                 return None
             rows = await eligible(connection, subject.type, uid, pid, list(ids))
-            return await load_batch(connection, subject.type, subject.id, rows)
+            return await load_batch(connection, subject.type, subject.id, rows, project)
 
 
 async def _recommend(connection, kind, user_id, project_id, limit, offset):
@@ -155,8 +158,8 @@ async def _recommend(connection, kind, user_id, project_id, limit, offset):
                         kind,
                         source_id,
                         rows,
-                        settings.get("ML2_MODEL_DIR"),
-                        None if kind == "expert" else tuple(project.values()),
+                        model_directory(settings),
+                        None if kind == "expert" else dict(project),
                     )
                 visible = sorted(
                     ({**r, "score": scores[r["id"]]} for r in visible),

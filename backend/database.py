@@ -1,8 +1,9 @@
 """PostgreSQL connection pool and request dependency."""
 
+import asyncio
 import os
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 import asyncpg
@@ -69,16 +70,21 @@ async def database_pool() -> AsyncIterator[asyncpg.Pool]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    from backend.ml.snapshot import prepare_snapshot
     from backend.repositories.feed import PostgresRankSource
 
     async with database_pool() as pool:
         app.state.ml2_source = PostgresRankSource(pool)
         app.state.db_pool = pool
+        download = asyncio.create_task(prepare_snapshot(environment()))
         try:
             yield
         finally:
             del app.state.ml2_source
             del app.state.db_pool
+            download.cancel()
+            with suppress(asyncio.CancelledError):
+                await download
 
 
 async def get_connection(request: Request) -> AsyncIterator[asyncpg.Connection]:
